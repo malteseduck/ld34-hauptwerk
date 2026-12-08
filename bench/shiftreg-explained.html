@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piston chain wiring</title>
+<meta name="claude:search" content="An illustrated explainer of how a chain of four 74HC165 shift-register chips reads organ pistons, stops and toe studs into a Teensy 4.1 over three wires. It shows the physical wiring from piston rail to board to Teensy, decodes each schematic symbol, has a clickable single-switch demo and a step-through of bits shifting along the chain, plus a pin-by-pin chip map and wire list. Also called a shift register tutorial or wiring guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: patient workshop explainer for someone new to schematics; calm and exact
+   IDEA: an organ builder's wiring card pinned above the bench
+   PICTURE: the real path, piston rail -> harness -> board C chips -> Teensy, wire colours kept on every drawing
+   COLOUR and TYPE: walnut console band, white ground; wire colours carry meaning (red 3.3 V, black GND, blue LOAD, orange CLK, green DATA, violet switch); IBM Plex like the schematic
+   LAYOUT: walnut header, big overview, symbols, one switch, the chip, the chain, the pistons, wire list */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#13110f);--ink:light-dark(#1d1a17,#ece6de);--mut:light-dark(#6a6158,#a69c91);--rule:light-dark(#e6dfd6,#2f2a25);--soft:light-dark(#f8f5f1,#1b1815);
+--wal:light-dark(#5a3923,#3a2516);--wal2:light-dark(#8a5d3b,#4d3320);--ivory:#f5edd9;
+--red:light-dark(#cf2f27,#ff6a5f);--load:light-dark(#2160c4,#6ea3ff);--clk:light-dark(#c96f00,#ffab3f);--data:light-dark(#138046,#4fd08a);--sw:light-dark(#7444bd,#b78cf5);
+--board:light-dark(#efe3c4,#2b2418);--hole:light-dark(#d6c59f,#3f3425);--pcb:light-dark(#1d6a48,#17543a);--chip:#1e1e21}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto;display:grid;gap:18px}
+header.band{background:var(--wal);color:var(--ivory);padding-bottom:28px}
+h1,h2,h3,h4{font-family:"IBM Plex Sans Condensed",sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:30px}h3{font-size:18px}
+header p{margin:0;max-width:70ch;font-size:18px;opacity:.92}
+p,ul,ol{margin:0;max-width:70ch}li+li{margin-top:6px}
+.alt{background:var(--soft)}
+code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.92em}
+a{color:var(--load)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}
+.key span{display:inline-flex;align-items:center;gap:7px}.key i{width:22px;height:4px;border-radius:2px;display:inline-block}
+figure{margin:0;display:grid;gap:10px}figcaption{font-size:15px;color:var(--mut);max-width:80ch}
+.wide{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:var(--bg)}
+.wide svg{display:block;min-width:940px;width:100%;height:auto}
+svg text{font-family:"IBM Plex Sans",sans-serif;font-size:13px;fill:var(--ink)}
+svg .mono{font-family:"IBM Plex Mono",monospace}svg .big{font-size:18px;font-weight:600}svg .mid{font-size:15px}
+.t-w{fill:#fff!important}.t-iv{fill:var(--ivory)!important}.t-mut{fill:var(--mut)!important}.t-r{fill:var(--red)!important}.t-l{fill:var(--load)!important}.t-c{fill:var(--clk)!important}.t-d{fill:var(--data)!important}.t-s{fill:var(--sw)!important}.t-g{fill:#9b9b9b!important}
+.w{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.r{stroke:var(--red)}.k{stroke:var(--ink)}.l{stroke:var(--load)}.c{stroke:var(--clk)}.d{stroke:var(--data)}.s{stroke:var(--sw)}.n{stroke:var(--mut);stroke-dasharray:3 5}
+.fr{fill:var(--red)}.fk{fill:var(--ink)}.fl{fill:var(--load)}.fc{fill:var(--clk)}.fd{fill:var(--data)}.fs{fill:var(--sw)}
+.pcb{fill:var(--pcb)}.pad{fill:#d9b65a}.board{fill:var(--board);stroke:var(--hole)}.hole{fill:var(--hole)}
+.chipb{fill:var(--chip)}.leg{fill:#b9b9b9}.notch{fill:#3a3a3e}.sip{fill:#2a2a2d}.conn{fill:#3b3b3f}.pin{fill:#d0d0d0}.pinh{fill:none;stroke:#d0d0d0;stroke-width:1.5}
+.panel{fill:var(--wal2)}.swb{fill:#262628}.lug{fill:#d4d4d4}.btnc{fill:var(--ivory);stroke:#c4b28c;stroke-width:2}.btni{fill:none;stroke:#d9caa6;stroke-width:1.5}
+.sym{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:14px 16px 16px;background:var(--bg);display:grid;gap:4px;align-content:start}
+.card svg{width:100%;max-width:230px;height:auto;display:block;color:var(--ink)}
+.card svg *{vector-effect:non-scaling-stroke}
+.card p{font-size:15px;color:var(--mut)}
+.card .y{stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round}.card .yf{fill:currentColor}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}}
+.panelbox{border:1px solid var(--rule);border-radius:12px;background:var(--bg);padding:10px}
+#one{width:100%;height:auto;display:block;cursor:pointer}
+.flow{fill:none;stroke:var(--clk);stroke-width:6;stroke-dasharray:4 10;opacity:0;animation:fl .8s linear infinite}
+.on .flow{opacity:.9}@keyframes fl{to{stroke-dashoffset:-14}}
+#arm{transition:transform .15s;transform-origin:120px 200px;transform:rotate(-32deg)}.on #arm{transform:rotate(0deg)}
+.res{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.btn{font:600 16px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn:focus-visible,.pb:focus-visible{outline:3px solid var(--load);outline-offset:2px}.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.state{font-size:17px}.state b{font-size:22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;counter-reset:s;padding:0;list-style:none;max-width:none}
+.steps li{margin:0;border-top:3px solid var(--ink);padding-top:12px;font-size:15.5px}
+.steps li::before{counter-increment:s;content:"Step " counter(s);display:block;font-weight:600;font-family:"IBM Plex Sans Condensed"}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.unit{border:1px solid var(--rule);border-radius:12px;padding:12px;background:var(--bg);display:grid;gap:6px;align-content:start}
+.unit h4{font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.unit h4 small{font:400 13px "IBM Plex Sans";color:var(--mut)}
+.unit.tn{background:var(--pcb);color:#fff;border-color:transparent}.unit.tn h4 small{color:#cfe8dc}
+.rl{font-size:13px;color:var(--mut)}.tn .rl{color:#cfe8dc}
+.cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.pb{aspect-ratio:1;border-radius:50%;border:2px solid #b9a77f;background:var(--ivory);cursor:pointer;padding:0}
+.pb[aria-pressed=true]{background:#6a5a3c;border-color:#3e331f;box-shadow:inset 0 3px 5px #0007}
+.bit{aspect-ratio:1;display:grid;place-items:center;border-radius:5px;background:var(--chip);color:#fff;font:500 14px "IBM Plex Mono",monospace;transition:background .2s}
+.bit.z{background:var(--clk);color:#1b1206}
+.lets{font:13px "IBM Plex Mono",monospace;color:var(--mut);text-align:center}
+.dpin{font:600 40px "IBM Plex Mono",monospace;line-height:1}
+.recv{font:14px "IBM Plex Mono",monospace;overflow-wrap:anywhere;color:#fff}
+#msg{min-height:3.2em;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:500}
+.tw{border:1px solid var(--rule);border-radius:12px;background:var(--bg);overflow:hidden}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{border-left:4px solid var(--clk);padding:14px 18px;max-width:70ch;background:var(--bg)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}#arm,.bit{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band"><div class="in">
+  <h1>How the piston and stop chain is wired</h1>
+  <p>Every piston, stop and toe stud is a plain on/off switch. Four 74HC165 chips collect 32 of them and pass them to the Teensy one at a time over three wires: LOAD, CLK and DATA.</p>
+</div></header>
+
+<section class="band"><div class="in">
+  <div class="key" aria-label="Wire colours used in every drawing">
+    <span><i style="background:var(--red)"></i>3.3 V power</span><span><i style="background:var(--ink)"></i>GND (ground)</span>
+    <span><i style="background:var(--load)"></i>LOAD · Teensy 13</span><span><i style="background:var(--clk)"></i>CLK · Teensy 37</span>
+    <span><i style="background:var(--data)"></i>DATA · Teensy 38</span><span><i style="background:var(--sw)"></i>switch wires</span>
+  </div>
+  <figure>
+    <div class="wide"><svg id="ov" viewBox="0 0 1120 466" role="img" aria-label="Pistons wired through a 10-pin plug to board C, where four 74HC165 chips pass their readings along a chain to Teensy pin 38; LOAD and CLK go from the Teensy to every chip."></svg></div>
+    <figcaption>The whole path, left to right: Teensy, board C with chips U1 to U4, the harness plug, the pistons. Eight pistons are drawn going to U4; U1, U2 and U3 each take eight more the same way. Simplified: every chip also needs 3.3 V, GND and a capacitor, and the real leg numbers are in "The chip, leg by leg" below. On a narrow screen, scroll sideways.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band alt"><div class="in">
+  <h2>What the schematic symbols mean</h2>
+  <p>A schematic shows what connects to what, not where parts sit on the board. Every symbol below stands for something you can hold.</p>
+  <div class="sym">
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="35" x2="180" y2="35" class="y"/></svg><h3>Line = wire</h3><p>Any hookup wire, perfboard track or solder bridge. Its length and path don't matter.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="30" x2="180" y2="30" class="y"/><line x1="100" y1="30" x2="100" y2="66" class="y"/><circle cx="100" cy="30" r="5" class="yf"/></svg><h3>Dot = joined</h3><p>Where lines meet with a dot, those wires are soldered together.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="35" x2="180" y2="35" class="y"/><line x1="100" y1="4" x2="100" y2="66" class="y"/></svg><h3>Cross, no dot = not joined</h3><p>One wire just passes over the other. Keep them apart.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="100" y1="6" x2="100" y2="38" class="y"/><line x1="82" y1="38" x2="118" y2="38" class="y"/><line x1="89" y1="46" x2="111" y2="46" class="y"/><line x1="95" y1="54" x2="105" y2="54" class="y"/></svg><h3>Ground (GND)</h3><p>Goes to the black GND rail, which goes to a Teensy GND pin. Every ground symbol is the same wire.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="35" x2="104" y2="35" class="y"/><text x="112" y="41" style="font:600 17px 'IBM Plex Mono';fill:currentColor">+3V3</text></svg><h3>Name at a wire's end</h3><p>A net label. <code>+3V3</code> means "goes to the 3.3 V rail". Every label with the same name is the same wire, even when no line is drawn.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="40" x2="70" y2="40" class="y"/><rect x="70" y="32" width="60" height="16" rx="2" class="y"/><line x1="130" y1="40" x2="180" y2="40" class="y"/><text x="100" y="22" text-anchor="middle" style="font:15px 'IBM Plex Mono';fill:currentColor">10k</text></svg><h3>Box = resistor</h3><p>A resistor, 10k = 10,000 ohms. Either way round. Some drawings use a zigzag instead.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="30" y1="12" x2="170" y2="12" class="y"/><circle cx="30" cy="12" r="5" class="yf"/><g class="y"><line x1="60" y1="12" x2="60" y2="22"/><rect x="54" y="22" width="12" height="24" rx="2"/><line x1="60" y1="46" x2="60" y2="64"/><line x1="95" y1="12" x2="95" y2="22"/><rect x="89" y="22" width="12" height="24" rx="2"/><line x1="95" y1="46" x2="95" y2="64"/><line x1="130" y1="12" x2="130" y2="22"/><rect x="124" y="22" width="12" height="24" rx="2"/><line x1="130" y1="46" x2="130" y2="64"/></g><text x="160" y="50" style="font:17px 'IBM Plex Sans';fill:currentColor">…</text></svg><h3>Resistor network (SIP-9)</h3><p>Eight 10k resistors in one black 9-leg part. Leg 1, marked with a dot, is their shared end and goes to 3.3 V. Legs 2–9 each go to one chip input.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="35" x2="94" y2="35" class="y"/><line x1="94" y1="16" x2="94" y2="54" class="y"/><line x1="106" y1="16" x2="106" y2="54" class="y"/><line x1="106" y1="35" x2="180" y2="35" class="y"/></svg><h3>Two plates = capacitor</h3><p>The small 100 nF ceramic (marked 104). No polarity. It smooths the chip's power, so solder it right at the chip's power legs.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="45" x2="70" y2="45" class="y"/><circle cx="74" cy="45" r="4" class="y"/><line x1="76" y1="43" x2="124" y2="20" class="y"/><circle cx="128" cy="45" r="4" class="y"/><line x1="132" y1="45" x2="180" y2="45" class="y"/></svg><h3>Switch (contact)</h3><p>A piston, stop or toe stud. Pressing it closes the gap and joins its two wires.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><rect x="70" y="6" width="80" height="58" rx="4" class="y"/><line x1="40" y1="22" x2="70" y2="22" class="y"/><line x1="40" y1="48" x2="70" y2="48" class="y"/><text x="54" y="17" text-anchor="middle" style="font:13px 'IBM Plex Mono';fill:currentColor">1</text><text x="54" y="43" text-anchor="middle" style="font:13px 'IBM Plex Mono';fill:currentColor">2</text><text x="110" y="40" text-anchor="middle" style="font:600 15px 'IBM Plex Sans';fill:currentColor">U1</text></svg><h3>Box with legs = chip</h3><p>U1 is chip number 1. Small numbers are leg numbers on the real chip; names say what each leg does.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="35" x2="168" y2="35" class="y"/><path d="M164 27 L180 35 L164 43 Z" class="yf"/></svg><h3>Arrowhead on a wire</h3><p>The way the signal travels: from a chip's output to the next input. The wire itself is ordinary.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="42" x2="180" y2="42" class="y" style="stroke-width:4"/><line x1="92" y1="54" x2="108" y2="30" class="y"/><text x="100" y="22" text-anchor="middle" style="font:15px 'IBM Plex Mono';fill:currentColor">8</text></svg><h3>Slash with a number</h3><p>That many separate wires drawn as one line to save space, here 8.</p></div>
+  </div>
+  <p>Datasheets name the same legs differently: <b>Q7 = QH</b> (leg 9, data out), <b>DS = SER</b> (leg 10, data in from the next chip), <b>SH/LD = LOAD</b> (leg 1), inputs <b>A–H</b> are D0–D7 on some sheets.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>One switch, start to finish</h2>
+  <div class="two">
+    <div class="panelbox" id="oneBox"><svg id="one" viewBox="0 0 540 290" role="img" aria-label="A 10k pull-up from 3.3 V holds a chip input high; the piston, when pressed, connects the input to ground so it reads 0.">
+      <path d="M120 30V262" class="flow"/>
+      <text x="120" y="22" text-anchor="middle" class="t-r mid">+3.3 V</text>
+      <path d="M120 30V60" class="w r"/>
+      <rect x="108" y="60" width="24" height="64" rx="3" class="res"/>
+      <text x="144" y="90" class="mid">10k pull-up</text><text x="144" y="108" class="t-mut">one leg of the SIP</text>
+      <path d="M120 124V196" class="w k"/>
+      <circle cx="120" cy="160" r="5" class="fk"/>
+      <path d="M120 160H322" class="w s"/>
+      <text id="volt" x="108" y="156" text-anchor="end" class="mono mid">3.3 V</text>
+      <rect x="330" y="108" width="130" height="110" rx="6" class="chipb"/><rect x="322" y="156" width="8" height="8" class="leg"/>
+      <text x="395" y="150" text-anchor="middle" class="t-w mid">74HC165</text><text x="395" y="172" text-anchor="middle" class="t-w">input A · leg 11</text>
+      <text x="500" y="120" text-anchor="middle" class="t-mut">reads</text>
+      <text id="val" x="500" y="178" text-anchor="middle" class="mono" style="font-size:48px;font-weight:600">1</text>
+      <circle cx="120" cy="200" r="4.5" class="res"/><circle cx="120" cy="244" r="4.5" class="res"/>
+      <line id="arm" x1="120" y1="200" x2="120" y2="242" class="w k"/>
+      <text x="164" y="228" class="mid">piston</text>
+      <path d="M120 249V262" class="w k"/>
+      <path d="M102 262H138M109 269H131M115 276H125" class="w k"/>
+      <text x="146" y="275" class="t-mut">GND</text>
+    </svg></div>
+    <div class="in" style="gap:14px">
+      <p class="state" id="inState"><b>Open: reads 1.</b> No current flows, so the resistor pulls the input up to 3.3 V.</p>
+      <div class="row"><button class="btn pri" id="pressBtn" aria-pressed="false">Press the piston</button></div>
+      <p>The resistor is there for two reasons. Without it, an open switch leaves the input "floating" and it reads random 1s and 0s. And when the piston is pressed, it limits the current from 3.3 V to ground to a harmless 0.33 mA instead of a short circuit.</p>
+      <p>So the rule for every input is: <b>1 = open, 0 = pressed.</b> Every one of the 32 inputs is wired exactly like this.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="in">
+  <h2>The chip, leg by leg</h2>
+  <p>Looking down on a 74HC165 with its notch at the top: leg 1 is top left (often marked with a dot), legs count down the left side to 8, then up the right side from 9 to 16. All four chips are wired the same way except legs 9 and 10, which link the chain.</p>
+  <figure>
+    <div class="wide"><svg id="pin" viewBox="0 0 940 470" role="img" aria-label="74HC165 top view with every leg labelled and where it connects."></svg></div>
+    <figcaption>Also on every chip: one 100 nF capacitor from leg 16 to leg 8, legs kept short. Legs 16 and 8 are at opposite corners, so the capacitor sits across the chip or underneath it.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Why three wires are enough</h2>
+  <p>The chips work like a bucket brigade. Each chip holds 8 readings in a row, and the rows of all four chips join into one line of 32 that ends at Teensy pin 38.</p>
+  <ol class="steps">
+    <li><b>LOAD.</b> The Teensy pulses pin 13 low. Every chip copies its 8 switch readings into its row at the same instant.</li>
+    <li><b>Read.</b> The reading at the front of U1 (its input H) now sits on the DATA wire. The Teensy reads pin 38.</li>
+    <li><b>CLK.</b> One pulse on pin 37 moves every reading one place toward the Teensy. U2's front reading hops into U1 through the QH → DS link, and so on down the chain.</li>
+    <li><b>Repeat</b> read and CLK 32 times. The far end fills with 0s from U4's grounded DS. The whole read takes about a tenth of a millisecond.</li>
+  </ol>
+  <p>Try it. Click pistons to press them, then LOAD and step the clock, or run a full read.</p>
+  <div class="chain" id="chain"></div>
+  <div class="row">
+    <button class="btn" id="bLoad">LOAD</button>
+    <button class="btn" id="bClk">Read + CLK</button>
+    <button class="btn pri" id="bAll">Full read (LOAD + 32 CLK)</button>
+    <button class="btn" id="bClr">Clear</button>
+  </div>
+  <p id="msg" aria-live="polite">Press a few pistons, then LOAD.</p>
+</div></section>
+
+<section class="band alt"><div class="in">
+  <h2>Connecting the pistons, stops and toe studs</h2>
+  <ul>
+    <li>Each one is a switch with two contacts. One contact of every switch is joined to a shared <b>common</b> wire, often already inside the console harness. <b>The common goes to GND.</b></li>
+    <li>The other contact of each switch has its own wire. <b>Each wire goes to one chip input</b> (A–H), on the same perfboard strip as that input's resistor leg.</li>
+    <li>Diodes are not needed here: the keyboards use them because their keys share wires in a grid, while every switch here has its own input.</li>
+    <li>A stop tab that stays down reads 0 for as long as it is on. The firmware turns the change into note on and note off.</li>
+    <li>Unused inputs keep their pull-up and read 1 forever. Never leave an input with no pull-up.</li>
+    <li>More than 32 switches: add U5 at the far end. U5 leg 9 goes to U4 leg 10 (take U4's leg 10 off ground), U5 leg 10 goes to GND, and LOAD, CLK and power are wired like the others. The test sketch counts the chips at start-up.</li>
+  </ul>
+  <div class="note"><p><b>Still unknown: the 10-pin harness pinout.</b> Unplug it from the old organ electronics first, and never connect it to the organ's own power. With a multimeter on continuity (beep): the pin that beeps against the most pins while you press pistons is the common. Then hold one probe on the common, press one piston at a time, and find which pin beeps. The <code>bench/probe</code> sketch does this automatically. With one common, a 10-pin plug carries at most 9 switches, so the stops and toe studs probably arrive on other connectors.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Wire list for board C</h2>
+  <p>Hole-by-hole positions are in the <a href="https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP">build guide</a>. Power everything from the Teensy's 3.3 V pin, never 5 V.</p>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Wire</th><th>From</th><th>To</th></tr></thead>
+    <tbody id="wl"></tbody>
+  </table></div>
+  <p>To test: upload <code>bench/shiftreg_test</code> with <code>usb=serialmidi</code>, open the serial monitor, and press each piston. The sketch prints each one by chip and input, for example <code>U1-C (2)</code>, and sends MIDI note 36 + that number on channel 5. Send <code>l</code> to list everything pressed so far.</p>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const L=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="w ${c}"/>`;
+const P=(d,c)=>`<path d="${d}" class="w ${c}"/>`;
+const D=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="4.5" class="f${c}"/>`;
+const T=(x,y,t,cls,a)=>`<text x="${x}" y="${y}" class="${cls||''}" text-anchor="${a||'start'}">${t}</text>`;
+
+/* overview */
+let s='<defs><pattern id="holes" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" class="hole"/></pattern></defs>';
+s+='<rect x="24" y="36" width="180" height="388" rx="10" class="pcb"/>';
+s+=T(110,214,'Teensy 4.1','t-w big','middle')+T(110,238,'USB to PC','t-w','middle');
+[[56,'3.3V'],[96,'pin 13'],[124,'pin 37'],[360,'pin 38'],[404,'GND']].forEach(([y,t])=>{s+=`<circle cx="198" cy="${y}" r="5" class="pad"/>`+T(186,y+4,t,'t-w mono','end')});
+s+='<rect x="260" y="26" width="540" height="408" rx="8" class="board"/><rect x="260" y="26" width="540" height="408" rx="8" fill="url(#holes)"/>';
+s+=T(790,44,'Board C','t-mut','end');
+s+=L(204,56,790,56,'r')+L(204,404,790,404,'k')+L(204,96,660,96,'l')+L(204,124,680,124,'c');
+s+=T(268,50,'3.3 V rail','t-r')+T(268,398,'GND rail','')+T(212,90,'LOAD','t-l')+T(212,118,'CLK','t-c')+T(212,354,'DATA','t-d');
+const cx=[340,450,560,670];
+cx.forEach((x,i)=>{
+  s+=P(`M${x-10} 96V150`,'l')+P(`M${x+10} 124V150`,'c');
+  if(i<3)s+=D(x-10,96,'l')+D(x+10,124,'c');
+  s+=`<rect x="${x-25}" y="150" width="50" height="150" rx="4" class="chipb"/>`;
+  for(let k=0;k<8;k++){const y=150+(k+.5)*18.75;s+=`<rect x="${x-31}" y="${y-2.5}" width="6" height="5" class="leg"/><rect x="${x+25}" y="${y-2.5}" width="6" height="5" class="leg"/>`}
+  s+=`<path d="M${x-7} 150a7 7 0 0 0 14 0Z" class="notch"/>`;
+  s+=T(x,224,'U'+(i+1),'t-w big','middle')+T(x,246,'165','t-w mono','middle');
+});
+for(let i=1;i<4;i++){const a=cx[i]-10,b=cx[i-1]+10;s+=P(`M${a} 300V330H${b}V307`,'d')+`<path d="M${b-5} 310L${b} 301L${b+5} 310Z" class="fd"/>`}
+s+=P('M330 300V360H212','d')+'<path d="M214 354L205 360L214 366Z" class="fd"/>';
+s+=T(395,352,'QH → DS','t-d','middle');
+s+=P('M680 300V404','k')+D(680,404,'k')+T(688,390,'DS → GND','');
+s+=P('M748 146V56','r')+D(748,56,'r')+'<rect x="740" y="146" width="16" height="158" rx="3" class="sip"/>'+T(748,322,'10k pull-ups','','middle');
+const yc=k=>80+k*36;
+for(let k=0;k<8;k++){const ly=150+(k+.5)*18.75;s+=P(`M701 ${ly}H770L806 ${yc(k)}`,'s')+D(748,ly,'s')}
+s+=P('M806 368H780V404','k')+D(780,404,'k');
+s+='<rect x="806" y="62" width="30" height="356" rx="4" class="conn"/>';
+for(let k=0;k<8;k++)s+=`<circle cx="821" cy="${yc(k)}" r="4" class="pin"/>`;
+s+='<circle cx="821" cy="368" r="4" class="pin"/><circle cx="821" cy="398" r="4" class="pinh"/>'+T(821,452,'10-pin plug','','middle');
+s+='<rect x="880" y="36" width="220" height="388" rx="12" class="panel"/>'+T(990,58,'Pistons, rear view','t-iv','middle');
+for(let k=0;k<8;k++)s+=`<rect x="988" y="${yc(k)-9}" width="36" height="18" rx="3" class="swb"/>`;
+for(let k=0;k<8;k++)s+=L(836,yc(k),996,yc(k),'s')+L(1016,yc(k),1036,yc(k),'k');
+s+=P('M836 368H1036V80','k');
+for(let k=0;k<8;k++){const y=yc(k);s+=D(1036,y,'k')+`<circle cx="996" cy="${y}" r="3.5" class="lug"/><circle cx="1016" cy="${y}" r="3.5" class="lug"/><circle cx="1068" cy="${y}" r="14" class="btnc"/><circle cx="1068" cy="${y}" r="9" class="btni"/>`}
+s+=T(990,392,'shared common → GND','t-iv','middle')+T(990,412,'to U4 inputs A–H','t-iv','middle');
+$('#ov').innerHTML=s;
+
+/* single switch */
+const box=$('#oneBox'),pb=$('#pressBtn');
+const setOne=on=>{box.classList.toggle('on',on);pb.setAttribute('aria-pressed',on);pb.textContent=on?'Release the piston':'Press the piston';
+  $('#val').textContent=on?'0':'1';$('#volt').textContent=on?'0 V':'3.3 V';
+  $('#inState').innerHTML=on?'<b>Pressed: reads 0.</b> The piston connects the input straight to ground. A tiny current flows from 3.3 V through the resistor and the piston to GND (the orange dashes).':'<b>Open: reads 1.</b> No current flows, so the resistor pulls the input up to 3.3 V.'};
+pb.addEventListener('click',()=>setOne(!box.classList.contains('on')));
+$('#one').addEventListener('click',()=>setOne(!box.classList.contains('on')));
+
+/* pinout */
+const left=[[1,'SH/LD','l','LOAD → Teensy 13','same wire to all 4 chips'],[2,'CLK','c','CLK → Teensy 37','same wire to all 4 chips'],[3,'E','s','input E','switch + pull-up'],[4,'F','s','input F','switch + pull-up'],[5,'G','s','input G','switch + pull-up'],[6,'H','s','input H','switch + pull-up · first out'],[7,'QH̅','n','leave empty','upside-down copy of leg 9'],[8,'GND','k','GND rail','+ capacitor leg']];
+const right=[[16,'VCC','r','3.3 V rail','+ capacitor leg · never 5 V'],[15,'CLK INH','k','GND','always; lets the clock work'],[14,'D','s','input D','switch + pull-up'],[13,'C','s','input C','switch + pull-up'],[12,'B','s','input B','switch + pull-up'],[11,'A','s','input A','switch + pull-up · last out'],[10,'DS','d','leg 9 of the next chip','U4: GND (end of chain)'],[9,'QH','d','U1: Teensy 38 (DATA)','U2–U4: leg 10 of the chip before']];
+const tc={l:'t-l',c:'t-c',s:'t-s',n:'t-mut',k:'',r:'t-r',d:'t-d'};
+let p='<rect x="380" y="30" width="180" height="410" rx="8" class="chipb"/><path d="M456 30a14 14 0 0 0 28 0Z" class="notch"/><circle cx="398" cy="80" r="5" fill="#5a5a62"/>';
+p+=T(470,470,'74HC165 · top view','t-mut','middle');
+for(let k=0;k<8;k++){const y=30+(k+.5)*51.25,[n,nm,c,a,b]=left[k],[n2,nm2,c2,a2,b2]=right[k];
+  p+=P(`M362 ${y}H296`,c)+`<rect x="362" y="${y-6}" width="18" height="12" class="leg"/>`;
+  p+=T(392,y+5,n,'t-g mono')+T(414,y+5,nm,'t-w mid');
+  p+=T(286,y-1,a,tc[c]+' mid','end')+T(286,y+16,b,'t-mut','end');
+  p+=P(`M578 ${y}H644`,c2)+`<rect x="560" y="${y-6}" width="18" height="12" class="leg"/>`;
+  p+=T(548,y+5,n2,'t-g mono','end')+T(526,y+5,nm2,'t-w mid','end');
+  p+=T(654,y-1,a2,tc[c2]+' mid')+T(654,y+16,b2,'t-mut');}
+$('#pin').innerHTML=p;
+
+/* chain demo */
+const LET='ABCDEFGH',sw=Array(32).fill(false);let reg=Array(32).fill(null),recv=[],busy=false;
+const ch=$('#chain');
+let h='<div class="unit tn"><h4>Teensy <small>pin 38</small></h4><div class="rl">DATA wire now</div><div class="dpin" id="dpin">–</div><div class="rl">bits received (U1 first)</div><div class="recv" id="recv">none yet</div></div>';
+for(let c=0;c<4;c++){
+  h+=`<div class="unit"><h4>U${c+1} <small>${c?'sends to U'+c:'sends to Teensy'}${c==3?' · DS = GND':''}</small></h4><div class="rl">pistons (click to press)</div><div class="cells">`;
+  for(let j=0;j<8;j++){const n=c*8+7-j;h+=`<button class="pb" data-n="${n}" aria-pressed="false" aria-label="U${c+1} input ${LET[7-j]}"></button>`}
+  h+='</div><div class="rl">inside the chip</div><div class="cells">';
+  for(let j=0;j<8;j++)h+=`<div class="bit" id="b${c*8+j}">·</div>`;
+  h+='</div><div class="cells">';for(let j=0;j<8;j++)h+=`<div class="lets">${LET[7-j]}</div>`;h+='</div></div>';
+}
+ch.innerHTML=h;
+const draw=()=>{
+  for(let p2=0;p2<32;p2++){const e=$('#b'+p2),v=reg[p2];e.textContent=v===null?'·':v;e.classList.toggle('z',v===0)}
+  $('#dpin').textContent=reg[0]===null?'–':reg[0];
+  $('#recv').textContent=recv.length?recv.map((b,i)=>b+((i%8==7)?' ':'')).join(''):'none yet';
+};
+const decode=()=>{const out=[];for(let k=0;k<32;k++)if(recv[k]===0){const c=k>>3,l=7-(k&7);out.push(`U${c+1}-${LET[l]} (${c*8+l})`)}return out};
+const load=()=>{for(let q=0;q<32;q++){const c=q>>3,j=q&7;reg[q]=sw[c*8+7-j]?0:1}recv=[];draw();
+  $('#msg').textContent='LOAD: every chip copied its pistons at the same instant (pressed = 0). U1 input H is now on the DATA wire.'};
+const clk=()=>{if(reg[0]===null){$('#msg').textContent='Nothing loaded yet: press LOAD first.';return}
+  recv.push(reg[0]);reg.shift();reg.push(0);draw();
+  const n=recv.length;
+  if(n<32)$('#msg').textContent=`Read bit ${n} (U${((n-1)>>3)+1} input ${LET[7-((n-1)&7)]}), then CLK moved everything one place toward the Teensy.`;
+  else{const d=decode();$('#msg').textContent=(n==32?'All 32 read. ':`${n} read: bits past 32 are 0s from U4's grounded DS. `)+(d.length?'Pressed: '+d.join(', ')+'.':'Nothing pressed: all 1s.')}
+};
+ch.addEventListener('click',e=>{const b=e.target.closest('.pb');if(!b)return;const n=+b.dataset.n;sw[n]=!sw[n];b.setAttribute('aria-pressed',sw[n]);
+  $('#msg').textContent=`U${(n>>3)+1} input ${LET[n&7]} ${sw[n]?'pressed':'released'}. The chip only notices at the next LOAD.`});
+$('#bLoad').addEventListener('click',()=>{if(!busy)load()});
+$('#bClk').addEventListener('click',()=>{if(!busy)clk()});
+$('#bClr').addEventListener('click',()=>{if(busy)return;sw.fill(false);reg.fill(null);recv=[];ch.querySelectorAll('.pb').forEach(b=>b.setAttribute('aria-pressed','false'));draw();$('#msg').textContent='Cleared.'});
+const btns=['#bLoad','#bClk','#bAll','#bClr'].map($);
+$('#bAll').addEventListener('click',()=>{if(busy)return;load();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<32;i++)clk();return}
+  busy=true;btns.forEach(b=>b.disabled=true);let i=0;const t=setInterval(()=>{clk();if(++i>=32){clearInterval(t);busy=false;btns.forEach(b=>b.disabled=false)}},110)});
+draw();
+
+/* wire list */
+const W=[['r','3.3 V','Teensy 3.3V pin','red rail on board C'],['k','GND','Teensy GND pin','black rail on board C'],['l','LOAD','Teensy 13','leg 1 of U1, U2, U3 and U4'],['c','CLK','Teensy 37','leg 2 of U1, U2, U3 and U4'],['d','DATA','U1 leg 9','Teensy 38'],['d','Chain','U2 leg 9 / U3 leg 9 / U4 leg 9','U1 leg 10 / U2 leg 10 / U3 leg 10'],['k','End of chain','U4 leg 10','black rail'],['r','Chip power','leg 16 of every chip','red rail'],['k','Chip ground','legs 8 and 15 of every chip','black rail'],['','Capacitor','100 nF, one per chip','leg 16 to leg 8 of that chip'],['r','Pull-ups','SIP leg 1 (dot), one SIP per chip','red rail'],['s','Pull-ups','SIP legs 2–9','chip legs 11, 12, 13, 14, 3, 4, 5, 6 (A–H)'],['s','Switches','each harness switch wire','one of those same chip legs'],['k','Common','harness common','black rail'],['','Nothing','leg 7 of every chip','leave empty']];
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const col={r:'var(--red)',k:'var(--ink)',l:'var(--load)',c:'var(--clk)',d:'var(--data)',s:'var(--sw)'};
+$('#wl').innerHTML=W.map(([c,a,b,d])=>`<tr><td>${c?`<i class="sw" style="background:${col[c]}"></i>`:''}${esc(a)}</td><td>${esc(b)}</td><td>${esc(d)}</td></tr>`).join('');
+}
+</script>
+</body></html>
