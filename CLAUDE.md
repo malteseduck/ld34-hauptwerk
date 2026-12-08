@@ -30,6 +30,8 @@ DIY Teensy 4.1 USB-MIDI encoder for an LD-34 organ console (three Fatar manuals,
 
 ## Tooling
 
+- Git repo: https://github.com/malteseduck/ld34-hauptwerk (private, branch `main`). Worked on from this Windows PC and the user's MacBook: pull before editing, push after.
+
 - arduino-cli 1.6.0 is installed at `C:\Program Files\Arduino CLI\arduino-cli.exe` (installed by winget; not on PATH in already-open shells) with the PJRC Teensy core `teensy:avr` 1.62.0.
 - Compile: `arduino-cli compile --fqbn teensy:avr:teensy41:usb=serial discovery`
 - Upload: `arduino-cli upload --fqbn teensy:avr:teensy41:usb=serial -p <port> discovery` (find the port with `arduino-cli board list`; first upload may need the Teensy's program button).
