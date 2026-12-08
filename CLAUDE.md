@@ -1,0 +1,36 @@
+# LD-34 Hauptwerk MIDI conversion
+
+DIY Teensy 4.1 USB-MIDI encoder for an LD-34 organ console (three Fatar manuals, pedalboard, pistons/stops, three expression shoes), replacing the Hauptwerk Hardware Tutti.
+
+## Files
+
+- `plan.md` — goal, hardware facts, architecture, final Teensy pin map, next steps, open questions. Start here.
+- `parts.md` — parts to order now (discovery) and after discovery (full build, matches the build guide).
+- `wiring.md` — discovery wiring: plug A → Teensy 0–12, 24–26 (one long edge); plug B → 23–14, 41–36 (other edge). Pin 13 (LED) and power pads skipped. Must match `PINS[]` in the sketch.
+- `bench/` — bench-test sketches on the final pin map: `probe` (pedal/piston harness pairs + diode direction, usb=serial), `matrix_test` (reversed-diode key scan, MIDI ch 1–4), `shiftreg_test` (74HC165 chain, MIDI ch 5), `expression_test` (pots, CC 1–3 ch 6); the last three need `usb=serialmidi`. `bench/bench-tests.html` is the source of the Bench tests artifact: https://claude.ai/artifact/P7YK1v5Z973xPX1JoiBaHQ
+- `discovery/discovery.ino` — (outdated: the newer `discovery` and `fatar_discovery.ino` are on the user's MacBook and should replace it) Arduino/Teensy sketch that maps one Fatar manual's connector pinout over USB serial (strobe, BR and MK pins per key).
+- Full-build schematic (rev C, claude.ai artifact): https://claude.ai/artifact/WBPXuMfGGGT8y4W3Swnn8M
+- Build guide (hole-by-hole layout of boards A/B/C, wire lists, checks; paste discovery output into it to redraw board B): https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP. Source: scratchpad copy only; re-read the artifact before editing.
+
+## Key facts and decisions
+
+- Fatar ribbon ends are **TE Micro-MaTch 16-pin male-on-wire plugs** (red, zigzag 1.27 mm contacts), confirmed by the user from the actual cable on 2026-11-12. Earlier notes saying "2.54 mm IDC, not Micro-MaTch" were wrong. Adafruit 2104 / 2.54 mm headers do not mate with them directly. Decision: the user makes **new cables** per keyboard plug: TE Micro-MaTch male-on-wire 8-215083-6 crimped onto the cut end of half a pre-made 2×8 2.54 mm IDC cable (one cable cut in half = two keyboard cables). Wire n = pin n on both, so maps are unchanged. Original cables stay untouched as spares.
+- Breadboard hookup uses Adafruit 2104 IDC breakouts (fed by the new cables) and Adafruit 1957 male-male jumpers.
+- Teensy 4.1 is 3.3 V only; never connect 5 V to any pin. All 74HC165s, pull-ups and pots run from the Teensy's 3V3.
+- Only the BR contact set is wired (no velocity). Strobe bus T0–T7 is shared by all manuals.
+- One MIDI channel per division: Man I–III = 1–3, Pedal = 4, pistons/stops = 5, expression CC 1–3 on 6. Manual note = 36 + group×8 + strobe index.
+
+## Status / open questions
+
+- Discovery done 2026-12-06 (all 61 keys; map is in the build guide artifact). Both plugs share one layout: even pins 2–16 = T7..T0, BR at 13/9/5/1, MK at 15/11/7/3; J1 bass = groups 0–3, J2 treble = groups 4–7.
+- Diodes have their **anodes on the T lines**, opposite to the schematic: firmware drives BR lines LOW one at a time and reads T0–T7 (pins 0–7) with pull-ups. Board wiring unchanged.
+- Odd/even pins read swapped between the two plugs during discovery (one tester breakout's leg rows likely swapped): beep-check pin 1 on the 2104 before soldering board B.
+- Unverified: whether the pedalboard is a diode matrix with anodes on the rows (now required to share pins 0–7) or plain switches, the 10-pin piston harness pinout, piston/stop count.
+- 4× 74HC165 gives only 32 inputs; count pistons/stops/toe studs and add chips if needed.
+
+## Tooling
+
+- arduino-cli 1.6.0 is installed at `C:\Program Files\Arduino CLI\arduino-cli.exe` (installed by winget; not on PATH in already-open shells) with the PJRC Teensy core `teensy:avr` 1.62.0.
+- Compile: `arduino-cli compile --fqbn teensy:avr:teensy41:usb=serial discovery`
+- Upload: `arduino-cli upload --fqbn teensy:avr:teensy41:usb=serial -p <port> discovery` (find the port with `arduino-cli board list`; first upload may need the Teensy's program button).
+- Serial monitor: `arduino-cli monitor -p <port>`.
