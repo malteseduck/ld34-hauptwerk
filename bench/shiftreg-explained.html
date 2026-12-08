@@ -13,7 +13,8 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#13110f);--ink:light-dark(#1d1a17,#ece6de);--mut:light-dark(#6a6158,#a69c91);--rule:light-dark(#e6dfd6,#2f2a25);--soft:light-dark(#f8f5f1,#1b1815);
 --wal:light-dark(#5a3923,#3a2516);--wal2:light-dark(#8a5d3b,#4d3320);--ivory:#f5edd9;
---red:light-dark(#cf2f27,#ff6a5f);--load:light-dark(#2160c4,#6ea3ff);--clk:light-dark(#c96f00,#ffab3f);--data:light-dark(#138046,#4fd08a);--sw:light-dark(#7444bd,#b78cf5);
+--red:light-dark(#cf2f27,#ff6a5f);--load:light-dark(#8b5a2b,#c99462);--clk:light-dark(#7d868e,#b3bcc4);--data:light-dark(#e07b1a,#ffa24d);--sw:light-dark(#7444bd,#b78cf5);--amp:light-dark(#d9a400,#ffd34d);
+--pcbg:light-dark(#dde8e0,#1a2a21);--pcbe:light-dark(#b5c8bb,#2f4a3a);--strip:light-dark(#c79a68,#8a6a45);--bhole:light-dark(#f7f3ec,#0d1310);--silk:light-dark(#3f574a,#a3c4b0);--case:light-dark(rgba(18,24,30,.6),rgba(230,236,242,.5));
 --board:light-dark(#efe3c4,#2b2418);--hole:light-dark(#d6c59f,#3f3425);--pcb:light-dark(#1d6a48,#17543a);--chip:#1e1e21}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -52,7 +53,7 @@ svg .mono{font-family:"IBM Plex Mono",monospace}svg .big{font-size:18px;font-wei
 @media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}}
 .panelbox{border:1px solid var(--rule);border-radius:12px;background:var(--bg);padding:10px}
 #one{width:100%;height:auto;display:block;cursor:pointer}
-.flow{fill:none;stroke:var(--clk);stroke-width:6;stroke-dasharray:4 10;opacity:0;animation:fl .8s linear infinite}
+.flow{fill:none;stroke:var(--amp);stroke-width:6;stroke-dasharray:4 10;opacity:0;animation:fl .8s linear infinite}
 .on .flow{opacity:.9}@keyframes fl{to{stroke-dashoffset:-14}}
 #arm{transition:transform .15s;transform-origin:120px 200px;transform:rotate(-32deg)}.on #arm{transform:rotate(0deg)}
 .res{fill:var(--bg);stroke:var(--ink);stroke-width:2}
@@ -72,7 +73,7 @@ svg .mono{font-family:"IBM Plex Mono",monospace}svg .big{font-size:18px;font-wei
 .pb{aspect-ratio:1;border-radius:50%;border:2px solid #b9a77f;background:var(--ivory);cursor:pointer;padding:0}
 .pb[aria-pressed=true]{background:#6a5a3c;border-color:#3e331f;box-shadow:inset 0 3px 5px #0007}
 .bit{aspect-ratio:1;display:grid;place-items:center;border-radius:5px;background:var(--chip);color:#fff;font:500 14px "IBM Plex Mono",monospace;transition:background .2s}
-.bit.z{background:var(--clk);color:#1b1206}
+.bit.z{background:var(--amp);color:#1b1206}
 .lets{font:13px "IBM Plex Mono",monospace;color:var(--mut);text-align:center}
 .dpin{font:600 40px "IBM Plex Mono",monospace;line-height:1}
 .recv{font:14px "IBM Plex Mono",monospace;overflow-wrap:anywhere;color:#fff}
@@ -83,6 +84,19 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 .tw{border:1px solid var(--rule);border-radius:12px;background:var(--bg);overflow:hidden}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .note{border-left:4px solid var(--clk);padding:14px 18px;max-width:70ch;background:var(--bg)}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;justify-self:start}
+.seg button{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg button:focus-visible{outline:3px solid var(--load);outline-offset:-5px}
+.v-b{display:none}.bbm .v-d{display:none}.bbm .v-b{display:revert}
+.wide svg.bb{min-width:1100px}.wide.zoom svg.bb{min-width:620px;max-width:760px;margin:0 auto}
+.bb .pcbr{fill:var(--pcbg);stroke:var(--pcbe);stroke-width:2}
+.bb .railp{stroke:#d93a2b;stroke-width:2;opacity:.8}.bb .railn{stroke:#2d6fd8;stroke-width:2;opacity:.8}
+.bb .st{stroke:var(--strip);stroke-linecap:round;opacity:.55}.bb .pd{fill:var(--strip)}.bb .hl{fill:var(--bhole)}
+.bb text.sk{fill:var(--silk);font-family:"IBM Plex Mono",monospace}
+.bb .bd{fill:#2c3542}.bb .lg{fill:#e5c07b;stroke:#2c3542}.bb text.lt{fill:#2c3542;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.bb text.bt{fill:#eef2f5}.bb .rs{fill:#d8c39b;stroke:#6b5530}.bb .cp{fill:#e2b33c;stroke:#7a5a12}.bb .hd{fill:#1f2328}.bb .hp{fill:#e5c07b}
+.bb .wc{fill:none;stroke:var(--case);stroke-linecap:round}.bb .ww{fill:none;stroke-linecap:round}.bb .sd{fill:#9aa4ad}
+.bb g.wr:hover .ww{stroke-width:6px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.flow{animation:none}#arm,.bit{transition:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
@@ -98,9 +112,11 @@ th{font-size:14px;color:var(--mut);font-weight:500}
     <span><i style="background:var(--load)"></i>LOAD · Teensy 13</span><span><i style="background:var(--clk)"></i>CLK · Teensy 37</span>
     <span><i style="background:var(--data)"></i>DATA · Teensy 38</span><span><i style="background:var(--sw)"></i>switch wires</span>
   </div>
+  <div class="seg" role="group" aria-label="Drawing style"><button data-v="d" aria-pressed="true">Diagram</button><button data-v="b" aria-pressed="false">Breadboard</button></div>
   <figure>
-    <div class="wide"><svg id="ov" viewBox="0 0 1120 466" role="img" aria-label="Pistons wired through a 10-pin plug to board C, where four 74HC165 chips pass their readings along a chain to Teensy pin 38; LOAD and CLK go from the Teensy to every chip."></svg></div>
-    <figcaption>The whole path, left to right: Teensy, board C with chips U1 to U4, the harness plug, the pistons. Eight pistons are drawn going to U4; U1, U2 and U3 each take eight more the same way. Simplified: every chip also needs 3.3 V, GND and a capacitor, and the real leg numbers are in "The chip, leg by leg" below. On a narrow screen, scroll sideways.</figcaption>
+    <div class="wide v-d"><svg id="ov" viewBox="0 0 1120 466" role="img" aria-label="Pistons wired through a 10-pin plug to board C, where four 74HC165 chips pass their readings along a chain to Teensy pin 38; LOAD and CLK go from the Teensy to every chip."></svg></div>
+    <div class="wide v-b" id="bbAll"></div>
+    <figcaption><span class="v-b">Board C hole by hole, the same layout as the <a href="../build-guide.html#boardC">build guide</a>. Hold the board with row 1 on your left and column a nearest you. The five holes a–e of one row are a single copper strip, and so are f–j, so parts in the same half-row are joined. The printed red and blue lines are the + and − rails. Wires running off the edge go to the Teensy. The same holes work on a solderless 830-point breadboard for bench testing. Hover a wire to see what it joins.</span><span class="v-d">The whole path, left to right: Teensy, board C with chips U1 to U4, the harness plug, the pistons. Eight pistons are drawn going to U4; U1, U2 and U3 each take eight more the same way. Simplified: every chip also needs 3.3 V, GND and a capacitor, and the real leg numbers are in "The chip, leg by leg" below. On a narrow screen, scroll sideways.</span></figcaption>
   </figure>
 </div></section>
 
@@ -114,7 +130,7 @@ th{font-size:14px;color:var(--mut);font-weight:500}
     <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="100" y1="6" x2="100" y2="38" class="y"/><line x1="82" y1="38" x2="118" y2="38" class="y"/><line x1="89" y1="46" x2="111" y2="46" class="y"/><line x1="95" y1="54" x2="105" y2="54" class="y"/></svg><h3>Ground (GND)</h3><p>Goes to the black GND rail, which goes to a Teensy GND pin. Every ground symbol is the same wire.</p></div>
     <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="35" x2="104" y2="35" class="y"/><text x="112" y="41" style="font:600 17px 'IBM Plex Mono';fill:currentColor">+3V3</text></svg><h3>Name at a wire's end</h3><p>A net label. <code>+3V3</code> means "goes to the 3.3 V rail". Every label with the same name is the same wire, even when no line is drawn.</p></div>
     <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="40" x2="70" y2="40" class="y"/><rect x="70" y="32" width="60" height="16" rx="2" class="y"/><line x1="130" y1="40" x2="180" y2="40" class="y"/><text x="100" y="22" text-anchor="middle" style="font:15px 'IBM Plex Mono';fill:currentColor">10k</text></svg><h3>Box = resistor</h3><p>A resistor, 10k = 10,000 ohms. Either way round. Some drawings use a zigzag instead.</p></div>
-    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="30" y1="12" x2="170" y2="12" class="y"/><circle cx="30" cy="12" r="5" class="yf"/><g class="y"><line x1="60" y1="12" x2="60" y2="22"/><rect x="54" y="22" width="12" height="24" rx="2"/><line x1="60" y1="46" x2="60" y2="64"/><line x1="95" y1="12" x2="95" y2="22"/><rect x="89" y="22" width="12" height="24" rx="2"/><line x1="95" y1="46" x2="95" y2="64"/><line x1="130" y1="12" x2="130" y2="22"/><rect x="124" y="22" width="12" height="24" rx="2"/><line x1="130" y1="46" x2="130" y2="64"/></g><text x="160" y="50" style="font:17px 'IBM Plex Sans';fill:currentColor">…</text></svg><h3>Resistor network (SIP-9)</h3><p>Eight 10k resistors in one black 9-leg part. Leg 1, marked with a dot, is their shared end and goes to 3.3 V. Legs 2–9 each go to one chip input.</p></div>
+    <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="30" y1="35" x2="170" y2="35" class="y" style="stroke-width:12;opacity:.25"/><circle cx="30" cy="35" r="6" class="yf"/><circle cx="65" cy="35" r="6" class="yf"/><circle cx="100" cy="35" r="6" class="yf"/><circle cx="135" cy="35" r="6" class="yf"/><circle cx="170" cy="35" r="6" class="yf"/><text x="30" y="62" text-anchor="middle" style="font:13px 'IBM Plex Mono';fill:currentColor">a</text><text x="65" y="62" text-anchor="middle" style="font:13px 'IBM Plex Mono';fill:currentColor">b</text><text x="100" y="62" text-anchor="middle" style="font:13px 'IBM Plex Mono';fill:currentColor">c</text><text x="135" y="62" text-anchor="middle" style="font:13px 'IBM Plex Mono';fill:currentColor">d</text><text x="170" y="62" text-anchor="middle" style="font:13px 'IBM Plex Mono';fill:currentColor">e</text></svg><h3>Breadboard strip</h3><p>On the breadboard, holes a–e of one row are joined underneath, and so are f–j. Two parts in the same half-row are connected without a wire.</p></div>
     <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="35" x2="94" y2="35" class="y"/><line x1="94" y1="16" x2="94" y2="54" class="y"/><line x1="106" y1="16" x2="106" y2="54" class="y"/><line x1="106" y1="35" x2="180" y2="35" class="y"/></svg><h3>Two plates = capacitor</h3><p>The small 100 nF ceramic (marked 104). No polarity. It smooths the chip's power, so solder it right at the chip's power legs.</p></div>
     <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="20" y1="45" x2="70" y2="45" class="y"/><circle cx="74" cy="45" r="4" class="y"/><line x1="76" y1="43" x2="124" y2="20" class="y"/><circle cx="128" cy="45" r="4" class="y"/><line x1="132" y1="45" x2="180" y2="45" class="y"/></svg><h3>Switch (contact)</h3><p>A piston, stop or toe stud. Pressing it closes the gap and joins its two wires.</p></div>
     <div class="card"><svg viewBox="0 0 200 70" aria-hidden="true"><rect x="70" y="6" width="80" height="58" rx="4" class="y"/><line x1="40" y1="22" x2="70" y2="22" class="y"/><line x1="40" y1="48" x2="70" y2="48" class="y"/><text x="54" y="17" text-anchor="middle" style="font:13px 'IBM Plex Mono';fill:currentColor">1</text><text x="54" y="43" text-anchor="middle" style="font:13px 'IBM Plex Mono';fill:currentColor">2</text><text x="110" y="40" text-anchor="middle" style="font:600 15px 'IBM Plex Sans';fill:currentColor">U1</text></svg><h3>Box with legs = chip</h3><p>U1 is chip number 1. Small numbers are leg numbers on the real chip; names say what each leg does.</p></div>
@@ -132,7 +148,7 @@ th{font-size:14px;color:var(--mut);font-weight:500}
       <text x="120" y="22" text-anchor="middle" class="t-r mid">+3.3 V</text>
       <path d="M120 30V60" class="w r"/>
       <rect x="108" y="60" width="24" height="64" rx="3" class="res"/>
-      <text x="144" y="90" class="mid">10k pull-up</text><text x="144" y="108" class="t-mut">one leg of the SIP</text>
+      <text x="144" y="90" class="mid">10k pull-up</text><text x="144" y="108" class="t-mut">one of 32</text>
       <path d="M120 124V196" class="w k"/>
       <circle cx="120" cy="160" r="5" class="fk"/>
       <path d="M120 160H322" class="w s"/>
@@ -161,8 +177,10 @@ th{font-size:14px;color:var(--mut);font-weight:500}
   <h2>The chip, leg by leg</h2>
   <p>Looking down on a 74HC165 with its notch at the top: leg 1 is top left (often marked with a dot), legs count down the left side to 8, then up the right side from 9 to 16. All four chips are wired the same way except legs 9 and 10, which link the chain.</p>
   <figure>
-    <div class="wide"><svg id="pin" viewBox="0 0 940 470" role="img" aria-label="74HC165 top view with every leg labelled and where it connects."></svg></div>
-    <figcaption>Also on every chip: one 100 nF capacitor from leg 16 to leg 8, legs kept short. Legs 16 and 8 are at opposite corners, so the capacitor sits across the chip or underneath it.</figcaption>
+    <div class="seg" role="group" aria-label="Drawing style"><button data-v="d" aria-pressed="true">Diagram</button><button data-v="b" aria-pressed="false">Breadboard</button></div>
+    <div class="wide v-d"><svg id="pin" viewBox="0 0 940 470" role="img" aria-label="74HC165 top view with every leg labelled and where it connects."></svg></div>
+    <div class="wide zoom v-b" id="bbZoom"></div>
+    <figcaption><span class="v-d">Also on every chip: one 100 nF capacitor between the leg 16 strip and the leg 15 strip (leg 15 is grounded), right beside the chip.</span><span class="v-b">U1 on board C, rows 1–13. Leg 1 goes in hole 4e and leg 16 in 4f, with the notch toward row 1. Each input row has a 10k resistor standing up from the + rail and a header pin where its piston wire pushes on. U2, U3 and U4 repeat this pattern at rows 17, 30 and 43. Wires running off the right edge go to U2.</span></figcaption>
   </figure>
 </div></section>
 
@@ -189,8 +207,8 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 <section class="band alt"><div class="in">
   <h2>Connecting the pistons, stops and toe studs</h2>
   <ul>
-    <li>Each one is a switch with two contacts. One contact of every switch is joined to a shared <b>common</b> wire, often already inside the console harness. <b>The common goes to GND.</b></li>
-    <li>The other contact of each switch has its own wire. <b>Each wire goes to one chip input</b> (A–H), on the same perfboard strip as that input's resistor leg.</li>
+    <li>Each one is a switch with two contacts. One contact of every switch is joined to a shared <b>common</b> wire, often already inside the console harness. <b>The common goes to a GND pin</b> (board C, rows 54 and 57).</li>
+    <li>The other contact of each switch has its own wire. <b>Each wire goes to one chip input</b> (A–H): it pushes onto that input's header pin on board C.</li>
     <li>Diodes are not needed here: the keyboards use them because their keys share wires in a grid, while every switch here has its own input.</li>
     <li>A stop tab that stays down reads 0 for as long as it is on. The firmware turns the change into note on and note off.</li>
     <li>Unused inputs keep their pull-up and read 1 forever. Never leave an input with no pull-up.</li>
@@ -201,9 +219,9 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 
 <section class="band"><div class="in">
   <h2>Wire list for board C</h2>
-  <p>Hole-by-hole positions are in the <a href="https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP">build guide</a>. Power everything from the Teensy's 3.3 V pin, never 5 V.</p>
+  <p>Every part and wire on board C by hole, matching the breadboard drawing and the <a href="../build-guide.html#boardC">build guide</a>. <b>4e</b> means row 4, column e. Power everything from the Teensy's 3.3 V pin, never 5 V.</p>
   <div class="tw"><table class="stack">
-    <thead><tr><th>Wire</th><th>From</th><th>To</th></tr></thead>
+    <thead><tr><th>What</th><th>Holes</th><th>Joins</th></tr></thead>
     <tbody id="wl"></tbody>
   </table></div>
   <p>To test: upload <code>bench/shiftreg_test</code> with <code>usb=serialmidi</code>, open the serial monitor, and press each piston. The sketch prints each one by chip and input, for example <code>U1-C (2)</code>, and sends MIDI note 36 + that number on channel 5. Send <code>l</code> to list everything pressed so far.</p>
@@ -239,7 +257,7 @@ for(let i=1;i<4;i++){const a=cx[i]-10,b=cx[i-1]+10;s+=P(`M${a} 300V330H${b}V307`
 s+=P('M330 300V360H212','d')+'<path d="M214 354L205 360L214 366Z" class="fd"/>';
 s+=T(395,352,'QH → DS','t-d','middle');
 s+=P('M680 300V404','k')+D(680,404,'k')+T(688,390,'DS → GND','');
-s+=P('M748 146V56','r')+D(748,56,'r')+'<rect x="740" y="146" width="16" height="158" rx="3" class="sip"/>'+T(748,322,'10k pull-ups','','middle');
+s+=P('M748 146V56','r')+D(748,56,'r')+'<rect x="740" y="146" width="16" height="158" rx="3" class="sip"/>'+T(748,322,'8 × 10k pull-ups','','middle');
 const yc=k=>80+k*36;
 for(let k=0;k<8;k++){const ly=150+(k+.5)*18.75;s+=P(`M701 ${ly}H770L806 ${yc(k)}`,'s')+D(748,ly,'s')}
 s+=P('M806 368H780V404','k')+D(780,404,'k');
@@ -258,7 +276,7 @@ $('#ov').innerHTML=s;
 const box=$('#oneBox'),pb=$('#pressBtn');
 const setOne=on=>{box.classList.toggle('on',on);pb.setAttribute('aria-pressed',on);pb.textContent=on?'Release the piston':'Press the piston';
   $('#val').textContent=on?'0':'1';$('#volt').textContent=on?'0 V':'3.3 V';
-  $('#inState').innerHTML=on?'<b>Pressed: reads 0.</b> The piston connects the input straight to ground. A tiny current flows from 3.3 V through the resistor and the piston to GND (the orange dashes).':'<b>Open: reads 1.</b> No current flows, so the resistor pulls the input up to 3.3 V.'};
+  $('#inState').innerHTML=on?'<b>Pressed: reads 0.</b> The piston connects the input straight to ground. A tiny current flows from 3.3 V through the resistor and the piston to GND (the yellow dashes).':'<b>Open: reads 1.</b> No current flows, so the resistor pulls the input up to 3.3 V.'};
 pb.addEventListener('click',()=>setOne(!box.classList.contains('on')));
 $('#one').addEventListener('click',()=>setOne(!box.classList.contains('on')));
 
@@ -314,11 +332,98 @@ $('#bAll').addEventListener('click',()=>{if(busy)return;load();
   busy=true;btns.forEach(b=>b.disabled=true);let i=0;const t=setInterval(()=>{clk();if(++i>=32){clearInterval(t);busy=false;btns.forEach(b=>b.disabled=false)}},110)});
 draw();
 
-/* wire list */
-const W=[['r','3.3 V','Teensy 3.3V pin','red rail on board C'],['k','GND','Teensy GND pin','black rail on board C'],['l','LOAD','Teensy 13','leg 1 of U1, U2, U3 and U4'],['c','CLK','Teensy 37','leg 2 of U1, U2, U3 and U4'],['d','DATA','U1 leg 9','Teensy 38'],['d','Chain','U2 leg 9 / U3 leg 9 / U4 leg 9','U1 leg 10 / U2 leg 10 / U3 leg 10'],['k','End of chain','U4 leg 10','black rail'],['r','Chip power','leg 16 of every chip','red rail'],['k','Chip ground','legs 8 and 15 of every chip','black rail'],['','Capacitor','100 nF, one per chip','leg 16 to leg 8 of that chip'],['r','Pull-ups','SIP leg 1 (dot), one SIP per chip','red rail'],['s','Pull-ups','SIP legs 2–9','chip legs 11, 12, 13, 14, 3, 4, 5, 6 (A–H)'],['s','Switches','each harness switch wire','one of those same chip legs'],['k','Common','harness common','black rail'],['','Nothing','leg 7 of every chip','leave empty']];
+/* board C hole by hole: same layout as build-guide.html, board C */
+const BY={'F-':0,'F+':1,j:2.5,i:3.5,h:4.5,g:5.5,f:6.5,e:9.5,d:10.5,c:11.5,b:12.5,a:13.5,'N+':15,'N-':16};
+const BC=['j','i','h','g','f','e','d','c','b','a'],RAILS=['F-','F+','N+','N-'],isFar=c=>BY[c]<8;
+const hn=h=>h.c.length>1?`${h.c[0]=='F'?'far':'near'} ${h.c[1]=='+'?'+':'−'} rail (row ${h.r})`:`${h.r}${h.c}`;
+const NR=[4,17,30,43],NEAR=['SH/LD','CLK','E','F','G','H','QH̅','GND'],FAR=['VCC','INH','D','C','B','A','DS','QH'];
+const BW=[],BP=[],BX=[],bw=(col,a,b,what)=>BW.push({col,a,b,what});
+NR.forEach((r,u)=>{const U='U'+(u+1);
+  BP.push({t:'dip',r,U},{t:'cap',a:{r,c:'h'},b:{r:r+1,c:'h'}});
+  for(let k=0;k<4;k++)BP.push({t:'res',a:{r:r+2+k,c:'N+'},b:{r:r+2+k,c:'a'}},{t:'res',a:{r:r+2+k,c:'F+'},b:{r:r+2+k,c:'j'}});
+  BP.push({t:'hdr',holes:[0,1,2,3].map(k=>({r:r+2+k,c:'c'})),labs:NEAR.slice(2,6),lc:'b'},{t:'hdr',holes:[0,1,2,3].map(k=>({r:r+2+k,c:'h'})),labs:FAR.slice(2,6),lc:'i'});
+  bw('r',{r,c:'j'},{r,c:'F+'},`${U} leg 16 (VCC) to 3.3 V`);
+  bw('k',{r:r+1,c:'j'},{r:r+1,c:'F-'},`${U} leg 15 (CLK INH) to GND`);
+  bw('k',{r:r+7,c:'a'},{r:r+7,c:'N-'},`${U} leg 8 to GND`);
+  if(u<3){const n=NR[u+1],V='U'+(u+2);
+    bw('l',{r,c:'c'},{r:n,c:'d'},`LOAD: ${U} leg 1 to ${V} leg 1`);
+    bw('c',{r:r+1,c:'c'},{r:n+1,c:'d'},`CLK: ${U} leg 2 to ${V} leg 2`);
+    bw('d',{r:n+7,c:'g'},{r:r+6,c:'g'},`DATA: ${V} leg 9 (QH) to ${U} leg 10 (DS)`);
+  }else bw('k',{r:r+6,c:'j'},{r:r+6,c:'F-'},'U4 leg 10 (DS) to GND: end of the chain');
+});
+for(const r of [54,57]){BP.push({t:'hdr',holes:['b','c','d','e'].map(c=>({r,c})),gnd:1},{t:'hdr',holes:['f','g','h','i'].map(c=>({r,c})),gnd:1});
+  bw('k',{r,c:'a'},{r,c:'N-'},`GND pins, row ${r} near side`);bw('k',{r,c:'j'},{r,c:'F-'},`GND pins, row ${r} far side`)}
+bw('k',{r:59,c:'N-'},{r:59,c:'F-'},'joins the two − rails');
+bw('r',{r:60,c:'N+'},{r:60,c:'F+'},'joins the two + rails');
+BX.push({col:'k',h:{r:1,c:'N-'},tag:'to Teensy GND',what:'GND from the Teensy'},{col:'r',h:{r:2,c:'N+'},tag:'to Teensy 3.3V',what:'3.3 V from the Teensy'},
+  {col:'l',h:{r:4,c:'d'},tag:'to Teensy 13 (LOAD)',what:'LOAD: Teensy 13 to U1 leg 1'},{col:'c',h:{r:5,c:'d'},tag:'to Teensy 37 (CLK)',what:'CLK: Teensy 37 to U1 leg 2'},
+  {col:'d',h:{r:11,c:'g'},tag:'to Teensy 38 (DATA)',what:'DATA: U1 leg 9 (QH) to Teensy 38'});
+const CV={r:'var(--red)',k:'var(--ink)',l:'var(--load)',c:'var(--clk)',d:'var(--data)'},CN={r:'Red',k:'Black',l:'Brown',c:'Grey',d:'Orange'};
+
+function bb(from,to,P,big){
+  const ML=36,MT=big?92:96,H=MT+17*P+MT,W=ML+(to-from+2)*P+16,X=r=>ML+(r-from+1)*P,Yc=c=>MT+P*.5+BY[c]*P,inR=r=>r>=from&&r<=to;
+  const tx=(x,y,t,cls,fs,a,extra)=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${a||'middle'}" dominant-baseline="central" style="font-size:${fs}px" ${extra||''}>${t}</text>`;
+  let s=`<svg class="bb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Board C rows ${from} to ${to}: every part and wire in its hole">`;
+  s+=`<rect class="pcbr" x="${ML}" y="${MT}" width="${(to-from+2)*P}" height="${17*P}" rx="8"/>`;
+  const xa=X(from)-P*.45,xb=X(to)+P*.45,sk=big?14:10;
+  for(const c of RAILS)s+=`<line x1="${xa}" x2="${xb}" y1="${Yc(c)}" y2="${Yc(c)}" class="${c[1]=='+'?'railp':'railn'}"/>`+tx(ML+P*.5,Yc(c),c[1]=='+'?'+':'−','sk',sk+2);
+  for(let r=from;r<=to;r++){const x=X(r);
+    s+=`<line x1="${x}" x2="${x}" y1="${Yc('j')}" y2="${Yc('f')}" class="st" stroke-width="${P*.38}"/><line x1="${x}" x2="${x}" y1="${Yc('e')}" y2="${Yc('a')}" class="st" stroke-width="${P*.38}"/>`;
+    for(const c of BC.concat(RAILS))s+=`<circle cx="${x}" cy="${Yc(c)}" r="${P*.2}" class="pd"/><circle cx="${x}" cy="${Yc(c)}" r="${P*.09}" class="hl"/>`;
+    s+=tx(x,MT+P*2.28,r,'sk',sk)+tx(x,MT+P*14.78,r,'sk',sk);
+  }
+  for(const c of BC)s+=tx(ML+P*.5,Yc(c),c,'sk',sk,'middle','font-weight="600"');
+  for(const c of BP){
+    if(c.t=='dip'){if(!inR(c.r))continue;const x0=X(c.r)-P*.55,x1=X(c.r+7)+P*.55,y0=Yc('f')-P*.55,y1=Yc('e')+P*.55,cy=(y0+y1)/2;
+      s+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="3" class="bd"/><path d="M${x0} ${cy-P*.3}a${P*.3} ${P*.3} 0 0 1 0 ${P*.6}Z" fill="var(--pcbg)"/>`;
+      s+=tx((x0+x1)/2,cy,big?c.U+' · 74HC165':c.U,'bt',big?16:13,'middle','font-weight="600"');
+      for(let k=0;k<8;k++){const x=X(c.r+k);
+        s+=`<circle cx="${x}" cy="${Yc('e')}" r="${P*.36}" class="lg"/><circle cx="${x}" cy="${Yc('f')}" r="${P*.36}" class="lg"/>`+tx(x,Yc('e'),k+1,'lt',big?13:7)+tx(x,Yc('f'),16-k,'lt',big?13:7);
+        if(big)s+=tx(x,Yc('e')-P*.78,NEAR[k],'bt',11)+tx(x,Yc('f')+P*.78,FAR[k],'bt',11);
+      }}
+    if(c.t=='res'){if(!inR(c.a.r))continue;const x=X(c.a.r),ya=Yc(c.a.c),yb=Yc(c.b.c),y0=Math.min(ya,yb),hh=Math.abs(yb-ya);
+      s+=`<line x1="${x}" y1="${ya}" x2="${x}" y2="${yb}" stroke="#8a8f95" stroke-width="1.4"/><rect x="${x-P*.17}" y="${y0+hh*.18}" width="${P*.34}" height="${hh*.64}" rx="${P*.12}" class="rs"/><circle cx="${x}" cy="${ya}" r="${P*.13}" class="sd"/><circle cx="${x}" cy="${yb}" r="${P*.13}" class="sd"/>`;
+      if(big)s+=tx(x,y0+hh/2,'10k','lt',9,'middle',`transform="rotate(-90 ${x} ${y0+hh/2})"`)}
+    if(c.t=='cap'){if(!inR(c.a.r))continue;const ax=X(c.a.r),bx=X(c.b.r),y=Yc(c.a.c);
+      s+=`<line x1="${ax}" y1="${y}" x2="${bx}" y2="${y}" stroke="#8a8f95" stroke-width="1.6"/><ellipse cx="${(ax+bx)/2}" cy="${y-P*.38}" rx="${P*.42}" ry="${P*.3}" class="cp"/><circle cx="${ax}" cy="${y}" r="${P*.15}" class="sd"/><circle cx="${bx}" cy="${y}" r="${P*.15}" class="sd"/>`;
+      if(big)s+=tx((ax+bx)/2,y-P*.38,'104','lt',10)}
+    if(c.t=='hdr'){c.holes.forEach((h,i)=>{if(!inR(h.r))return;const x=X(h.r),y=Yc(h.c);
+      s+=`<rect x="${x-P*.42}" y="${y-P*.42}" width="${P*.84}" height="${P*.84}" class="hd"/><rect x="${x-P*.13}" y="${y-P*.13}" width="${P*.26}" height="${P*.26}" class="hp"/>`;
+      if(c.labs)s+=tx(x,Yc(c.lc),c.labs[i],'sk',big?15:9,'middle','font-weight="700"')});
+      if(c.gnd&&inR(c.holes[0].r)&&c.holes[0].c=='b')s+=tx(X(55.5),Yc('c'),'GND','sk',big?13:9,'middle','font-weight="700"')+tx(X(55.5),Yc('h'),'GND','sk',big?13:9,'middle','font-weight="700"')}
+  }
+  const wire=(d,col,ends,what,extra)=>`<g class="wr"><title>${CN[col]} wire: ${what}</title><path d="${d}" class="wc" stroke-width="${P*.3}"/><path d="${d}" class="ww" stroke-width="${P*.19}" style="stroke:${CV[col]}"/>${ends.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${P*.16}" class="sd"/>`).join('')}${extra||''}</g>`;
+  for(const w of BW){if(!inR(w.a.r)&&!inR(w.b.r))continue;const ax=X(w.a.r),ay=Yc(w.a.c),bx=X(w.b.r),by=Yc(w.b.c),dx=bx-ax;let d;
+    if(Math.abs(dx)<1)d=`M${ax} ${ay}L${bx} ${by}`;
+    else{const L=Math.hypot(dx,by-ay),sg=(isFar(w.a.c)&&isFar(w.b.c))?-1:(!isFar(w.a.c)&&!isFar(w.b.c))?1:(dx>0?-1:1),bu=Math.min(P*2.6,L*.22)*sg;d=`M${ax} ${ay}Q${(ax+bx)/2} ${(ay+by)/2+bu} ${bx} ${by}`}
+    s+=wire(d,w.col,[[ax,ay],[bx,by]].filter((_,i)=>inR(i?w.b.r:w.a.r)),w.what)}
+  for(const e of BX){if(!inR(e.h.r))continue;const x=X(e.h.r),y=Yc(e.h.c),f=isFar(e.h.c),ey=f?MT-8:MT+17*P+8,ty=f?MT-14:MT+17*P+14;
+    s+=wire(`M${x} ${y}L${x} ${ey}`,e.col,[[x,y]],e.what,tx(x,ty,e.tag,'',big?13:11,f?'start':'end',`transform="rotate(-90 ${x} ${ty})" style="font-weight:600;font-size:${big?13:11}px"`))}
+  return s+'</svg>';
+}
+$('#bbAll').innerHTML=bb(1,60,17,false);
+$('#bbZoom').innerHTML=bb(1,13,44,true);
+
+/* wire list, by hole */
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const col={r:'var(--red)',k:'var(--ink)',l:'var(--load)',c:'var(--clk)',d:'var(--data)',s:'var(--sw)'};
-$('#wl').innerHTML=W.map(([c,a,b,d])=>`<tr><td>${c?`<i class="sw" style="background:${col[c]}"></i>`:''}${esc(a)}</td><td>${esc(b)}</td><td>${esc(d)}</td></tr>`).join('');
+const swc=c=>c?`<i class="sw" style="background:${CV[c]}"></i>`:'';
+const rows=[];
+NR.forEach((r,u)=>{const U='U'+(u+1),rr=[2,3,4,5].map(k=>r+k);
+  rows.push(['',`74HC165 ${U} in a DIP-16 socket`,`legs 1–8 in ${r}e–${r+7}e, legs 16–9 in ${r}f–${r+7}f`,'notch toward row 1'],
+    ['',`100 nF capacitor, ${U}`,`${r}h and ${r+1}h`,'leg 16 strip to the grounded leg 15 strip'],
+    ['',`10k resistors ×8, ${U}`,`near + rail to ${rr.map(x=>x+'a').join(', ')}; far + rail to ${rr.map(x=>x+'j').join(', ')}`,'one pull-up per input, standing upright'],
+    ['',`Header pins ×8, ${U}`,`${rr.map(x=>x+'c').join(', ')} (E, F, G, H); ${rr.map(x=>x+'h').join(', ')} (D, C, B, A)`,'piston and stop wires push on here'])});
+rows.push(['','Header pins ×16 (GND)','54b–54e, 54f–54i, 57b–57e, 57f–57i','piston and stop commons push on here']);
+for(const w of BW)rows.push([w.col,`${CN[w.col]} wire`,`${hn(w.a)} → ${hn(w.b)}`,w.what]);
+for(const e of BX)rows.push([e.col,`${CN[e.col]} wire to board A`,hn(e.h),e.what]);
+rows.push(['','Nothing',NR.map(r=>`${r+6}e`).join(', '),'leg 7 of every chip stays empty']);
+$('#wl').innerHTML=rows.map(([c,a,b,d])=>`<tr><td>${swc(c)}${esc(a)}</td><td>${esc(b)}</td><td>${esc(d)}</td></tr>`).join('');
+
+/* diagram / breadboard toggle, shared by every figure */
+const setV=v=>{document.body.classList.toggle('bbm',v=='b');document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));try{localStorage.setItem('ld34-view',v)}catch(e){}};
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setV(b.dataset.v)}));
+let v0='d';try{v0=localStorage.getItem('ld34-view')||'d'}catch(e){}
+setV(v0=='b'?'b':'d');
 }
 </script>
 </body></html>

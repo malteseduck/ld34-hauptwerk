@@ -50,13 +50,19 @@ svg .chip{fill:var(--body)} svg .chipt{fill:var(--bodyink);font-size:9px}
 svg .leg{fill:var(--leg);stroke:var(--body)}
 svg .ln{fill:none;stroke-width:2.6;stroke-linecap:round}
 svg .dim{opacity:.4}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;justify-self:start}
+.seg button{font:600 15px var(--f-body);min-height:44px;padding:0 18px;border:0;background:var(--sheet);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:-5px}
+.v-b{display:none}.bbm .v-d{display:none}.bbm .v-b{display:revert}
+:root{--pcbg:light-dark(#dde8e0,#1a2a21);--pcbe:light-dark(#b5c8bb,#2f4a3a);--strip:light-dark(#c79a68,#8a6a45);--bhole:light-dark(#f7f3ec,#0d1310);--silk:light-dark(#3f574a,#a3c4b0)}
+.bbw:hover path:nth-of-type(2){stroke-width:7px}
 @media(max-width:600px){h1{font-size:2rem}}
 </style></head><body>
 <main>
 <header style="display:grid;gap:10px">
   <p class="tag">LD-34 Hauptwerk conversion · bench tests</p>
   <h1>Bench tests before soldering</h1>
-  <p class="lede">Five checks on the solderless breadboard, each with its sketch in <code>bench/</code>. Every test uses the final Teensy pins from the <a href="https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP">build guide</a>, so a passing breadboard is a preview of boards A, B and C. Do them in this order: the first two can change the board drawings.</p>
+  <p class="lede">Five checks on the solderless breadboard, each with its sketch in <code>bench/</code>. Every test uses the final Teensy pins from the <a href="../build-guide.html">build guide</a>, so a passing breadboard is a preview of boards A, B and C. Do them in this order: the first two can change the board drawings.</p>
   <nav class="scroll" aria-label="Tests">
     <a href="#pin1">1 · Pin 1</a><a href="#probe">2 · Pedals and pistons</a><a href="#matrix">3 · Key scan</a><a href="#shift">4 · Shift registers</a><a href="#expr">5 · Expression</a><a href="#hw">Hauptwerk</a><a href="#cmds">Build and upload</a>
   </nav>
@@ -150,9 +156,13 @@ svg .dim{opacity:.4}
   <p class="tag">Test 4 · bench/shiftreg_test · Serial + MIDI</p>
   <h2>74HC165 chain for pistons and stops</h2>
   <p>Two chips are enough to prove the chain: loading, clocking, and passing data from U2 into U1. Every input needs its 10 kΩ pull-up, even unused ones; a switch pulls it to GND. The sketch counts the chips, checks the reads are stable, then prints every switch and sends it as MIDI note 36 + input on channel 5.</p>
-  <figure><div class="sheet"><svg viewBox="0 120 1000 420" width="1000" role="img" aria-label="Two 74HC165 chips: LOAD and CLK from Teensy 13 and 37 to both chips, U2 QH into U1 DS, U1 QH to Teensy 38, each input pulled up and switched to ground" id="svgShift"></svg></div>
+  <div class="seg" role="group" aria-label="Drawing style"><button data-v="d" aria-pressed="true">Diagram</button><button data-v="b" aria-pressed="false">Breadboard</button></div>
+  <figure class="v-b"><div class="sheet" id="bbShift"></div>
+  <figcaption>Everything on one 830-point solderless breadboard, held with row 1 on the left and column a nearest you. The Teensy takes rows 1–24 in columns c and g, with its USB end over the left edge. U1 goes in rows 30–37 and U2 in rows 43–50, notches toward row 1. Holes a–e of a row are joined underneath, and so are f–j. The purple rings are switch points: to "press" an input, touch a jumper from its ring to either − rail. Hover a jumper for its holes. If your breadboard's rails have a break in the middle, bridge it with a short jumper.</figcaption></figure>
+  <div class="tw v-b" id="tblShiftBB"></div>
+  <figure class="v-d"><div class="sheet"><svg viewBox="0 120 1000 420" width="1000" role="img" aria-label="Two 74HC165 chips: LOAD and CLK from Teensy 13 and 37 to both chips, U2 QH into U1 DS, U1 QH to Teensy 38, each input pulled up and switched to ground" id="svgShift"></svg></div>
   <figcaption>Chips seen from the top, notch on the left. Red bar: 3.3 V. Blue ground symbol: GND. Each input is a 10 kΩ resistor to 3.3 V and a switch to GND (on the bench, a jumper you touch to the GND rail works as a switch). 100 nF across each chip's pins 16 and 15.</figcaption></figure>
-  <div class="tw"><table><thead><tr><th>Chip pin</th><th>Name</th><th>U1</th><th>U2</th></tr></thead><tbody>
+  <div class="tw v-d"><table><thead><tr><th>Chip pin</th><th>Name</th><th>U1</th><th>U2</th></tr></thead><tbody>
     <tr><td class="m">1</td><td>SH/LD</td><td>Teensy 13 (LOAD)</td><td>Teensy 13 (same wire)</td></tr>
     <tr><td class="m">2</td><td>CLK</td><td>Teensy 37 (CLK)</td><td>Teensy 37 (same wire)</td></tr>
     <tr><td class="m">9</td><td>QH</td><td>Teensy 38 (DATA)</td><td>U1 pin 10</td></tr>
@@ -332,6 +342,73 @@ const TR=['VIN','GND','3.3V',23,22,21,20,19,18,17,16,15,14,13,'GND',41,40,39,38,
    s+=`<path class="ln" d="M${x+28} 130 H${x+70} V${ty} H680" stroke="var(--w-purple)"/><circle cx="680" cy="${ty}" r="7" class="leg"/><text x="696" y="${ty+4}" class="chipt">pin ${p} (${a})</text>`;
  });
  const svg=document.getElementById('svgExpr');svg.innerHTML=s;svg.style.color='var(--ink)';
+}
+
+// ---- test 4: breadboard view (one 830-point solderless breadboard) ----
+{const BY={'F-':0,'F+':1,j:2.5,i:3.5,h:4.5,g:5.5,f:6.5,e:9.5,d:10.5,c:11.5,b:12.5,a:13.5,'N+':15,'N-':16};
+ const BC=['j','i','h','g','f','e','d','c','b','a'],RAILS=['F-','F+','N+','N-'],isFar=c=>BY[c]<8;
+ const hn=h=>h.c.length>1?`${h.c[0]=='F'?'far':'near'} ${h.c[1]=='+'?'+':'−'} rail (row ${h.r})`:`${h.r}${h.c}`;
+ const NEAR=['SH/LD','CLK','E','F','G','H','/QH','GND'],FAR=['VCC','INH','D','C','B','A','DS','QH'],NR=[30,43];
+ const CV={r:'var(--w-red)',k:'var(--ink)',l:'var(--w-brown)',c:'var(--w-grey)',d:'var(--w-orange)'},CN={r:'Red',k:'Black',l:'Brown',c:'Grey',d:'Orange'};
+ const W=[],w=(col,a,b,what)=>W.push({col,a,b,what});
+ w('k',{r:1,c:'a'},{r:1,c:'N-'},'Teensy GND to the near − rail');
+ w('r',{r:15,c:'a'},{r:15,c:'N+'},'Teensy 3.3V to the near + rail');
+ w('l',{r:14,c:'h'},{r:30,c:'d'},'LOAD: Teensy 13 to U1 leg 1');
+ w('c',{r:20,c:'h'},{r:31,c:'d'},'CLK: Teensy 37 to U1 leg 2');
+ w('d',{r:37,c:'g'},{r:19,c:'h'},'DATA: U1 leg 9 (QH) to Teensy 38');
+ NR.forEach((r,u)=>{const U='U'+(u+1);
+   w('r',{r,c:'j'},{r,c:'F+'},`${U} leg 16 (VCC) to 3.3 V`);
+   w('k',{r:r+1,c:'j'},{r:r+1,c:'F-'},`${U} leg 15 (CLK INH) to GND`);
+   w('k',{r:r+7,c:'a'},{r:r+7,c:'N-'},`${U} leg 8 to GND`)});
+ w('l',{r:30,c:'c'},{r:43,c:'d'},'LOAD: U1 leg 1 to U2 leg 1');
+ w('c',{r:31,c:'c'},{r:44,c:'d'},'CLK: U1 leg 2 to U2 leg 2');
+ w('d',{r:50,c:'g'},{r:36,c:'g'},'DATA: U2 leg 9 (QH) to U1 leg 10 (DS)');
+ w('k',{r:49,c:'j'},{r:49,c:'F-'},'U2 leg 10 (DS) to GND: end of the chain');
+ w('k',{r:53,c:'N-'},{r:53,c:'F-'},'joins the two − rails');
+ w('r',{r:54,c:'N+'},{r:54,c:'F+'},'joins the two + rails');
+ const from=1,to=55,P=19,ML=64,MT=40,H=MT+17*P+40,Wd=ML+(to-from+2)*P+16,X=r=>ML+(r-from+1)*P,Yc=c=>MT+P*.5+BY[c]*P;
+ const tx=(x,y,t,st,a,extra)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" dominant-baseline="central" style="${st}" ${extra||''}>${t}</text>`;
+ const SK='fill:var(--silk);font-size:10px',SKB='fill:var(--silk);font-size:11px;font-weight:600';
+ let s=`<rect x="${ML}" y="${MT}" width="${(to-from+2)*P}" height="${17*P}" rx="8" fill="var(--pcbg)" stroke="var(--pcbe)" stroke-width="2"/>`;
+ for(const c of RAILS)s+=`<line x1="${X(from)-P*.45}" x2="${X(to)+P*.45}" y1="${Yc(c)}" y2="${Yc(c)}" stroke="${c[1]=='+'?'#d93a2b':'#2d6fd8'}" stroke-width="2" opacity=".8"/>`+tx(ML+P*.5,Yc(c),c[1]=='+'?'+':'−',SKB);
+ for(let r=from;r<=to;r++){const x=X(r);
+   for(const[y0,y1]of[['j','f'],['e','a']])s+=`<line x1="${x}" x2="${x}" y1="${Yc(y0)}" y2="${Yc(y1)}" stroke="var(--strip)" stroke-width="${P*.38}" stroke-linecap="round" opacity=".55"/>`;
+   for(const c of BC.concat(RAILS))s+=`<circle cx="${x}" cy="${Yc(c)}" r="${P*.2}" fill="var(--strip)"/><circle cx="${x}" cy="${Yc(c)}" r="${P*.09}" fill="var(--bhole)"/>`;
+   s+=tx(x,MT+P*2.28,r,SK)+tx(x,MT+P*14.78,r,SK)}
+ for(const c of BC)s+=tx(ML+P*.5,Yc(c),c,SKB);
+ // Teensy, pins in columns c and g, rows 1-24, USB over the left edge
+ {const x0=X(1)-P*.55,x1=X(24)+P*.55,y0=Yc('g')-P*.6,y1=Yc('c')+P*.6;
+  s+=`<rect x="${X(1)-P*2.4}" y="${(y0+y1)/2-P*.9}" width="${P*1.6}" height="${P*1.8}" rx="2" fill="#c9cfd5" stroke="#59636c"/>`+tx(X(1)-P*1.6,(y0+y1)/2,'USB','fill:#333;font-size:9px;font-weight:600','middle',`transform="rotate(-90 ${X(1)-P*1.6} ${(y0+y1)/2})"`);
+  s+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="4" fill="var(--body)"/>`+tx((x0+x1)/2,(y0+y1)/2,'Teensy 4.1 · pins in columns c and g, rows 1–24','fill:var(--bodyink);font-size:12px;font-weight:600');
+  for(let r=1;r<=24;r++){const x=X(r);
+    for(const[c,l,dy]of[['c',TL[r-1],-.85],['g',TR[r-1],.85]]){s+=`<circle cx="${x}" cy="${Yc(c)}" r="${P*.34}" fill="var(--leg)" stroke="var(--body)"/>`;
+      s+=tx(x,Yc(c)+dy*P,l,`fill:${l=='VIN'?'#ff6b5e':'var(--bodyink)'};font-size:${String(l).length>2?7.5:9}px;font-weight:${l=='VIN'||[13,37,38,'3.3V','GND'].includes(l)?700:400}`)}}}
+ // chips, capacitors, pull-ups, switch points
+ NR.forEach((r,u)=>{const x0=X(r)-P*.55,x1=X(r+7)+P*.55,y0=Yc('f')-P*.55,y1=Yc('e')+P*.55,cy=(y0+y1)/2;
+   s+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="3" fill="var(--body)"/><path d="M${x0} ${cy-P*.3}a${P*.3} ${P*.3} 0 0 1 0 ${P*.6}Z" fill="var(--pcbg)"/>`+tx((x0+x1)/2,cy,`U${u+1} · 74HC165`,'fill:var(--bodyink);font-size:11px;font-weight:600');
+   for(let k=0;k<8;k++){const x=X(r+k);s+=`<circle cx="${x}" cy="${Yc('e')}" r="${P*.36}" fill="var(--leg)" stroke="var(--body)"/><circle cx="${x}" cy="${Yc('f')}" r="${P*.36}" fill="var(--leg)" stroke="var(--body)"/>`+tx(x,Yc('e'),k+1,'fill:#222;font-size:8px;font-weight:600')+tx(x,Yc('f'),16-k,'fill:#222;font-size:8px;font-weight:600')}
+   const ca=X(r),cb=X(r+1),yh=Yc('h');s+=`<line x1="${ca}" y1="${yh}" x2="${cb}" y2="${yh}" stroke="#8a8f95" stroke-width="1.6"/><ellipse cx="${(ca+cb)/2}" cy="${yh-P*.38}" rx="${P*.42}" ry="${P*.3}" fill="#e2b33c" stroke="#7a5a12"/>`;
+   for(let k=2;k<6;k++){const x=X(r+k);
+     for(const[rl,hc]of[['N+','a'],['F+','j']]){const ya=Yc(rl),yb=Yc(hc),y0=Math.min(ya,yb),hh=Math.abs(yb-ya);
+       s+=`<line x1="${x}" y1="${ya}" x2="${x}" y2="${yb}" stroke="#8a8f95" stroke-width="1.4"/><rect x="${x-P*.17}" y="${y0+hh*.18}" width="${P*.34}" height="${hh*.64}" rx="${P*.12}" fill="#d8c39b" stroke="#6b5530"/>`}
+     for(const[c,l]of[['c',NEAR[k]],['h',FAR[k]]])s+=`<circle cx="${x}" cy="${Yc(c)}" r="${P*.42}" fill="none" stroke="var(--w-purple)" stroke-width="2"/>`+tx(x,Yc(c=='c'?'b':'i'),l,'fill:var(--w-purple);font-size:11px;font-weight:700')}});
+ for(const o of W){const ax=X(o.a.r),ay=Yc(o.a.c),bx=X(o.b.r),by=Yc(o.b.c),dx=bx-ax;let d;
+   if(Math.abs(dx)<1)d=`M${ax} ${ay}L${bx} ${by}`;
+   else{const L=Math.hypot(dx,by-ay),sg=(isFar(o.a.c)&&isFar(o.b.c))?-1:(!isFar(o.a.c)&&!isFar(o.b.c))?1:(dx>0?-1:1);d=`M${ax} ${ay}Q${(ax+bx)/2} ${(ay+by)/2+Math.min(P*2.6,L*.22)*sg} ${bx} ${by}`}
+   s+=`<g class="bbw"><title>${CN[o.col]} jumper ${hn(o.a)} → ${hn(o.b)}: ${o.what}</title><path d="${d}" fill="none" stroke="rgba(18,24,30,.55)" stroke-width="${P*.3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${CV[o.col]}" stroke-width="${P*.19}" stroke-linecap="round"/><circle cx="${ax}" cy="${ay}" r="${P*.16}" fill="#9aa4ad"/><circle cx="${bx}" cy="${by}" r="${P*.16}" fill="#9aa4ad"/></g>`}
+ document.getElementById('bbShift').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" width="${Wd}" role="img" aria-label="One breadboard: Teensy in rows 1 to 24, U1 in rows 30 to 37, U2 in rows 43 to 50, with every resistor, capacitor and jumper in its hole" xmlns="${NS}">${s}</svg>`;
+ const rows=[['','Teensy 4.1','left pins in 1c–24c, right pins in 1g–24g','USB end over the row 1 edge; nothing in row 1 f–j (VIN, 5 V)']];
+ NR.forEach((r,u)=>{const U='U'+(u+1),rr=[2,3,4,5].map(k=>r+k);
+   rows.push(['',`74HC165 ${U}`,`legs 1–8 in ${r}e–${r+7}e, legs 16–9 in ${r}f–${r+7}f`,'notch toward row 1'],
+     ['',`100 nF capacitor, ${U}`,`${r}h and ${r+1}h`,'leg 16 strip to the grounded leg 15 strip'],
+     ['',`10k resistors ×8, ${U}`,`near + rail to ${rr.map(x=>x+'a').join(', ')}; far + rail to ${rr.map(x=>x+'j').join(', ')}`,'one pull-up per input'],
+     ['',`Switch points, ${U}`,`${rr.map(x=>x+'c').join(', ')} (E–H); ${rr.map(x=>x+'h').join(', ')} (D–A)`,'touch a jumper from here to a − rail to "press"'])});
+ for(const o of W)rows.push([o.col,`${CN[o.col]} jumper`,`${hn(o.a)} → ${hn(o.b)}`,o.what]);
+ document.getElementById('tblShiftBB').innerHTML=`<table><thead><tr><th>What</th><th>Holes</th><th>Notes</th></tr></thead><tbody>${rows.map(([c,a,b,n])=>`<tr><td>${c?`<span style="display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:${CV[c]}"></span>`:''}${esc(a)}</td><td class="m" style="white-space:normal">${esc(b)}</td><td>${esc(n)}</td></tr>`).join('')}</tbody></table>`;
+ const sec=document.getElementById('shift');
+ const setV=v=>{sec.classList.toggle('bbm',v=='b');sec.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));try{localStorage.setItem('ld34-bench-view',v)}catch(e){}};
+ sec.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setV(b.dataset.v)});
+ let v0='d';try{v0=localStorage.getItem('ld34-bench-view')||'d'}catch(e){}setV(v0=='b'?'b':'d');
 }
 }
 </script>

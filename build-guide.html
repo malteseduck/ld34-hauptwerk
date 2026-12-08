@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LD-34 Encoder Build Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column of build steps; every board drawing sits in its own sideways scroller, like a sheet on the bench. */
+:root{
+  --paper:#eef1f3; --sheet:#ffffff; --ink:#18222c; --muted:#56636f; --rule:#d3dae0;
+  --accent:#a2561b; --warn:#b3261e; --warnbg:#fbeceb; --exbg:#fff4d6; --exink:#7a5200;
+  --pcb:#dde8e0; --pcbedge:#b5c8bb; --strip:#c79a68; --pad:#b8895a; --hole:#f7f3ec; --silk:#3f574a;
+  --body:#2c3542; --bodyink:#eef2f5; --leg:#e5c07b; --casing:rgba(18,24,30,.72); --solder:#9aa4ad;
+  --w-red:#d93a2b; --w-black:#1d1d1f; --w-blue:#2d6fd8; --w-yellow:#e7c21a; --w-green:#2c9d4d;
+  --w-white:#f7f7f3; --w-orange:#f08a24; --w-brown:#8b5a2b; --w-grey:#8d969e; --w-purple:#8b52c9;
+  --f-head:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f1418; --sheet:#161d23; --ink:#e4e9ee; --muted:#9aa6b1; --rule:#2b353e;
+  --accent:#e39b5f; --warn:#ff8a80; --warnbg:#3a1d1b; --exbg:#3a2f12; --exink:#ffd77a;
+  --pcb:#1a2a21; --pcbedge:#2f4a3a; --strip:#8a6a45; --pad:#9c774c; --hole:#0d1310; --silk:#a3c4b0;
+  --body:#3b4653; --bodyink:#f2f4f6; --leg:#e5c07b; --casing:rgba(230,236,242,.55); --solder:#c3cbd2;
+  --w-black:#0b0b0c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f1418; --sheet:#161d23; --ink:#e4e9ee; --muted:#9aa6b1; --rule:#2b353e;
+  --accent:#e39b5f; --warn:#ff8a80; --warnbg:#3a1d1b; --exbg:#3a2f12; --exink:#ffd77a;
+  --pcb:#1a2a21; --pcbedge:#2f4a3a; --strip:#8a6a45; --pad:#9c774c; --hole:#0d1310; --silk:#a3c4b0;
+  --body:#3b4653; --bodyink:#f2f4f6; --leg:#e5c07b; --casing:rgba(230,236,242,.55); --solder:#c3cbd2;
+  --w-black:#0b0b0c; color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:1180px;margin:0 auto;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2.1rem} h2{font-size:1.45rem} h3{font-size:1.1rem}
+.eyebrow{font:500 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+header p{max-width:70ch;margin:10px 0 0;color:var(--muted)}
+section{display:grid;gap:16px;min-width:0}
+section>p,.prose{max-width:70ch;margin:0}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;padding:10px}
+.sheet svg{display:block;max-width:none}
+.hint{font-size:.85rem;color:var(--muted);margin:0}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.mono,code{font-family:var(--f-mono);font-size:.86em}
+td.mono{white-space:nowrap}
+tr.done td{color:var(--muted)} tr.done td.sig{text-decoration:line-through}
+.sw{display:inline-block;width:26px;height:8px;border-radius:4px;margin-right:8px;vertical-align:middle;box-shadow:0 0 0 1px var(--casing)}
+ul,ol{margin:0;padding-left:1.3em;max-width:70ch;display:grid;gap:7px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px}
+.two>*{min-width:0}
+.flag{border:1px solid var(--warn);background:var(--warnbg);border-radius:10px;padding:12px 16px;max-width:76ch}
+.flag strong{color:var(--warn)}
+.note{border-left:3px solid var(--accent);padding:2px 0 2px 14px;max-width:72ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 .8rem var(--f-mono);border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chips button i{display:inline-block;width:14px;height:6px;border-radius:3px;box-shadow:0 0 0 1px var(--casing)}
+.chips button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--sheet)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea{width:100%;min-height:150px;font:.82rem/1.45 var(--f-mono);background:var(--sheet);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:10px;box-sizing:border-box}
+.btn{font:500 .9rem var(--f-body);border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--sheet)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status{font:.85rem var(--f-mono);padding:8px 12px;border-radius:8px;max-width:76ch}
+.status.ex{background:var(--exbg);color:var(--exink)}
+.status.ok{background:var(--sheet);border:1px solid var(--rule)}
+.status.err{background:var(--warnbg);color:var(--warn)}
+.legendgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 22px;font-size:.9rem}
+.legendgrid div{display:flex;align-items:center;gap:6px}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+details{border:1px solid var(--rule);border-radius:10px;background:var(--sheet);padding:10px 14px}
+details summary{cursor:pointer;font-weight:500}
+details[open] summary{margin-bottom:10px}
+.steps{counter-reset:s;list-style:none;padding:0;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;gap:8px}
+.steps li::before{content:counter(s);font:600 .9rem var(--f-mono);color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:1.8em;height:1.8em;display:grid;place-items:center}
+
+/* SVG */
+svg text{fill:var(--ink)}
+.pcb{fill:var(--pcb);stroke:var(--pcbedge);stroke-width:2}
+.strip{stroke:var(--strip);stroke-width:7;stroke-linecap:round;opacity:.55}
+.railp{stroke:var(--w-red);stroke-width:2;opacity:.8}
+.railn{stroke:var(--w-blue);stroke-width:2;opacity:.8}
+.pad{fill:var(--pad)} .hl{fill:var(--hole)}
+.silk{font:500 8.5px var(--f-mono);fill:var(--silk)}
+.silkb{font:600 11px var(--f-mono);fill:var(--silk)}
+.body{fill:var(--body)} .bodyt{fill:var(--bodyink);font:500 9px var(--f-mono)}
+.bodyn{fill:var(--bodyink);font:600 11px var(--f-head)}
+.legc{fill:var(--leg);stroke:var(--body);stroke-width:1}
+.legt{fill:var(--body);font:600 7.5px var(--f-mono)}
+.vin{fill:#ff6b5e;font:700 9px var(--f-mono)}
+.wire path.c{fill:none;stroke:var(--casing);stroke-width:5.5;stroke-linecap:round}
+.wire path.w{fill:none;stroke-width:3.4;stroke-linecap:round}
+.wire circle{fill:var(--solder);stroke:var(--casing);stroke-width:1}
+.wire{transition:opacity .15s}
+.wire:hover path.w{stroke-width:5}
+.dim .wire.off{opacity:.1}
+.tag{font:500 10px var(--f-mono);fill:var(--ink)}
+.res{fill:#d8c39b;stroke:#6b5530;stroke-width:1}
+.capb{fill:#e2b33c;stroke:#7a5a12;stroke-width:1}
+.term{fill:#2f8f5b;stroke:#1d5c3a;stroke-width:1}
+.termt{fill:#fff;font:600 8.5px var(--f-mono)}
+.screw{fill:#cfd6dc;stroke:#59636c;stroke-width:1}
+.hdr{fill:#1f2328} .hdrpin{fill:#e5c07b}
+.ttl{font:600 14px var(--f-head)} .sub{font:12px var(--f-body);fill:var(--muted)}
+.blk{fill:var(--sheet);stroke:var(--ink);stroke-width:1.2}
+.base{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.brd{fill:var(--pcb);stroke:var(--pcbedge);stroke-width:2}
+.lbl{font:500 11px var(--f-mono);fill:var(--muted)}
+.ribbon{fill:none;stroke:var(--w-grey);stroke-width:7;stroke-linecap:round;opacity:.7}
+@media (prefers-reduced-motion:reduce){.wire{transition:none}}
+
+/* navigation: sticky side list on wide screens, sticky scrolling bar on narrow ones */
+.page{display:grid;grid-template-columns:minmax(0,1180px);justify-content:center;gap:28px}
+.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--rule)}
+.toc p{display:none}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;max-width:none;scrollbar-width:thin}
+.toc a{display:block;white-space:nowrap;font:500 .82rem var(--f-body);color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:6px}
+.toc a:hover{color:var(--ink);background:var(--sheet)}
+.toc a[aria-current="true"]{color:var(--ink);background:var(--sheet);box-shadow:inset 3px 0 0 var(--accent)}
+.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+section,header{scroll-margin-top:64px}
+@media (min-width:1180px){
+  .page{grid-template-columns:190px minmax(0,1180px);align-items:start}
+  .toc{top:calc(16px + env(safe-area-inset-top,0px));margin:0;padding:0;background:none;border:0;max-height:calc(100vh - 32px);overflow-y:auto}
+  .toc p{display:block;font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 10px}
+  .toc ol{flex-direction:column;gap:1px;overflow:visible}
+  .toc a{white-space:normal}
+  .toc .grp{margin-top:10px}
+  section,header{scroll-margin-top:16px}
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+tr.have td{color:var(--muted)} tr.have td:nth-child(5){text-decoration:line-through} tr.have td.pic svg{opacity:.45}
+td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;background:#f6f7f5;border-radius:6px;box-shadow:0 0 0 1px var(--rule)}
+</style>
+
+<div class="page">
+<nav class="toc" aria-label="Sections">
+  <p>On this page</p>
+  <ol>
+    <li><a href="#overview">How the pieces fit</a></li>
+    <li><a href="#power">Power and ground</a></li>
+    <li><a href="#read">Reading the drawings</a></li>
+    <li><a href="#map">Your pin map</a></li>
+    <li class="grp"><a href="#boardA">Board A · Teensy</a></li>
+    <li><a href="#boardB">Board B · manuals</a></li>
+    <li><a href="#boardC">Board C · stops</a></li>
+    <li><a href="#harness">Wires between boards</a></li>
+    <li><a href="#console">Connecting the console</a></li>
+    <li class="grp"><a href="#order">Build order</a></li>
+    <li><a href="#checks">Checks before power</a></li>
+    <li><a href="#parts">Parts</a></li>
+    <li><a href="#ee">Engineer's notes</a></li>
+    <li class="grp"><a href="#tester">Addendum · tester wiring</a></li>
+  </ol>
+</nav>
+<main>
+<header>
+  <p class="eyebrow">LD-34 Hauptwerk conversion · build guide · rev C pin map</p>
+  <h1>LD-34 encoder build guide</h1>
+  <p>Hole-by-hole drawings for soldering the full Teensy 4.1 MIDI encoder on three solderable breadboards. Start with the overview, then build one board at a time. Every wire is listed with its colour, start hole and end hole, and you can tick them off as you go. The circuit logic is the same as the <a href="https://claude.ai/artifact/WBPXuMfGGGT8y4W3Swnn8M">rev C schematic</a>; this page shows where each part physically goes.</p>
+</header>
+
+<section id="overview">
+  <h2>How the pieces fit</h2>
+  <p>Three boards sit on one wooden base inside the console. The manuals connect through six new ribbon cables you make; the other console cables plug or screw in as they are. Only one cable leaves: the USB cable to the PC, which carries both power and MIDI.</p>
+  <div class="sheet"><svg viewBox="0 0 1000 560" width="1000" role="img" aria-labelledby="ov-t" xmlns="http://www.w3.org/2000/svg">
+    <title id="ov-t">Overview: console parts connect to three boards; the Teensy board connects to the PC by USB</title>
+    <text x="20" y="22" class="lbl">IN THE CONSOLE</text>
+    <rect x="20" y="36" width="230" height="56" rx="6" class="blk"/><text x="34" y="58" class="ttl">Manual III</text><text x="34" y="78" class="sub">2 ribbon cables (bass, treble)</text>
+    <rect x="20" y="106" width="230" height="56" rx="6" class="blk"/><text x="34" y="128" class="ttl">Manual II</text><text x="34" y="148" class="sub">2 ribbon cables</text>
+    <rect x="20" y="176" width="230" height="56" rx="6" class="blk"/><text x="34" y="198" class="ttl">Manual I</text><text x="34" y="218" class="sub">2 ribbon cables</text>
+    <rect x="20" y="262" width="230" height="56" rx="6" class="blk"/><text x="34" y="284" class="ttl">Pedalboard</text><text x="34" y="304" class="sub">12-wire harness (8 rows, 4 columns)</text>
+    <rect x="20" y="332" width="230" height="56" rx="6" class="blk"/><text x="34" y="354" class="ttl">Expression shoes ×3</text><text x="34" y="374" class="sub">3 wires each: +, wiper, −</text>
+    <rect x="20" y="430" width="230" height="56" rx="6" class="blk"/><text x="34" y="452" class="ttl">Pistons, stops, toe studs</text><text x="34" y="472" class="sub">1 wire per switch + common wires</text>
+
+    <rect x="330" y="20" width="460" height="520" rx="10" class="base"/>
+    <text x="346" y="40" class="lbl">WOODEN BASE (PLYWOOD, 4 STANDOFFS PER BOARD)</text>
+    <rect x="360" y="56" width="400" height="140" rx="8" class="brd"/><text x="378" y="82" class="ttl">Board B · manual board</text><text x="378" y="102" class="sub">6 ribbon sockets (Adafruit 2104)</text><text x="378" y="120" class="sub">No power and no ground on this board</text>
+    <rect x="360" y="246" width="400" height="140" rx="8" class="brd"/><text x="378" y="272" class="ttl">Board A · Teensy board</text><text x="378" y="292" class="sub">Teensy 4.1 in sockets</text><text x="378" y="310" class="sub">Screw terminals: pedalboard, expression</text>
+    <rect x="360" y="436" width="400" height="90" rx="8" class="brd"/><text x="378" y="462" class="ttl">Board C · stops board</text><text x="378" y="482" class="sub">4 × 74HC165, 32 inputs, header pins</text>
+
+    <path d="M250 58 C300 58 310 70 360 70" class="ribbon"/><path d="M250 72 C300 72 310 84 360 84" class="ribbon"/>
+    <path d="M250 128 C300 128 310 120 360 120" class="ribbon"/><path d="M250 142 C300 142 310 134 360 134" class="ribbon"/>
+    <path d="M250 198 C300 198 310 170 360 170" class="ribbon"/><path d="M250 212 C300 212 310 184 360 184" class="ribbon"/>
+    <text x="262" y="246" class="lbl">6 new cables:</text><text x="262" y="260" class="lbl">Micro-MaTch → IDC</text>
+    <path d="M250 290 C300 290 310 340 360 340" fill="none" stroke="var(--w-blue)" stroke-width="3"/>
+    <path d="M250 296 C300 296 310 346 360 346" fill="none" stroke="var(--w-orange)" stroke-width="3"/>
+    <path d="M250 360 C300 360 310 366 360 366" fill="none" stroke="var(--w-purple)" stroke-width="3"/>
+    <path d="M250 458 C300 458 310 490 360 490" fill="none" stroke="var(--w-grey)" stroke-width="3"/>
+
+    <g stroke-width="3" fill="none">
+      <line x1="520" y1="196" x2="520" y2="246" stroke="var(--w-blue)"/><line x1="530" y1="196" x2="530" y2="246" stroke="var(--w-yellow)"/>
+      <line x1="540" y1="196" x2="540" y2="246" stroke="var(--w-green)"/><line x1="550" y1="196" x2="550" y2="246" stroke="var(--casing)"/><line x1="550" y1="196" x2="550" y2="246" stroke="var(--w-white)" stroke-width="2"/>
+      <line x1="520" y1="386" x2="520" y2="436" stroke="var(--w-red)"/><line x1="530" y1="386" x2="530" y2="436" stroke="var(--w-black)"/>
+      <line x1="540" y1="386" x2="540" y2="436" stroke="var(--w-brown)"/><line x1="550" y1="386" x2="550" y2="436" stroke="var(--w-grey)"/><line x1="560" y1="386" x2="560" y2="436" stroke="var(--w-orange)"/>
+    </g>
+    <text x="574" y="216" class="lbl">32 wires A↔B</text><text x="574" y="230" class="lbl">8 T lines + 24 BR lines</text>
+    <text x="574" y="406" class="lbl">5 wires A→C</text><text x="574" y="420" class="lbl">3V3, GND, LOAD, CLK, DATA</text>
+
+    <rect x="840" y="276" width="140" height="70" rx="6" class="blk"/><text x="856" y="302" class="ttl">Hauptwerk PC</text><text x="856" y="322" class="sub">USB MIDI device</text>
+    <line x1="760" y1="311" x2="840" y2="311" stroke="var(--ink)" stroke-width="3"/>
+    <text x="772" y="300" class="lbl">USB</text>
+  </svg></div>
+  <p class="hint">Scroll sideways on a phone. Wire colours in the drawings are the colours of the wire you solder in.</p>
+</section>
+
+<section id="power">
+  <h2>Power and ground</h2>
+  <p>The PC's USB port powers everything through the Teensy. The Teensy turns the USB 5 V into 3.3 V, and every part of the encoder runs on that 3.3 V. There is no other power supply. All grounds join at the Teensy's GND pins.</p>
+  <div class="sheet"><svg viewBox="0 0 1000 400" width="1000" role="img" aria-labelledby="pw-t" xmlns="http://www.w3.org/2000/svg">
+    <title id="pw-t">Power tree: USB 5 V into the Teensy, 3.3 V and GND out to boards A and C; board B and the console switches need no power</title>
+    <rect x="20" y="150" width="120" height="70" rx="6" class="blk"/><text x="36" y="178" class="ttl">PC USB port</text><text x="36" y="198" class="sub">5 V, max 500 mA</text>
+    <line x1="140" y1="185" x2="200" y2="185" stroke="var(--ink)" stroke-width="3"/>
+    <rect x="200" y="110" width="250" height="160" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="216" y="136" class="ttl">Teensy 4.1</text>
+    <text x="216" y="160" class="sub">USB 5 V → on-board regulator → 3.3 V</text>
+    <text x="216" y="190" class="lbl">VIN pin (5 V)</text>
+    <text x="216" y="218" class="lbl" style="fill:var(--w-red)">3.3V pins (3)</text>
+    <text x="216" y="246" class="lbl">GND pins (3)</text>
+    <line x1="330" y1="186" x2="470" y2="186" stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="478" y="182" style="fill:var(--warn);font:600 12px var(--f-mono)">leave empty: never connect</text>
+    <text x="478" y="198" class="sub">5 V would destroy the 3.3 V parts</text>
+    <path d="M330 214 H560 V70 H640" fill="none" stroke="var(--casing)" stroke-width="6"/><path d="M330 214 H560 V70 H640" fill="none" stroke="var(--w-red)" stroke-width="4"/>
+    <path d="M560 214 V130 H640" fill="none" stroke="var(--w-red)" stroke-width="4"/>
+    <path d="M330 242 H590 V290 H640" fill="none" stroke="var(--casing)" stroke-width="6"/><path d="M330 242 H590 V290 H640" fill="none" stroke="var(--w-black)" stroke-width="4"/>
+    <path d="M590 242 V350 H640" fill="none" stroke="var(--w-black)" stroke-width="4"/>
+    <circle cx="560" cy="214" r="5" fill="var(--w-red)"/><circle cx="590" cy="242" r="5" fill="var(--w-black)" stroke="var(--casing)"/>
+    <rect x="640" y="46" width="340" height="48" rx="6" class="blk"/><text x="654" y="66" class="lbl" style="fill:var(--ink)">3.3V → Board A</text><text x="654" y="84" class="sub">+ end of the 3 expression pots</text>
+    <rect x="640" y="106" width="340" height="48" rx="6" class="blk"/><text x="654" y="126" class="lbl" style="fill:var(--ink)">3.3V → Board C + rails</text><text x="654" y="144" class="sub">74HC165 VCC (pin 16) and 32 pull-up resistors</text>
+    <rect x="640" y="266" width="340" height="48" rx="6" class="blk"/><text x="654" y="286" class="lbl" style="fill:var(--ink)">GND → Board A</text><text x="654" y="304" class="sub">− end of the 3 pots, wiper capacitors</text>
+    <rect x="640" y="326" width="340" height="62" rx="6" class="blk"/><text x="654" y="346" class="lbl" style="fill:var(--ink)">GND → Board C − rails</text><text x="654" y="364" class="sub">chip GND, CLK INH, last chip DS,</text><text x="654" y="380" class="sub">and the common wire of every piston/stop</text>
+    <rect x="200" y="300" width="250" height="84" rx="6" fill="none" stroke="var(--muted)" stroke-dasharray="5 4"/>
+    <text x="216" y="324" class="lbl" style="fill:var(--ink)">No power, no ground:</text>
+    <text x="216" y="344" class="sub">Board B and the 3 manuals</text>
+    <text x="216" y="362" class="sub">Pedalboard matrix</text>
+    <text x="216" y="378" class="sub">(switches join Teensy pins only)</text>
+  </svg></div>
+  <ul>
+    <li><strong>Red wire is always 3.3 V, black is always GND.</strong> Never use red or black for anything else.</li>
+    <li>Ground is one network. Every black wire ends, through a rail or another black wire, at a Teensy GND pin. Because there is one supply and one ground point, there are no ground loops.</li>
+    <li>The manuals and pedalboard need no ground: each key closes a switch (with a diode) between a strobe pin and a sense pin, and the Teensy's own pull-ups do the rest.</li>
+    <li>The whole encoder draws a few milliamps. Nothing gets warm. If anything gets warm, unplug USB and look for a short between 3.3 V and GND.</li>
+  </ul>
+</section>
+
+<section id="read">
+  <h2>How to read the board drawings</h2>
+  <div class="two">
+    <div class="prose" style="display:grid;gap:10px">
+      <p style="margin:0">Each board is an <strong>ElectroCookie full-size solderable breadboard</strong> (63 rows; only rows 1–60 are used, so an Adafruit Perma-Proto full-size also works). It is a breadboard you solder: the holes in each half-row (a–e, or f–j) are joined by a copper strip, exactly like a breadboard. The four long rails along the edges are joined end to end.</p>
+      <p style="margin:0"><strong>Hold every board like the drawing:</strong> row 1 on your left, column <strong>a</strong> nearest you, column <strong>j</strong> on the far side. The rails nearest you are the <em>near</em> rails; the ones on the far edge are the <em>far</em> rails. Match the red (+) and blue (−) lines printed on your board.</p>
+      <p style="margin:0">A hole is written <code>board-row column</code>. <code>A-14h</code> means board A, row 14, column h. <code>C-4 far+</code> means a hole in the far + rail at row 4.</p>
+      <p style="margin:0">Wires lie on top of the board. Push each stripped end down through its hole and solder it underneath. Wires may cross over each other and over holes; the insulation keeps them apart.</p>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <h3>Wire colours</h3>
+      <div class="legendgrid" id="colorLegend"></div>
+      <p class="hint">A stub running off the edge of a drawing is a wire to another board; its label is the hole it goes to.</p>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Your keyboard's pin map</h2>
+  <p>This is the map found on the LD-34 manual on 6 December 2026 with <code>fatar_discovery.ino</code>: all 61 keys, both contacts, every wire used. Both plugs have the same layout. The even pins 2–16 are the T lines (T7 at pin 2 … T0 at pin 16). The odd pins are BR/MK pairs, four groups per plug: BR at pins 13, 9, 5, 1 and MK at 15, 11, 7, 3. The bass plug (J1) carries groups 0–3, keys 1–32; the treble plug (J2) carries groups 4–7, keys 33–61. All three manuals are the same Fatar model, so one map covers all three. The MK pins are not wired: the encoder plays on the first contact (BR).</p>
+  <div class="flag"><strong>The diodes point the other way from the schematic.</strong> The T lines are the diode anodes, so the firmware drives the 24 BR wires LOW one at a time and reads T0–T7 on Teensy pins 0–7. The board wiring stays as drawn; only the firmware direction changes, plus the pedalboard check under <a href="#console">Connecting the console</a>.</div>
+  <div class="note"><p style="margin:0"><strong>Confirm pin 1 before soldering board B.</strong> During discovery the two plugs read with odd and even pins swapped relative to each other, so one of the two tester breakouts had its leg rows swapped. The map above follows the plug-A breakout (Teensy pins 0–12, 24–26). Beep a cable's red-stripe wire to its 2104 leg: if pin 1 turns out to be on the other leg row, every odd/even pair above swaps.</p></div>
+  <label for="mapText" class="hint">Discovery output (the part from <code>=== MAP</code> to <code>Unused</code>)</label>
+  <textarea id="mapText" spellcheck="false" placeholder="=== MAP (61 keys, lowest note 36) ===&#10;...&#10;Strobe lines (T0..T7):&#10;  T0: A1(0) B1(23)&#10;...&#10;Group lines:&#10;  group 0: BR A9(8)   MK A10(9)&#10;..."></textarea>
+  <div class="row">
+    <button class="btn" id="useMap" type="button">Use my map</button>
+    <button class="btn ghost" id="useExample" type="button">Use the discovered map</button>
+  </div>
+  <div id="mapStatus" class="status ex"></div>
+  <div class="tw"><table id="mapTable"></table></div>
+</section>
+
+<section id="boardA">
+  <p class="eyebrow">Board A</p>
+  <h2>Teensy board</h2>
+  <p>The Teensy plugs into two 24-pin female headers so it can be removed. Its USB socket points off the left end of the board. The pedalboard and expression shoes land on screw terminals along the bottom half of the board.</p>
+  <div class="flag"><strong>Row 1, far side (holes f–j) is the Teensy's VIN pin: 5 V.</strong> Solder nothing else into that strip, ever.</div>
+  <div class="chips" data-board="A"></div>
+  <div class="sheet" id="svgA"></div>
+  <h3>Parts on board A</h3>
+  <div class="tw"><table id="partsA"></table></div>
+  <h3>Wires on board A</h3>
+  <div class="tw"><table id="wiresA"></table></div>
+</section>
+
+<section id="boardB">
+  <p class="eyebrow">Board B</p>
+  <h2>Manual board</h2>
+  <p>Six Adafruit 2104 sockets straddle the centre gap like chips. Each new keyboard cable's IDC socket plugs into one. The eight strobe lines are daisy-chained: each blue wire runs from one socket's T pin to the same T pin on the next socket. Each BR pin gets one wire back to its own Teensy pin on board A.</p>
+  <div id="exBanner" class="status ex" hidden>Example pin map. Board B below is for illustration until you paste your discovery output above.</div>
+  <div class="chips" data-board="B"></div>
+  <div class="sheet" id="svgB"></div>
+  <div class="note"><p style="margin:0"><strong>Check the socket legs first.</strong> The drawing assumes each 2104 socket puts the odd IDC pins (1, 3, 5 …) on the near side and the even pins (2, 4, 6 …) on the far side, with pins 1 and 2 at the lower row number, pairs side by side. Before soldering, plug the male header into the socket, then beep from IDC pin 1 and pin 2 on top to the legs underneath. If yours differs, tell Claude and the drawing will be redone.</p></div>
+  <h3>Parts on board B</h3>
+  <div class="tw"><table id="partsB"></table></div>
+  <h3>Wires on board B</h3>
+  <div class="tw"><table id="wiresB"></table></div>
+</section>
+
+<section id="boardC">
+  <p class="eyebrow">Board C</p>
+  <h2>Stops board</h2>
+  <p>Four 74HC165 chips in sockets, each reading 8 switches. Every input has a 10 kΩ pull-up resistor to the + rail and a header pin where the switch wire plugs on. The other side of every switch goes to a GND pin. The chips are chained: each chip passes its data to the one above it, and U1 sends all 32 bits to the Teensy.</p>
+  <h3>Close-up: chip U1 (U2–U4 are wired the same way)</h3>
+  <div class="sheet" id="svgCzoom"></div>
+  <p class="hint">Resistors stand upright: one leg straight into the rail, the other folded down beside the body into column a or j. All chip notches point to row 1 (left).</p>
+  <h3>Whole board</h3>
+  <div class="chips" data-board="C"></div>
+  <div class="sheet" id="svgC"></div>
+  <h3>Parts on board C</h3>
+  <div class="tw"><table id="partsC"></table></div>
+  <h3>Wires on board C</h3>
+  <div class="tw"><table id="wiresC"></table></div>
+</section>
+
+<section id="harness">
+  <h2>Wires between boards</h2>
+  <p>Mount the boards on the base first, then cut each wire to reach with a little slack (about 3 cm extra). Solid-core 22 AWG is fine because the boards do not move. Bundle each group with cable ties and label both ends with tape.</p>
+  <h3>Board A ↔ board B (32 wires)</h3>
+  <div class="tw"><table id="wiresAB"></table></div>
+  <h3>Board A → board C (5 wires)</h3>
+  <p class="hint">Twist the CLK (grey) wire loosely with a black GND wire if this run is longer than about 30 cm.</p>
+  <div class="tw"><table id="wiresAC"></table></div>
+</section>
+
+<section id="console">
+  <h2>Connecting the console</h2>
+  <div class="two">
+    <div style="display:grid;gap:10px">
+      <h3>Manuals</h3>
+      <p class="prose">The keyboards' own red plugs are Micro-MaTch (zigzag, 1.27 mm) and do not fit the board B sockets. Make one new cable per keyboard plug: cut a pre-made 2×8 IDC cable in half, square across with sharp scissors, and crimp a red Micro-MaTch plug onto the cut end. The IDC socket on the other end already has the red stripe at pin 1; put the stripe at the Micro-MaTch's pin 1 (the triangle) too, and keep the ribbon flat so it is not flipped. Wire 1 is pin 1 on both connectors, so the discovery map stays valid. Plug the IDC end into its socket on board B: Manual I bass into <em>Man I · J1</em>, treble into <em>J2</em>, and so on. Keep the original cables as spares.</p>
+      <h3>Pedalboard</h3>
+      <p class="prose">The 8 row wires go to terminals R1–R8 and the 4 column wires to C1–C4 on board A. This assumes the LD-34 pedalboard is a diode matrix with the diode anodes on the 8 row wires: the rows share Teensy pins 0–7 with the manuals' T lines, which the Teensy reads. Run <code>fatar_discovery.ino</code> on the pedalboard to check before connecting it; if the diodes point the other way, or the pedals are plain switches, the pedal wiring has to change.</p>
+    </div>
+    <div style="display:grid;gap:10px">
+      <h3>Expression shoes</h3>
+      <p class="prose">Each shoe's pot has three lugs. The middle lug is the wiper and goes to <em>E1 W</em> (or E2 W, E3 W). The outer lugs go to <em>+</em> and <em>−</em>. If a shoe reads backwards (127 at heel), swap its + and − wires.</p>
+      <h3>Pistons, stops and toe studs</h3>
+      <p class="prose">Each switch has two wires. One goes to an input header pin on board C (for example U1·A), the other to any GND header pin. Switches that already share a common wire need only one GND pin for the whole group. Use female Dupont connectors on the wire ends so they push onto the header pins.</p>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <h2>Build order</h2>
+  <ol class="steps">
+    <li><span>Cut one pre-made IDC cable in half and crimp a Micro-MaTch plug onto each cut end, pressing it in a bench vise between two blocks of wood. Beep pins 1, 8 and 16 end to end. These two cables are for discovery; make the other four once they work.</span></li>
+    <li><span>Run discovery (wired as in the <a href="#tester">addendum</a> at the end of this page) through the new cables. Paste its map into the box on this page.</span></li>
+    <li><span>Beep-test one Adafruit 2104 socket to confirm the leg layout (see the note under board B).</span></li>
+    <li><span><strong>Board A:</strong> solder the two 24-pin female headers into columns c and g, rows 1–24. Plug the Teensy in while soldering so the headers end up straight, then take it out. Solder the screw terminals and the capacitors, then the wires in the order of the board A list.</span></li>
+    <li><span><strong>Board B:</strong> solder the six sockets, then the blue strobe chain, one strobe at a time (T0 all the way along, then T1 …). Tick each one off.</span></li>
+    <li><span><strong>Board C:</strong> solder the four DIP sockets (empty, notch to the left), then resistors, capacitors, header pins and jumpers. Leave the chips out for now.</span></li>
+    <li><span>Mount all three boards on the base. Solder the 32 wires A↔B and the 5 wires A→C.</span></li>
+    <li><span>Do the checks below with the Teensy and chips out of their sockets.</span></li>
+    <li><span>Plug the Teensy in (USB end to the left), connect USB, measure the rails. Unplug, fit the chips, plug back in, load the firmware.</span></li>
+  </ol>
+</section>
+
+<section id="checks">
+  <h2>Checks before power</h2>
+  <div class="two">
+    <div style="display:grid;gap:10px">
+      <h3>With the multimeter on beep, nothing plugged in</h3>
+      <ul>
+        <li>Board A: hole A-3h (3.3V) to A-15h (GND): <strong>no beep</strong>.</li>
+        <li>Board C: far + rail to far − rail, and near + rail to near − rail: <strong>no beep</strong>.</li>
+        <li>Board A row 1, holes f–j (VIN): beeps to nothing else on any board.</li>
+        <li>Board C: near − rail to far − rail: <strong>beep</strong> (the bridge wire works). Same for the + rails.</li>
+        <li>Pick five wires at random from each list and beep from end to end.</li>
+        <li>On board B, beep T0 on the first socket to T0 on the last socket. Repeat for T1–T7.</li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:10px">
+      <h3>First power-up (Teensy in, chips out)</h3>
+      <ul>
+        <li>Plug in USB. The Teensy LED should light or blink as before.</li>
+        <li>Meter on DC volts. Black probe on any − rail of board C, red probe on the + rail: <strong>3.2–3.4 V</strong>.</li>
+        <li>Same reading across each expression terminal pair E+ and E−.</li>
+        <li>Touch a finger to the Teensy and the boards: nothing should be warm.</li>
+        <li>Unplug USB before fitting the chips. Notch to the left, every chip.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="parts">
+  <h2>Parts for this build</h2>
+  <p>This replaces the "after discovery" list. The small drawings show roughly what each part looks like (not to scale). The main change from the schematic: individual 10 kΩ resistors instead of resistor networks, because they fit the board's strips without extra jumpers.</p>
+  <p id="partsSummary" class="hint" aria-live="polite"></p>
+  <div class="tw"><table id="partsList">
+    <thead><tr><th>Ordered</th><th>Have</th><th>Qty</th><th>Looks like</th><th>Part</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>3</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="6" width="84" height="44" rx="3" fill="#f2efe6" stroke="#9a8f78"/><line x1="10" y1="10" x2="86" y2="10" stroke="#d93a2b"/><line x1="10" y1="46" x2="86" y2="46" stroke="#2d6fd8"/><circle cx="14" cy="14" r="1.3" fill="#c79a68"/><circle cx="20" cy="14" r="1.3" fill="#c79a68"/><circle cx="26" cy="14" r="1.3" fill="#c79a68"/><circle cx="32" cy="14" r="1.3" fill="#c79a68"/><circle cx="38" cy="14" r="1.3" fill="#c79a68"/><circle cx="44" cy="14" r="1.3" fill="#c79a68"/><circle cx="50" cy="14" r="1.3" fill="#c79a68"/><circle cx="56" cy="14" r="1.3" fill="#c79a68"/><circle cx="62" cy="14" r="1.3" fill="#c79a68"/><circle cx="68" cy="14" r="1.3" fill="#c79a68"/><circle cx="74" cy="14" r="1.3" fill="#c79a68"/><circle cx="80" cy="14" r="1.3" fill="#c79a68"/><circle cx="14" cy="20" r="1.3" fill="#c79a68"/><circle cx="20" cy="20" r="1.3" fill="#c79a68"/><circle cx="26" cy="20" r="1.3" fill="#c79a68"/><circle cx="32" cy="20" r="1.3" fill="#c79a68"/><circle cx="38" cy="20" r="1.3" fill="#c79a68"/><circle cx="44" cy="20" r="1.3" fill="#c79a68"/><circle cx="50" cy="20" r="1.3" fill="#c79a68"/><circle cx="56" cy="20" r="1.3" fill="#c79a68"/><circle cx="62" cy="20" r="1.3" fill="#c79a68"/><circle cx="68" cy="20" r="1.3" fill="#c79a68"/><circle cx="74" cy="20" r="1.3" fill="#c79a68"/><circle cx="80" cy="20" r="1.3" fill="#c79a68"/><circle cx="14" cy="32" r="1.3" fill="#c79a68"/><circle cx="20" cy="32" r="1.3" fill="#c79a68"/><circle cx="26" cy="32" r="1.3" fill="#c79a68"/><circle cx="32" cy="32" r="1.3" fill="#c79a68"/><circle cx="38" cy="32" r="1.3" fill="#c79a68"/><circle cx="44" cy="32" r="1.3" fill="#c79a68"/><circle cx="50" cy="32" r="1.3" fill="#c79a68"/><circle cx="56" cy="32" r="1.3" fill="#c79a68"/><circle cx="62" cy="32" r="1.3" fill="#c79a68"/><circle cx="68" cy="32" r="1.3" fill="#c79a68"/><circle cx="74" cy="32" r="1.3" fill="#c79a68"/><circle cx="80" cy="32" r="1.3" fill="#c79a68"/><circle cx="14" cy="38" r="1.3" fill="#c79a68"/><circle cx="20" cy="38" r="1.3" fill="#c79a68"/><circle cx="26" cy="38" r="1.3" fill="#c79a68"/><circle cx="32" cy="38" r="1.3" fill="#c79a68"/><circle cx="38" cy="38" r="1.3" fill="#c79a68"/><circle cx="44" cy="38" r="1.3" fill="#c79a68"/><circle cx="50" cy="38" r="1.3" fill="#c79a68"/><circle cx="56" cy="38" r="1.3" fill="#c79a68"/><circle cx="62" cy="38" r="1.3" fill="#c79a68"/><circle cx="68" cy="38" r="1.3" fill="#c79a68"/><circle cx="74" cy="38" r="1.3" fill="#c79a68"/><circle cx="80" cy="38" r="1.3" fill="#c79a68"/></svg></td><td>ElectroCookie full-size solderable breadboard PCB, 3-pack (63 rows; Adafruit Perma-Proto 1606, 60 rows, also fits)</td><td>boards A, B, C</td></tr>
+      <tr><td>2</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="22" width="84" height="12" rx="1" fill="#1f2328"/><rect x="9" y="26" width="3" height="4" fill="#555"/><rect x="16" y="26" width="3" height="4" fill="#555"/><rect x="23" y="26" width="3" height="4" fill="#555"/><rect x="30" y="26" width="3" height="4" fill="#555"/><rect x="37" y="26" width="3" height="4" fill="#555"/><rect x="44" y="26" width="3" height="4" fill="#555"/><rect x="51" y="26" width="3" height="4" fill="#555"/><rect x="58" y="26" width="3" height="4" fill="#555"/><rect x="65" y="26" width="3" height="4" fill="#555"/><rect x="72" y="26" width="3" height="4" fill="#555"/><rect x="79" y="26" width="3" height="4" fill="#555"/><rect x="86" y="26" width="3" height="4" fill="#555"/><rect x="10" y="34" width="1.4" height="10" fill="#c9a24a"/><rect x="17" y="34" width="1.4" height="10" fill="#c9a24a"/><rect x="24" y="34" width="1.4" height="10" fill="#c9a24a"/><rect x="31" y="34" width="1.4" height="10" fill="#c9a24a"/><rect x="38" y="34" width="1.4" height="10" fill="#c9a24a"/><rect x="45" y="34" width="1.4" height="10" fill="#c9a24a"/><rect x="52" y="34" width="1.4" height="10" fill="#c9a24a"/><rect x="59" y="34" width="1.4" height="10" fill="#c9a24a"/><rect x="66" y="34" width="1.4" height="10" fill="#c9a24a"/><rect x="73" y="34" width="1.4" height="10" fill="#c9a24a"/><rect x="80" y="34" width="1.4" height="10" fill="#c9a24a"/><rect x="87" y="34" width="1.4" height="10" fill="#c9a24a"/></svg></td><td>Female header, 1×24, 2.54 mm (or cut from 1×40)</td><td>Teensy socket on board A</td></tr>
+      <tr><td>6</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="18" y="34" width="60" height="10" rx="1" fill="#1f5fa8"/><rect x="22" y="44" width="1.4" height="7" fill="#c9a24a"/><rect x="29" y="44" width="1.4" height="7" fill="#c9a24a"/><rect x="36" y="44" width="1.4" height="7" fill="#c9a24a"/><rect x="43" y="44" width="1.4" height="7" fill="#c9a24a"/><rect x="50" y="44" width="1.4" height="7" fill="#c9a24a"/><rect x="57" y="44" width="1.4" height="7" fill="#c9a24a"/><rect x="64" y="44" width="1.4" height="7" fill="#c9a24a"/><rect x="71" y="44" width="1.4" height="7" fill="#c9a24a"/><rect x="16" y="8" width="64" height="26" rx="2" fill="#2a2d31"/><rect x="22" y="13" width="52" height="16" rx="1" fill="#111"/><rect x="25" y="16" width="2" height="2" fill="#c9a24a"/><rect x="25" y="23" width="2" height="2" fill="#c9a24a"/><rect x="31" y="16" width="2" height="2" fill="#c9a24a"/><rect x="31" y="23" width="2" height="2" fill="#c9a24a"/><rect x="37" y="16" width="2" height="2" fill="#c9a24a"/><rect x="37" y="23" width="2" height="2" fill="#c9a24a"/><rect x="43" y="16" width="2" height="2" fill="#c9a24a"/><rect x="43" y="23" width="2" height="2" fill="#c9a24a"/><rect x="49" y="16" width="2" height="2" fill="#c9a24a"/><rect x="49" y="23" width="2" height="2" fill="#c9a24a"/><rect x="55" y="16" width="2" height="2" fill="#c9a24a"/><rect x="55" y="23" width="2" height="2" fill="#c9a24a"/><rect x="61" y="16" width="2" height="2" fill="#c9a24a"/><rect x="61" y="23" width="2" height="2" fill="#c9a24a"/><rect x="67" y="16" width="2" height="2" fill="#c9a24a"/><rect x="67" y="23" width="2" height="2" fill="#c9a24a"/><rect x="44" y="8" width="8" height="5" fill="#111"/></svg></td><td>Adafruit 2104 IDC breakout helper 2×8</td><td>keyboard cable sockets, board B</td></tr>
+      <tr><td>8</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="20" width="44" height="16" fill="#bfc3c7"/><line x1="6" y1="21" x2="50" y2="21" stroke="#d93a2b" stroke-width="2"/><rect x="48" y="10" width="20" height="36" rx="2" fill="#d8322b"/><rect x="53" y="13.0" width="3" height="1.4" fill="#7a1612"/><rect x="60" y="14.9" width="3" height="1.4" fill="#7a1612"/><rect x="53" y="16.8" width="3" height="1.4" fill="#7a1612"/><rect x="60" y="18.7" width="3" height="1.4" fill="#7a1612"/><rect x="53" y="20.6" width="3" height="1.4" fill="#7a1612"/><rect x="60" y="22.5" width="3" height="1.4" fill="#7a1612"/><rect x="53" y="24.4" width="3" height="1.4" fill="#7a1612"/><rect x="60" y="26.299999999999997" width="3" height="1.4" fill="#7a1612"/><rect x="53" y="28.2" width="3" height="1.4" fill="#7a1612"/><rect x="60" y="30.099999999999998" width="3" height="1.4" fill="#7a1612"/><rect x="53" y="32.0" width="3" height="1.4" fill="#7a1612"/><rect x="60" y="33.9" width="3" height="1.4" fill="#7a1612"/><rect x="53" y="35.8" width="3" height="1.4" fill="#7a1612"/><rect x="60" y="37.7" width="3" height="1.4" fill="#7a1612"/><rect x="53" y="39.599999999999994" width="3" height="1.4" fill="#7a1612"/><rect x="60" y="41.5" width="3" height="1.4" fill="#7a1612"/></svg></td><td>TE Micro-MaTch male-on-wire plug, 16 way, 8-215083-6 (red)</td><td>keyboard end of the new cables (6 + 2 spare)</td></tr>
+      <tr><td>4</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 28 C40 10 56 46 78 28" fill="none" stroke="#bfc3c7" stroke-width="12"/><path d="M18 22 C40 4 56 40 78 22" fill="none" stroke="#d93a2b" stroke-width="1.5"/><rect x="4" y="18" width="16" height="22" rx="1" fill="#2a2d31"/><rect x="76" y="18" width="16" height="22" rx="1" fill="#2a2d31"/><rect x="8" y="21.0" width="1.6" height="1.2" fill="#888"/><rect x="80" y="21.0" width="1.6" height="1.2" fill="#888"/><rect x="14" y="21.0" width="1.6" height="1.2" fill="#888"/><rect x="86" y="21.0" width="1.6" height="1.2" fill="#888"/><rect x="8" y="23.3" width="1.6" height="1.2" fill="#888"/><rect x="80" y="23.3" width="1.6" height="1.2" fill="#888"/><rect x="14" y="23.3" width="1.6" height="1.2" fill="#888"/><rect x="86" y="23.3" width="1.6" height="1.2" fill="#888"/><rect x="8" y="25.6" width="1.6" height="1.2" fill="#888"/><rect x="80" y="25.6" width="1.6" height="1.2" fill="#888"/><rect x="14" y="25.6" width="1.6" height="1.2" fill="#888"/><rect x="86" y="25.6" width="1.6" height="1.2" fill="#888"/><rect x="8" y="27.9" width="1.6" height="1.2" fill="#888"/><rect x="80" y="27.9" width="1.6" height="1.2" fill="#888"/><rect x="14" y="27.9" width="1.6" height="1.2" fill="#888"/><rect x="86" y="27.9" width="1.6" height="1.2" fill="#888"/><rect x="8" y="30.2" width="1.6" height="1.2" fill="#888"/><rect x="80" y="30.2" width="1.6" height="1.2" fill="#888"/><rect x="14" y="30.2" width="1.6" height="1.2" fill="#888"/><rect x="86" y="30.2" width="1.6" height="1.2" fill="#888"/><rect x="8" y="32.5" width="1.6" height="1.2" fill="#888"/><rect x="80" y="32.5" width="1.6" height="1.2" fill="#888"/><rect x="14" y="32.5" width="1.6" height="1.2" fill="#888"/><rect x="86" y="32.5" width="1.6" height="1.2" fill="#888"/><rect x="8" y="34.8" width="1.6" height="1.2" fill="#888"/><rect x="80" y="34.8" width="1.6" height="1.2" fill="#888"/><rect x="14" y="34.8" width="1.6" height="1.2" fill="#888"/><rect x="86" y="34.8" width="1.6" height="1.2" fill="#888"/><rect x="8" y="37.099999999999994" width="1.6" height="1.2" fill="#888"/><rect x="80" y="37.099999999999994" width="1.6" height="1.2" fill="#888"/><rect x="14" y="37.099999999999994" width="1.6" height="1.2" fill="#888"/><rect x="86" y="37.099999999999994" width="1.6" height="1.2" fill="#888"/></svg></td><td>Pre-made 16-pin (2×8) 2.54 mm IDC ribbon cable, sockets both ends, about 1 m, 1.27 mm ribbon (28 AWG preferred), grey with red stripe</td><td>cut in half: 8 keyboard cables (6 + 2 spare)</td></tr>
+      <tr><td>4 (+1)</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="14" y="14" width="68" height="28" rx="2" fill="#24272b"/><path d="M14 23 a5 5 0 0 1 0 10" fill="#f2efe6"/><rect x="19" y="8" width="3" height="6" fill="#bfc3c7"/><rect x="19" y="42" width="3" height="6" fill="#bfc3c7"/><rect x="27" y="8" width="3" height="6" fill="#bfc3c7"/><rect x="27" y="42" width="3" height="6" fill="#bfc3c7"/><rect x="35" y="8" width="3" height="6" fill="#bfc3c7"/><rect x="35" y="42" width="3" height="6" fill="#bfc3c7"/><rect x="43" y="8" width="3" height="6" fill="#bfc3c7"/><rect x="43" y="42" width="3" height="6" fill="#bfc3c7"/><rect x="51" y="8" width="3" height="6" fill="#bfc3c7"/><rect x="51" y="42" width="3" height="6" fill="#bfc3c7"/><rect x="59" y="8" width="3" height="6" fill="#bfc3c7"/><rect x="59" y="42" width="3" height="6" fill="#bfc3c7"/><rect x="67" y="8" width="3" height="6" fill="#bfc3c7"/><rect x="67" y="42" width="3" height="6" fill="#bfc3c7"/><rect x="75" y="8" width="3" height="6" fill="#bfc3c7"/><rect x="75" y="42" width="3" height="6" fill="#bfc3c7"/><text x="50" y="31" font-size="7" fill="#ccc" text-anchor="middle" font-family="monospace">74HC165</text></svg></td><td>74HC165, DIP-16 (SN74HC165N)</td><td>board C</td></tr>
+      <tr><td>4</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="14" y="12" width="68" height="32" rx="2" fill="#2a2d31"/><rect x="22" y="22" width="52" height="12" fill="#f2efe6"/><path d="M14 23 a5 5 0 0 1 0 10" fill="#f2efe6"/><rect x="19" y="15" width="3" height="4" fill="#c9a24a"/><rect x="19" y="37" width="3" height="4" fill="#c9a24a"/><rect x="27" y="15" width="3" height="4" fill="#c9a24a"/><rect x="27" y="37" width="3" height="4" fill="#c9a24a"/><rect x="35" y="15" width="3" height="4" fill="#c9a24a"/><rect x="35" y="37" width="3" height="4" fill="#c9a24a"/><rect x="43" y="15" width="3" height="4" fill="#c9a24a"/><rect x="43" y="37" width="3" height="4" fill="#c9a24a"/><rect x="51" y="15" width="3" height="4" fill="#c9a24a"/><rect x="51" y="37" width="3" height="4" fill="#c9a24a"/><rect x="59" y="15" width="3" height="4" fill="#c9a24a"/><rect x="59" y="37" width="3" height="4" fill="#c9a24a"/><rect x="67" y="15" width="3" height="4" fill="#c9a24a"/><rect x="67" y="37" width="3" height="4" fill="#c9a24a"/><rect x="75" y="15" width="3" height="4" fill="#c9a24a"/><rect x="75" y="37" width="3" height="4" fill="#c9a24a"/></svg></td><td>DIP-16 IC socket</td><td>board C</td></tr>
+      <tr><td>32 (buy 50)</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="4" y1="28" x2="92" y2="28" stroke="#9aa0a6" stroke-width="2"/><rect x="30" y="20" width="36" height="16" rx="7" fill="#d8c39b" stroke="#8a7a55"/><rect x="36" y="20" width="3" height="16" fill="#8b5a2b"/><rect x="42" y="20" width="3" height="16" fill="#111"/><rect x="48" y="20" width="3" height="16" fill="#f08a24"/><rect x="58" y="20" width="3" height="16" fill="#c9a24a"/></svg></td><td>10 kΩ resistor, ¼ W</td><td>pull-ups, board C</td></tr>
+      <tr><td>8 (buy 10)</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="42" y1="30" x2="40" y2="52" stroke="#9aa0a6" stroke-width="2"/><line x1="54" y1="30" x2="56" y2="52" stroke="#9aa0a6" stroke-width="2"/><ellipse cx="48" cy="20" rx="14" ry="13" fill="#e2b33c" stroke="#7a5a12"/><text x="48" y="23" font-size="8" text-anchor="middle" fill="#5a3f08" font-family="monospace">104</text></svg></td><td>100 nF ceramic capacitor, 2.54 or 5.08 mm leads</td><td>4 on board C, 4 on board A</td></tr>
+      <tr><td>11 (buy 12)</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="12" y="12" width="34" height="30" rx="2" fill="#2f8f5b" stroke="#1d5c3a"/><circle cx="21" cy="22" r="5" fill="#cfd6dc" stroke="#59636c"/><line x1="17" y1="22" x2="25" y2="22" stroke="#59636c" stroke-width="1.5"/><rect x="18" y="32" width="6" height="6" fill="#1d5c3a"/><rect x="20" y="42" width="2" height="8" fill="#bfc3c7"/><circle cx="38" cy="22" r="5" fill="#cfd6dc" stroke="#59636c"/><line x1="34" y1="22" x2="42" y2="22" stroke="#59636c" stroke-width="1.5"/><rect x="35" y="32" width="6" height="6" fill="#1d5c3a"/><rect x="37" y="42" width="2" height="8" fill="#bfc3c7"/><rect x="48" y="12" width="34" height="30" rx="2" fill="#2f8f5b" stroke="#1d5c3a"/><circle cx="57" cy="22" r="5" fill="#cfd6dc" stroke="#59636c"/><line x1="53" y1="22" x2="61" y2="22" stroke="#59636c" stroke-width="1.5"/><rect x="54" y="32" width="6" height="6" fill="#1d5c3a"/><rect x="56" y="42" width="2" height="8" fill="#bfc3c7"/><circle cx="74" cy="22" r="5" fill="#cfd6dc" stroke="#59636c"/><line x1="70" y1="22" x2="78" y2="22" stroke="#59636c" stroke-width="1.5"/><rect x="71" y="32" width="6" height="6" fill="#1d5c3a"/><rect x="73" y="42" width="2" height="8" fill="#bfc3c7"/></svg></td><td>2-way PCB screw terminal, 5.08 mm pitch, interlocking</td><td>pedalboard (6) and expression (5), board A</td></tr>
+      <tr><td>2</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="26" width="84" height="6" fill="#1f2328"/><rect x="9" y="10" width="2" height="38" fill="#c9a24a"/><rect x="16" y="10" width="2" height="38" fill="#c9a24a"/><rect x="23" y="10" width="2" height="38" fill="#c9a24a"/><rect x="30" y="10" width="2" height="38" fill="#c9a24a"/><rect x="37" y="10" width="2" height="38" fill="#c9a24a"/><rect x="44" y="10" width="2" height="38" fill="#c9a24a"/><rect x="51" y="10" width="2" height="38" fill="#c9a24a"/><rect x="58" y="10" width="2" height="38" fill="#c9a24a"/><rect x="65" y="10" width="2" height="38" fill="#c9a24a"/><rect x="72" y="10" width="2" height="38" fill="#c9a24a"/><rect x="79" y="10" width="2" height="38" fill="#c9a24a"/><rect x="86" y="10" width="2" height="38" fill="#c9a24a"/></svg></td><td>Male header strip 1×40, 2.54 mm</td><td>32 input pins + 16 GND pins, board C</td></tr>
+      <tr><td>1 kit</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12.0" cy="28" r="6.5" fill="#d93a2b" stroke="#333" stroke-width=".6"/><circle cx="12.0" cy="28" r="2" fill="#f2efe6"/><circle cx="26.4" cy="28" r="6.5" fill="#1d1d1f" stroke="#333" stroke-width=".6"/><circle cx="26.4" cy="28" r="2" fill="#f2efe6"/><circle cx="40.8" cy="28" r="6.5" fill="#2d6fd8" stroke="#333" stroke-width=".6"/><circle cx="40.8" cy="28" r="2" fill="#f2efe6"/><circle cx="55.2" cy="28" r="6.5" fill="#e7c21a" stroke="#333" stroke-width=".6"/><circle cx="55.2" cy="28" r="2" fill="#f2efe6"/><circle cx="69.6" cy="28" r="6.5" fill="#2c9d4d" stroke="#333" stroke-width=".6"/><circle cx="69.6" cy="28" r="2" fill="#f2efe6"/><circle cx="84.0" cy="28" r="6.5" fill="#8b52c9" stroke="#333" stroke-width=".6"/><circle cx="84.0" cy="28" r="2" fill="#f2efe6"/></svg></td><td>22 AWG solid-core hookup wire, 10 colours</td><td>everything</td></tr>
+      <tr><td>1 kit</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="10" y="20" width="10" height="16" fill="#1f2328"/><rect x="22" y="20" width="10" height="16" fill="#1f2328"/><rect x="34" y="20" width="20" height="16" fill="#1f2328"/><line x1="44" y1="20" x2="44" y2="36" stroke="#444"/><rect x="62" y="25" width="26" height="6" fill="#bfc3c7"/><rect x="62" y="24" width="8" height="8" fill="#9aa0a6"/></svg></td><td>Dupont female crimp housings and pins (or female jumper wires to splice)</td><td>piston and stop wires onto board C pins</td></tr>
+      <tr><td>12 + 12</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="20" y="16" width="14" height="30" fill="#f2efe6" stroke="#9a8f78"/><rect x="25" y="6" width="4" height="10" fill="#9aa0a6"/><rect x="56" y="12" width="16" height="6" rx="2" fill="#9aa0a6"/><rect x="61" y="18" width="6" height="26" fill="#9aa0a6"/><line x1="61" y1="21" x2="67" y2="23" stroke="#666"/><line x1="61" y1="25" x2="67" y2="27" stroke="#666"/><line x1="61" y1="29" x2="67" y2="31" stroke="#666"/><line x1="61" y1="33" x2="67" y2="35" stroke="#666"/><line x1="61" y1="37" x2="67" y2="39" stroke="#666"/><line x1="61" y1="41" x2="67" y2="43" stroke="#666"/></svg></td><td>M3 nylon standoffs 10 mm, M3 screws</td><td>mounting the three boards</td></tr>
+      <tr><td>1</td><td class="pic"><svg viewBox="0 0 96 56" width="96" height="56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="12" width="80" height="34" fill="#d9b98a" stroke="#a8875a"/><path d="M8 22 C30 18 50 26 88 20 M8 32 C34 28 56 36 88 30 M8 40 C30 38 60 44 88 39" fill="none" stroke="#b8945f"/></svg></td><td>Plywood base, about 25 × 20 cm</td><td>holds the boards</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="ee">
+  <h2>Notes for the engineer reviewing this</h2>
+  <ul>
+    <li>Single supply: Teensy 4.1 3.3 V regulator, powered from USB. VIN is left unconnected. Total load is the 74HC165s plus 32 × 10 kΩ pull-ups (≤ 11 mA worst case with every switch closed) and three 10 kΩ pots.</li>
+    <li>Manual and pedal matrices: the Fatar diodes have their anodes on the T lines, so the firmware drives one BR line (pins 8–12, 17–35) or pedal column LOW at a time and reads T0–T7 on pins 0–7 with the Teensy's internal pull-ups (about 22 kΩ on the i.MX RT1062). The T lines of all six plugs and the pedal rows share pins 0–7; per-key diodes stop ghosting between them. Firmware waits about 10 µs after each drive change for the ribbon capacitance to settle. No external parts on these lines.</li>
+    <li>Shift register: LOAD (pin 13), CLK (37) and DATA (38) run on wires of about 20–30 cm to four 74HC165s. Firmware sets low drive strength and slow slew on CLK and LOAD and clocks at 1 MHz or less. A 100 Ω series resistor at the Teensy end of CLK is an option if you see double-clocking.</li>
+    <li>74HC165 decoupling: 100 nF from pin 16 (VCC) to the pin 15 strip (CLK INH, tied to GND by a short jumper), placed right at the chip. Pin 8 goes to the near − rail. The two − rails are bridged at row 59, the + rails at row 60.</li>
+    <li>Expression pots: 10 kΩ linear across 3.3 V and GND, wiper to A0–A2 with 100 nF to GND at the board.</li>
+    <li>Open items: whether the LD-34 pedalboard really is a diode matrix with its <strong>anodes</strong> on the 8 row wires (needed now that pins 0–7 are inputs), the 10-pin piston harness pinout, the total count of pistons and stops (more than 32 needs a fifth 74HC165 on rows 52–59 of board C, chained from U4), and the Adafruit 2104 leg layout.</li>
+  </ul>
+</section>
+
+<section id="tester">
+  <p class="eyebrow">Addendum</p>
+  <h2>Wiring the discovery tester</h2>
+  <p>The tester maps one manual's connector before anything is soldered. It is a bare Teensy 4.1 running <code>discovery.ino</code>, joined to both plugs of one manual by 32 jumper wires on a solderless breadboard. No resistors, no power wires and no ground wire: the sketch uses the Teensy's own pull-ups, and the USB cable is the only power.</p>
+  <h3>The chain, per keyboard plug</h3>
+  <div class="sheet"><svg viewBox="0 0 1000 170" width="1000" role="img" aria-labelledby="tc-t" xmlns="http://www.w3.org/2000/svg">
+    <title id="tc-t">Signal chain: Fatar connector, new cable with Micro-MaTch plug and IDC socket, Adafruit 2104 on the breadboard, 16 jumpers, Teensy, USB to PC</title>
+    <rect x="10" y="40" width="130" height="70" rx="6" class="blk"/><text x="22" y="66" class="ttl">Fatar PCB</text><text x="22" y="86" class="sub">16-pin header</text><text x="22" y="101" class="sub">(plug A or B)</text>
+    <rect x="160" y="50" width="34" height="50" rx="3" fill="#d8322b"/><text x="177" y="128" class="lbl" text-anchor="middle">Micro-MaTch</text><text x="177" y="142" class="lbl" text-anchor="middle">plug</text>
+    <path d="M194 75 H330" class="ribbon"/><line x1="194" y1="71" x2="330" y2="71" stroke="var(--w-red)" stroke-width="2"/>
+    <text x="262" y="60" class="lbl" text-anchor="middle">half IDC cable</text><text x="262" y="100" class="lbl" text-anchor="middle">red stripe = pin 1</text>
+    <rect x="330" y="52" width="34" height="46" rx="3" class="body"/><text x="347" y="128" class="lbl" text-anchor="middle">IDC socket</text>
+    <rect x="380" y="40" width="140" height="70" rx="6" class="brd"/><text x="392" y="66" class="ttl">Adafruit 2104</text><text x="392" y="86" class="sub">on the breadboard,</text><text x="392" y="101" class="sub">across the centre gap</text>
+    <g stroke-width="3" fill="none"><path d="M520 62 H640" stroke="var(--w-blue)"/><path d="M520 72 H640" stroke="var(--w-orange)"/><path d="M520 82 H640" stroke="var(--w-green)"/><path d="M520 92 H640" stroke="var(--w-purple)"/></g>
+    <text x="580" y="50" class="lbl" text-anchor="middle">16 jumpers</text><text x="580" y="124" class="lbl" text-anchor="middle">Adafruit 1957</text>
+    <rect x="640" y="40" width="150" height="70" rx="6" class="body"/><text x="652" y="66" class="bodyn">Teensy 4.1</text><text x="652" y="86" class="bodyt">header pins soldered,</text><text x="652" y="100" class="bodyt">long pins down</text>
+    <line x1="790" y1="75" x2="860" y2="75" stroke="var(--ink)" stroke-width="3"/><text x="825" y="64" class="lbl" text-anchor="middle">USB</text>
+    <rect x="860" y="40" width="130" height="70" rx="6" class="blk"/><text x="872" y="66" class="ttl">PC</text><text x="872" y="86" class="sub">serial monitor</text>
+    <text x="10" y="22" class="lbl">BUILD THIS TWICE: ONE CHAIN FOR EACH OF THE MANUAL'S TWO PLUGS (A AND B), BOTH TO THE SAME TEENSY</text>
+  </svg></div>
+  <h3>Jumpers: plug pin to Teensy pin</h3>
+  <p>Plug A goes along one long edge of the Teensy, plug B along the other, in order from the USB end. It does not matter which keyboard plug you call A: the sketch works out which is bass. Follow the numbers, not the drawing's orientation: each jumper goes from the breadboard hole in line with a 2104 leg to its Teensy pin.</p>
+  <div class="sheet" id="svgTester"></div>
+  <p class="hint">Teensy seen from the top, USB to the left. The wavy break means the drawing is not to scale: the two breakouts can sit anywhere on the breadboard, with the Teensy beside it or plugged into it. Wire colours here only help you trace; any jumper colour works. Hover a wire for its pin pair. Grey pins are left empty: VIN, GND, 3.3V, pin 13 (its LED would upset the reading) and pins 27–35.</p>
+  <div class="flag"><strong>No wire to VIN, GND or 3.3V.</strong> Leave the keyboard's other connections unplugged; the Teensy's USB powers everything. Never connect 5 V to any Teensy pin.</div>
+  <div class="tw"><table id="testerTable"></table></div>
+  <ul>
+    <li><strong>Pin 1</strong> is at the red stripe on both ends of the new cable, and at the triangle on the 2104. Check the pin-1 mark on the Fatar PCB before plugging in.</li>
+    <li><strong>2104 legs:</strong> the drawing assumes odd pins (1, 3 … 15) in one row and even pins (2, 4 … 16) in the other, pins 1 and 2 side by side. Beep IDC pin 1 and pin 2 to the legs once to confirm.</li>
+    <li>The serial output names every pin as plug pin plus Teensy pin, for example <code>A5(4)</code> or <code>B11(41)</code>, so a mis-plugged jumper shows up as a wrong pair.</li>
+    <li>After the run, send <code>p</code> and paste the map into <a href="#map">Your keyboard's pin map</a>.</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script>
+(()=>{
+// ---------- tokens ----------
+const COLORS={
+  red:['var(--w-red)','Red','3.3 V'], black:['var(--w-black)','Black','GND'],
+  blue:['var(--w-blue)','Blue','T0–T7, read by the Teensy (manuals and pedal rows)'],
+  yellow:['var(--w-yellow)','Yellow','Manual I BR drive'], green:['var(--w-green)','Green','Manual II BR drive'],
+  white:['var(--w-white)','White','Manual III BR drive'], orange:['var(--w-orange)','Orange','pedal columns; shift DATA'],
+  purple:['var(--w-purple)','Purple','expression wipers'], brown:['var(--w-brown)','Brown','shift LOAD'],
+  grey:['var(--w-grey)','Grey','shift CLK']};
+const GROUPS={power:'3.3 V / GND',strobe:'Strobes',m1:'Manual I',m2:'Manual II',m3:'Manual III',pedal:'Pedal',expr:'Expression',sr:'Shift chain',cap:'Capacitors'};
+const GCOL={power:'red',strobe:'blue',m1:'yellow',m2:'green',m3:'white',pedal:'orange',expr:'purple',sr:'grey',cap:'black'};
+document.getElementById('colorLegend').innerHTML=Object.values(COLORS).map(([v,n,u])=>`<div><span class="sw" style="background:${v}"></span><span><strong>${n}</strong> · ${u}</span></div>`).join('');
+
+// ---------- geometry ----------
+const Y={'F-':0,'F+':1,j:2.5,i:3.5,h:4.5,g:5.5,f:6.5,e:9.5,d:10.5,c:11.5,b:12.5,a:13.5,'N+':15,'N-':16};
+const COLS=['j','i','h','g','f','e','d','c','b','a'];
+const isFar=c=>Y[c]<8;
+const refStr=(bd,h)=>h.c.length>1?`${bd}-${h.r} ${h.c[0]==='F'?'far':'near'}${h.c[1]==='+'?'+':'−'}`:`${bd}-${h.r}${h.c}`;
+
+// ---------- teensy ----------
+const TL=['GND',0,1,2,3,4,5,6,7,8,9,10,11,12,'3.3V',24,25,26,27,28,29,30,31,32];
+const TR=['VIN','GND','3.3V',23,22,21,20,19,18,17,16,15,14,13,'GND',41,40,39,38,37,36,35,34,33];
+function tloc(pin){let i=TL.indexOf(pin);if(i>=0)return{r:i+1,side:'near'};i=TR.indexOf(pin);return{r:i+1,side:'far'}}
+const SENSE=[[8,9,10,11,12,17,18,19],[20,21,22,23,24,25,26,27],[28,29,30,31,32,33,34,35]];
+const MAN=['Man I','Man II','Man III'], MG=['m1','m2','m3'], MCOL=['yellow','green','white'];
+const BROWS=[2,11,22,31,42,51];
+
+// ---------- pin map ----------
+// Discovered map (fatar_discovery, 6 Dec 2026): both plugs share one layout.
+// Even pins 2-16 = T7..T0; odd pins = BR/MK pairs (BR 13,9,5,1 / MK 15,11,7,3). J1 bass = groups 0-3, J2 treble = groups 4-7.
+function exampleMap(){const m={J1:{},J2:{}};for(const J of ['J1','J2']){const g=J==='J1'?0:4;
+  for(let k=0;k<8;k++)m[J][16-2*k]='T'+k;
+  for(let q=0;q<4;q++){m[J][13-4*q]='BR'+(g+q);m[J][15-4*q]='MK'+(g+q)}}return m}
+function parseMap(txt){
+  const roles={};const lab=/([AB])(\d{1,2})\(\d+\)/g;let found=0;
+  for(const line of txt.split(/\r?\n/)){
+    let m=line.match(/^\s*T([0-7])\s*:(.*)$/);
+    if(m){for(const x of m[2].matchAll(lab)){roles[x[1]+x[2]]='T'+m[1];found++}continue}
+    m=line.match(/^\s*group\s+([0-7])\s*:\s*BR(.*?)MK(.*)$/i);
+    if(m){for(const x of m[2].matchAll(lab)){roles[x[1]+x[2]]='BR'+m[1];found++}for(const x of m[3].matchAll(lab))roles[x[1]+x[2]]='MK'+m[1];}
+  }
+  if(!found)throw new Error('No "T0:" or "group 0:" lines found. Paste the output of the p command, including the "Strobe lines" and "Group lines" parts.');
+  const br0=Object.keys(roles).find(k=>roles[k]==='BR0');
+  if(!br0)throw new Error('No pin for BR group 0 was found, so the bass plug cannot be identified. Re-run discovery from the lowest key.');
+  const bass=br0[0],treb=bass==='A'?'B':'A';const map={J1:{},J2:{}};
+  for(const[k,v]of Object.entries(roles)){map[k[0]===bass?'J1':'J2'][+k.slice(1)]=v}
+  const warn=[];const all=Object.values(map.J1).concat(Object.values(map.J2));
+  for(let t=0;t<8;t++)if(!all.includes('T'+t))warn.push('T'+t+' missing');
+  for(let g=0;g<8;g++){const c=all.filter(v=>v==='BR'+g).length;if(c!==1)warn.push(`BR${g} on ${c} pins`)}
+  return{map,warn,bass};
+}
+
+// ---------- model builders ----------
+function holeAlloc(order){const used={};return(r,side)=>{const k=r+side;used[k]=used[k]||0;const col=order[side][used[k]++];if(!col)throw new Error('strip full at row '+r);return{r,c:col}}}
+
+function buildA(map){
+  const W=[],C=[];let n=0;const w=(o)=>{o.id='A'+(++n);W.push(o)};
+  C.push({t:'teensy',r:1});
+  // terminals
+  const nearT={},farT={};
+  for(let k=0;k<8;k++)nearT[27+2*k]='R'+(k+1);
+  const farList=['E1 +','E1 W','E1 −','E2 +','E2 W','E2 −','E3 +','E3 W','E3 −','spare','C1','C2','C3','C4'];
+  farList.forEach((l,i)=>farT[27+2*i]=l);
+  C.push({t:'term',side:'near',labels:nearT,blocks:[[27,29],[31,33],[35,37],[39,41]]});
+  C.push({t:'term',side:'far',labels:farT,blocks:[[27,29],[31,33],[35,37],[39,41],[43,45],[47,49],[51,53]]});
+  C.push({t:'cap',a:{r:2,c:'i'},b:{r:3,c:'i'},id:'CA1'});
+  C.push({t:'cap',a:{r:29,c:'f'},b:{r:31,c:'f'},id:'CA2'});
+  C.push({t:'cap',a:{r:35,c:'f'},b:{r:37,c:'f'},id:'CA3'});
+  C.push({t:'cap',a:{r:41,c:'f'},b:{r:43,c:'f'},id:'CA4'});
+  // strobe to pedal rows
+  for(let k=0;k<8;k++)w({a:{r:k+2,c:'b'},b:{r:27+2*k,c:'c'},color:'blue',g:'pedal',sig:`T${k} → pedal row R${k+1}`,from:`Teensy pin ${k}`,to:`terminal R${k+1}`});
+  const pc=[[36,47,'C1'],[39,49,'C2'],[40,51,'C3'],[41,53,'C4']];
+  for(const[p,row,l]of pc)w({a:{r:tloc(p).r,c:'h'},b:{r:row,c:'g'},color:'orange',g:'pedal',sig:`pedal column ${l} → pin ${p}`,from:`Teensy pin ${p}`,to:`terminal ${l}`});
+  const ex=[[14,29,'E1'],[15,35,'E2'],[16,41,'E3']];
+  for(const[p,row,l]of ex)w({a:{r:tloc(p).r,c:'h'},b:{r:row,c:'g'},color:'purple',g:'expr',sig:`${l} wiper → pin ${p} (A${p-14})`,from:`Teensy pin ${p}`,to:`terminal ${l} W`});
+  w({a:{r:3,c:'h'},b:{r:27,c:'h'},color:'red',g:'power',sig:'3.3 V → E1 +',from:'Teensy 3.3V',to:'terminal E1 +'});
+  w({a:{r:27,c:'g'},b:{r:33,c:'g'},color:'red',g:'power',sig:'3.3 V E1 + → E2 +',from:'terminal E1 +',to:'terminal E2 +'});
+  w({a:{r:33,c:'h'},b:{r:39,c:'h'},color:'red',g:'power',sig:'3.3 V E2 + → E3 +',from:'terminal E2 +',to:'terminal E3 +'});
+  w({a:{r:15,c:'h'},b:{r:31,c:'h'},color:'black',g:'power',sig:'GND → E1 −',from:'Teensy GND',to:'terminal E1 −'});
+  w({a:{r:31,c:'g'},b:{r:37,c:'g'},color:'black',g:'power',sig:'GND E1 − → E2 −',from:'terminal E1 −',to:'terminal E2 −'});
+  w({a:{r:37,c:'h'},b:{r:43,c:'h'},color:'black',g:'power',sig:'GND E2 − → E3 −',from:'terminal E2 −',to:'terminal E3 −'});
+  return{W,C};
+}
+
+function buildB(map){
+  const W=[],C=[],AB=[];let n=0;
+  const alloc=holeAlloc({near:['d','c','b','a'],far:['g','h','i','j']});
+  const legs=[];
+  for(let m=0;m<3;m++)for(let p=0;p<2;p++){
+    const R=BROWS[m*2+p],J=p?'J2':'J1';const roles={};
+    for(let pin=1;pin<=16;pin++){const role=map[J][pin]||'';roles[pin]=role;
+      legs.push({m,J,pin,role,r:R+Math.floor((pin-1)/2),side:pin%2?'near':'far'})}
+    C.push({t:'idc',r:R,name:`${MAN[m]} · ${J}`,sub:p?'treble':'bass',roles});
+  }
+  // strobe chains
+  for(let k=0;k<8;k++){
+    const nodes=legs.filter(l=>l.role==='T'+k);if(!nodes.length)continue;
+    const first=alloc(nodes[0].r,nodes[0].side);
+    AB.push({a:{r:k+2,c:'a'},b:first,color:'blue',g:'strobe',sig:`T${k}`,from:`Teensy pin ${k}`,to:`${nodes[0].m>=0?MAN[nodes[0].m]:''} ${nodes[0].J} pin ${nodes[0].pin}`});
+    let prev=nodes[0];
+    for(let i=1;i<nodes.length;i++){const a=alloc(prev.r,prev.side),b=alloc(nodes[i].r,nodes[i].side);
+      W.push({id:'B'+(++n),a,b,color:'blue',g:'strobe',sig:`T${k} chain`,from:`${MAN[prev.m]} ${prev.J} pin ${prev.pin}`,to:`${MAN[nodes[i].m]} ${nodes[i].J} pin ${nodes[i].pin}`});prev=nodes[i]}
+  }
+  // sense
+  for(const l of legs){const mm=l.role.match(/^BR(\d)$/);if(!mm)continue;const g=+mm[1];const pin=SENSE[l.m][g];const t=tloc(pin);
+    AB.push({a:{r:t.r,c:t.side==='near'?'a':'h'},b:alloc(l.r,l.side),color:MCOL[l.m],g:MG[l.m],sig:`${MAN[l.m]} BR${g}`,from:`Teensy pin ${pin}`,to:`${MAN[l.m]} ${l.J} pin ${l.pin}`});}
+  AB.forEach((x,i)=>x.id='AB'+(i+1));
+  return{W,C,AB};
+}
+
+function buildC(){
+  const W=[],C=[],AC=[];let n=0;const w=o=>{o.id='C'+(++n);W.push(o)};
+  const N=[4,17,30,43];
+  const nearIn=['E','F','G','H'],farIn=['D','C','B','A'];
+  N.forEach((r,u)=>{const U='U'+(u+1);
+    C.push({t:'dip',r,name:U,sub:'74HC165',near:['SH/LD','CLK','E','F','G','H','/QH','GND'],far:['VCC','INH','D','C','B','A','DS','QH']});
+    C.push({t:'cap',a:{r,c:'h'},b:{r:r+1,c:'h'},id:'C-'+U});
+    for(let k=0;k<4;k++){
+      C.push({t:'res',a:{r:r+2+k,c:'N+'},b:{r:r+2+k,c:'a'}});
+      C.push({t:'res',a:{r:r+2+k,c:'F+'},b:{r:r+2+k,c:'j'}});
+    }
+    C.push({t:'hdr',holes:[0,1,2,3].map(k=>({r:r+2+k,c:'c'})),labels:nearIn,side:'near'});
+    C.push({t:'hdr',holes:[0,1,2,3].map(k=>({r:r+2+k,c:'h'})),labels:farIn,side:'far'});
+    w({a:{r,c:'j'},b:{r,c:'F+'},color:'red',g:'power',sig:`${U} VCC (pin 16) → far + rail`,from:`${U} pin 16 strip`,to:'far + rail'});
+    w({a:{r:r+1,c:'j'},b:{r:r+1,c:'F-'},color:'black',g:'power',sig:`${U} CLK INH (pin 15) → far − rail`,from:`${U} pin 15 strip`,to:'far − rail'});
+    w({a:{r:r+7,c:'a'},b:{r:r+7,c:'N-'},color:'black',g:'power',sig:`${U} GND (pin 8) → near − rail`,from:`${U} pin 8 strip`,to:'near − rail'});
+    if(u<3){const nx=N[u+1];
+      w({a:{r,c:'c'},b:{r:nx,c:'d'},color:'brown',g:'sr',sig:`LOAD ${U} → U${u+2}`,from:`${U} pin 1`,to:`U${u+2} pin 1`});
+      w({a:{r:r+1,c:'c'},b:{r:nx+1,c:'d'},color:'grey',g:'sr',sig:`CLK ${U} → U${u+2}`,from:`${U} pin 2`,to:`U${u+2} pin 2`});
+      w({a:{r:nx+7,c:'g'},b:{r:r+6,c:'g'},color:'orange',g:'sr',sig:`DATA U${u+2} QH → ${U} DS`,from:`U${u+2} pin 9`,to:`${U} pin 10`});
+    } else w({a:{r:r+6,c:'j'},b:{r:r+6,c:'F-'},color:'black',g:'power',sig:'U4 DS (pin 10) → GND (end of chain)',from:'U4 pin 10 strip',to:'far − rail'});
+  });
+  // GND header strips
+  for(const r of [54,57]){
+    C.push({t:'hdr',holes:['b','c','d','e'].map(c=>({r,c})),labels:['GND','','',''],side:'near',gnd:true});
+    C.push({t:'hdr',holes:['f','g','h','i'].map(c=>({r,c})),labels:['GND','','',''],side:'far',gnd:true});
+    w({a:{r,c:'a'},b:{r,c:'N-'},color:'black',g:'power',sig:`GND pins row ${r} (near) → near − rail`,from:`row ${r} near strip`,to:'near − rail'});
+    w({a:{r,c:'j'},b:{r,c:'F-'},color:'black',g:'power',sig:`GND pins row ${r} (far) → far − rail`,from:`row ${r} far strip`,to:'far − rail'});
+  }
+  w({a:{r:60,c:'N+'},b:{r:60,c:'F+'},color:'red',g:'power',sig:'bridge near + rail → far + rail',from:'near + rail',to:'far + rail'});
+  w({a:{r:59,c:'N-'},b:{r:59,c:'F-'},color:'black',g:'power',sig:'bridge near − rail → far − rail',from:'near − rail',to:'far − rail'});
+  // link from A
+  AC.push({id:'AC1',a:{r:15,c:'a'},b:{r:2,c:'N+'},color:'red',g:'power',sig:'3.3 V',from:'Teensy 3.3V',to:'near + rail'});
+  AC.push({id:'AC2',a:{r:1,c:'a'},b:{r:1,c:'N-'},color:'black',g:'power',sig:'GND',from:'Teensy GND',to:'near − rail'});
+  AC.push({id:'AC3',a:{r:14,c:'h'},b:{r:4,c:'d'},color:'brown',g:'sr',sig:'LOAD (pin 13)',from:'Teensy pin 13',to:'U1 pin 1'});
+  AC.push({id:'AC4',a:{r:20,c:'h'},b:{r:5,c:'d'},color:'grey',g:'sr',sig:'CLK (pin 37)',from:'Teensy pin 37',to:'U1 pin 2'});
+  AC.push({id:'AC5',a:{r:19,c:'h'},b:{r:11,c:'g'},color:'orange',g:'sr',sig:'DATA (pin 38)',from:'Teensy pin 38',to:'U1 pin 9 (QH)'});
+  return{W,C,AC};
+}
+
+// ---------- renderer ----------
+function draw(bd,parts,opt={}){
+  const P=opt.P||20,from=opt.from||1,to=opt.to||60,ML=48,MR=24,MT=opt.mt??96,MB=opt.mb??96;
+  const nr=to-from+1,W=ML+(nr+1)*P+MR,H=MT+17*P+MB;
+  const X=r=>ML+(r-from+1)*P, YY=c=>MT+P*.5+Y[c]*P, top=MT, bot=MT+17*P;
+  const inR=r=>r>=from&&r<=to;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Board ${bd} layout, rows ${from} to ${to}">`;
+  s+=`<rect class="pcb" x="${ML}" y="${top}" width="${(nr+1)*P}" height="${17*P}" rx="8"/>`;
+  // rails
+  const x0=X(from)-P*.45,x1=X(to)+P*.45;
+  for(const c of ['F-','F+','N+','N-']){s+=`<line x1="${x0}" x2="${x1}" y1="${YY(c)}" y2="${YY(c)}" class="${c[1]==='+'?'railp':'railn'}"/>`;
+    s+=`<text x="${ML+P*.5}" y="${YY(c)}" class="silkb" text-anchor="middle" dominant-baseline="central">${c[1]==='+'?'+':'−'}</text>`}
+  for(let r=from;r<=to;r++){
+    s+=`<line x1="${X(r)}" x2="${X(r)}" y1="${YY('j')}" y2="${YY('f')}" class="strip"/><line x1="${X(r)}" x2="${X(r)}" y1="${YY('e')}" y2="${YY('a')}" class="strip"/>`;
+    for(const c of COLS.concat(['F-','F+','N+','N-']))s+=`<circle cx="${X(r)}" cy="${YY(c)}" r="${P*.22}" class="pad"/><circle cx="${X(r)}" cy="${YY(c)}" r="${P*.1}" class="hl"/>`;
+    s+=`<text x="${X(r)}" y="${MT+P*.5+1.78*P}" class="silk" text-anchor="middle" dominant-baseline="central">${r}</text><text x="${X(r)}" y="${MT+P*.5+14.28*P}" class="silk" text-anchor="middle" dominant-baseline="central">${r}</text>`;
+  }
+  for(const c of COLS)s+=`<text x="${ML+P*.5}" y="${YY(c)}" class="silkb" text-anchor="middle" dominant-baseline="central">${c}</text>`;
+  s+=`<text x="${(X(from)+X(to))/2}" y="${(YY('f')+YY('e'))/2}" class="silk" text-anchor="middle" dominant-baseline="central" opacity=".7">centre gap</text>`;
+  // components
+  const fs=Math.max(9,P*.45);
+  for(const c of parts.C){
+    if(c.t==='teensy'){
+      const r1=1,r2=24;if(!inR(r1)&&!inR(r2))continue;
+      const xa=X(Math.max(r1,from))-P*.55,xb=X(Math.min(r2,to))+P*.55,ya=YY('g')-P*.6,yb=YY('c')+P*.6;
+      s+=`<rect x="${xa}" y="${ya}" width="${xb-xa}" height="${yb-ya}" rx="4" class="body"/>`;
+      if(inR(1))s+=`<rect x="${X(1)-P*1.5}" y="${(ya+yb)/2-P*.9}" width="${P*1.3}" height="${P*1.8}" rx="2" fill="#c9cfd5" stroke="#59636c"/><text x="${X(1)-P*.85}" y="${(ya+yb)/2}" class="legt" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 ${X(1)-P*.85} ${(ya+yb)/2})">USB</text>`;
+      s+=`<text x="${(xa+xb)/2}" y="${(ya+yb)/2-6}" class="bodyn" text-anchor="middle">Teensy 4.1</text><text x="${(xa+xb)/2}" y="${(ya+yb)/2+10}" class="bodyt" text-anchor="middle">USB end ← · plugged into female headers</text>`;
+      for(let r=r1;r<=r2;r++){if(!inR(r))continue;
+        for(const[c,lab]of [['c',TL[r-1]],['g',TR[r-1]]]){
+          s+=`<circle cx="${X(r)}" cy="${YY(c)}" r="${P*.36}" class="legc"/>`;
+          const isV=lab==='VIN';const ty=c==='c'?YY(c)-P*.95:YY(c)+P*.95;
+          s+=`<text x="${X(r)}" y="${ty}" class="${isV?'vin':'bodyt'}" text-anchor="middle" dominant-baseline="central" ${String(lab).length>2?`font-size="7.5"`:''}>${lab}</text>`;
+        }}
+    }
+    if(c.t==='idc'||c.t==='dip'){
+      if(!inR(c.r))continue;const xa=X(c.r)-P*.55,xb=X(c.r+7)+P*.55,ya=YY('f')-P*.55,yb=YY('e')+P*.55;
+      s+=`<rect x="${xa}" y="${ya}" width="${xb-xa}" height="${yb-ya}" rx="3" class="body"/>`;
+      s+=`<path d="M${xa} ${(ya+yb)/2-6} a6 6 0 0 1 0 12" fill="var(--pcb)"/>`;
+      if(c.t==='idc'){s+=`<rect x="${xa+3}" y="${ya+3}" width="${xb-xa-6}" height="${yb-ya-6}" rx="2" fill="none" stroke="var(--bodyink)" stroke-opacity=".35"/>`;}
+      s+=`<text x="${(xa+xb)/2}" y="${(ya+yb)/2-3}" class="bodyn" text-anchor="middle" dominant-baseline="central">${c.name}</text><text x="${(xa+xb)/2}" y="${(ya+yb)/2+10}" class="bodyt" text-anchor="middle" dominant-baseline="central">${c.sub}</text>`;
+      for(let k=0;k<8;k++){
+        const xr=X(c.r+k);let nl,fl,nn,fn;
+        if(c.t==='idc'){nn=2*k+1;fn=2*k+2;nl=c.roles[nn]||'—';fl=c.roles[fn]||'—'}else{nn=k+1;fn=16-k;nl=c.near[k];fl=c.far[k]}
+        s+=`<circle cx="${xr}" cy="${YY('e')}" r="${P*.36}" class="legc"/><text x="${xr}" y="${YY('e')}" class="legt" text-anchor="middle" dominant-baseline="central">${nn}</text>`;
+        s+=`<circle cx="${xr}" cy="${YY('f')}" r="${P*.36}" class="legc"/><text x="${xr}" y="${YY('f')}" class="legt" text-anchor="middle" dominant-baseline="central">${fn}</text>`;
+        const rc=r=>/^T/.test(r)?'#8fb8ff':/^BR/.test(r)?'#ffd36b':'var(--bodyink)';
+        s+=`<text x="${xr}" y="${YY('e')-P*.85}" class="bodyt" text-anchor="middle" dominant-baseline="central" style="fill:${c.t==='idc'?rc(nl):'var(--bodyink)'};font-size:${nl.length>3?6.5:8.5}px" ${/^MK|—/.test(nl)?'opacity=".55"':''}>${nl}</text>`;
+        s+=`<text x="${xr}" y="${YY('f')+P*.85}" class="bodyt" text-anchor="middle" dominant-baseline="central" style="fill:${c.t==='idc'?rc(fl):'var(--bodyink)'};font-size:${fl.length>3?6.5:8.5}px" ${/^MK|—/.test(fl)?'opacity=".55"':''}>${fl}</text>`;
+      }
+    }
+    if(c.t==='term'){
+      for(const[r1,r2]of c.blocks){if(!inR(r1))continue;
+        const far=c.side==='far';const xa=X(r1)-P*.95,xb=X(r2)+P*.95;
+        const ya=far?YY('F-')-P*.55:YY('b')-P*.2, yb=far?YY('i')+P*.2:YY('N-')+P*.55;
+        s+=`<rect x="${xa}" y="${ya}" width="${xb-xa}" height="${yb-ya}" rx="2" class="term"/>`;
+        for(const r of [r1,r2]){const pinY=YY(far?'j':'a');const sy=far?YY('F+')-P*.1:YY('N+')+P*.1;
+          s+=`<circle cx="${X(r)}" cy="${sy}" r="${P*.34}" class="screw"/><line x1="${X(r)-P*.22}" x2="${X(r)+P*.22}" y1="${sy}" y2="${sy}" stroke="#59636c" stroke-width="1.5"/>`;
+          s+=`<circle cx="${X(r)}" cy="${pinY}" r="${P*.16}" fill="#cfd6dc"/>`;
+          const lab=c.labels[r]||'';
+          s+=`<text x="${X(r)}" y="${far?top-8:bot+8}" class="tag" text-anchor="${far?'start':'end'}" transform="rotate(-90 ${X(r)} ${far?top-8:bot+8})" style="font-weight:600">${lab}</text>`;
+        }}
+    }
+    if(c.t==='cap'){if(!inR(c.a.r))continue;const ax=X(c.a.r),ay=YY(c.a.c),bx=X(c.b.r),by=YY(c.b.c);
+      s+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#8a8f95" stroke-width="1.6"/><ellipse cx="${(ax+bx)/2}" cy="${(ay+by)/2-P*.35}" rx="${P*.42}" ry="${P*.3}" class="capb"/><text x="${(ax+bx)/2}" y="${(ay+by)/2-P*.35}" class="legt" text-anchor="middle" dominant-baseline="central" font-size="6">104</text>`;
+      s+=`<circle cx="${ax}" cy="${ay}" r="${P*.15}" fill="var(--solder)"/><circle cx="${bx}" cy="${by}" r="${P*.15}" fill="var(--solder)"/>`}
+    if(c.t==='res'){if(!inR(c.a.r))continue;const ax=X(c.a.r),ay=YY(c.a.c),by=YY(c.b.c);
+      s+=`<line x1="${ax}" y1="${ay}" x2="${ax}" y2="${by}" stroke="#8a8f95" stroke-width="1.4"/><rect x="${ax-P*.17}" y="${Math.min(ay,by)+Math.abs(by-ay)*.18}" width="${P*.34}" height="${Math.abs(by-ay)*.64}" rx="${P*.12}" class="res"/>`;
+      s+=`<circle cx="${ax}" cy="${ay}" r="${P*.13}" fill="var(--solder)"/><circle cx="${ax}" cy="${by}" r="${P*.13}" fill="var(--solder)"/>`}
+    if(c.t==='hdr'){c.holes.forEach((h,i)=>{if(!inR(h.r))return;const x=X(h.r),y=YY(h.c);
+      s+=`<rect x="${x-P*.42}" y="${y-P*.42}" width="${P*.84}" height="${P*.84}" class="hdr"/><rect x="${x-P*.13}" y="${y-P*.13}" width="${P*.26}" height="${P*.26}" class="hdrpin"/>`;
+      if(c.labels[i]){const far=c.side==='far';
+        if(c.gnd)s+=`<text x="${x-P*.55}" y="${y}" class="silkb" text-anchor="end" dominant-baseline="central" style="font-size:${fs*.85}px">GND</text>`;
+        else s+=`<text x="${x+P*.5}" y="${y+(far?-P*.55:P*.55)}" class="silk" text-anchor="start" dominant-baseline="central" style="font-size:${Math.max(7.5,P*.32)}px;font-weight:600">${c.labels[i]}</text>`}
+    })}
+  }
+  // wires
+  const wires=[...parts.W.map(x=>({...x,on:true})),...(parts.ext||[])];
+  for(const w of wires){
+    const pts=[];const ends=[];
+    const A=w.here, isExt=!!A;
+    const a=isExt?A:w.a,b=isExt?null:w.b;
+    if(!inR(a.r)&&!(b&&inR(b.r)))continue;
+    const ax=X(a.r),ay=YY(a.c);let d,tag='';
+    if(b){const bx=X(b.r),by=YY(b.c);const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy);
+      if(Math.abs(dx)<1)d=`M${ax} ${ay} L${bx} ${by}`;
+      else{const bulge=Math.min(P*2.6,L*.22)*((isFar(a.c)&&isFar(b.c))?-1:(!isFar(a.c)&&!isFar(b.c))?1:(dx>0?-1:1));
+        const mx=(ax+bx)/2,my=(ay+by)/2+bulge;d=`M${ax} ${ay} Q${mx} ${my} ${bx} ${by}`}
+      ends.push([ax,ay],[bx,by]);
+    } else {const far=isFar(a.c);const ey=far?top-10:bot+10;d=`M${ax} ${ay} L${ax} ${ey}`;ends.push([ax,ay]);
+      tag=`<text x="${ax}" y="${far?top-16:bot+16}" class="tag" text-anchor="${far?'start':'end'}" dominant-baseline="central" transform="rotate(-90 ${ax} ${far?top-16:bot+16})">${w.tagText}</text>`}
+    s+=`<g class="wire" data-g="${w.g}"><title>${w.id} · ${COLORS[w.color][1]} · ${w.sig}</title><path class="c" d="${d}"/><path class="w" d="${d}" style="stroke:${COLORS[w.color][0]}"/>${ends.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${P*.17}"/>`).join('')}${tag}</g>`;
+  }
+  s+='</svg>';return s;
+}
+
+// ---------- tables ----------
+let done={};try{done=JSON.parse(localStorage.getItem('ld34-done')||'{}')}catch(e){}
+function saveDone(){try{localStorage.setItem('ld34-done',JSON.stringify(done))}catch(e){}}
+function wireTable(el,list,bdA,bdB){
+  el.innerHTML=`<thead><tr><th>Done</th><th>#</th><th>Colour</th><th>Signal</th><th>From</th><th>To</th><th>What it joins</th></tr></thead><tbody>`+
+  list.map(w=>{const k=w.id+'|'+refStr(bdA,w.a)+'|'+refStr(bdB,w.b);return `<tr class="${done[k]?'done':''}"><td><input type="checkbox" id="d-${w.id}" data-k="${k}" ${done[k]?'checked':''} aria-label="${w.id} done"></td><td class="mono">${w.id}</td><td class="mono"><span class="sw" style="background:${COLORS[w.color][0]}"></span>${COLORS[w.color][1]}</td><td class="sig">${w.sig}</td><td class="mono"><strong>${refStr(bdA,w.a)}</strong></td><td class="mono"><strong>${refStr(bdB,w.b)}</strong></td><td style="color:var(--muted)">${w.from} → ${w.to}</td></tr>`}).join('')+'</tbody>';
+}
+function partsTable(el,rows){el.innerHTML=`<thead><tr><th>Done</th><th>Part</th><th>Where</th><th>Notes</th></tr></thead><tbody>`+rows.map((r,i)=>{const k='p|'+el.id+'|'+i;return `<tr class="${done[k]?'done':''}"><td><input type="checkbox" id="d-${el.id}-${i}" data-k="${k}" ${done[k]?'checked':''} aria-label="part done"></td><td class="sig">${r[0]}</td><td class="mono">${r[1]}</td><td style="color:var(--muted)">${r[2]}</td></tr>`}).join('')+'</tbody>'}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;done[k]=e.target.checked;if(!e.target.checked)delete done[k];saveDone();e.target.closest('tr').classList.toggle('done',e.target.checked)});
+
+// ---------- chips (filters) ----------
+function chips(bd,groups){const el=document.querySelector(`.chips[data-board="${bd}"]`);
+  el.innerHTML=`<button type="button" aria-pressed="true" data-f="">All wires</button>`+groups.map(g=>`<button type="button" aria-pressed="false" data-f="${g}"><i style="background:${COLORS[GCOL[g]][0]}"></i>${GROUPS[g]}</button>`).join('');
+  el.onclick=e=>{const btn=e.target.closest('button');if(!btn)return;el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+    const f=btn.dataset.f;const svg=document.querySelector('#svg'+bd+' svg');if(!svg)return;svg.classList.toggle('dim',!!f);
+    svg.querySelectorAll('.wire').forEach(w=>w.classList.toggle('off',!!f&&w.dataset.g!==f))}}
+
+// ---------- render all ----------
+function render(map,isExample){
+  const A=buildA(map),B=buildB(map),C=buildC();
+  const extA=[...B.AB.map(w=>({...w,here:w.a,tagText:'→ '+refStr('B',w.b)})),...C.AC.map(w=>({...w,here:w.a,tagText:'→ '+refStr('C',w.b)}))];
+  const extB=B.AB.map(w=>({...w,here:w.b,tagText:'← '+refStr('A',w.a)}));
+  const extC=C.AC.map(w=>({...w,here:w.b,tagText:'← '+refStr('A',w.a)}));
+  document.getElementById('svgA').innerHTML=draw('A',{...A,ext:extA});
+  document.getElementById('svgB').innerHTML=draw('B',{...B,ext:extB});
+  document.getElementById('svgC').innerHTML=draw('C',{...C,ext:extC});
+  document.getElementById('svgCzoom').innerHTML=draw('C',{...C,ext:extC},{P:38,from:1,to:13,mt:80,mb:80,allnums:true});
+  chips('A',['strobe','m1','m2','m3','pedal','expr','power','sr']);chips('B',['strobe','m1','m2','m3']);chips('C',['power','sr']);
+  wireTable(document.getElementById('wiresA'),A.W,'A','A');
+  wireTable(document.getElementById('wiresB'),B.W,'B','B');
+  wireTable(document.getElementById('wiresC'),C.W,'C','C');
+  wireTable(document.getElementById('wiresAB'),B.AB,'A','B');
+  wireTable(document.getElementById('wiresAC'),C.AC,'A','C');
+  partsTable(document.getElementById('partsA'),[
+    ['Female header 1×24','A-1c to A-24c','Teensy pins GND, 0–12, 3.3V, 24–32'],
+    ['Female header 1×24','A-1g to A-24g','Teensy pins VIN, GND, 3.3V, 23–14, 13, GND, 41–33'],
+    ['Screw terminals 2-way ×4 (R1–R8)','A-27a to A-41a, odd rows','pedal rows; wire entries face you'],
+    ['Screw terminals 2-way ×7 (E1–E3, C1–C4)','A-27j to A-53j, odd rows','expression and pedal columns; wire entries face away. Row 45 is a spare position'],
+    ['100 nF capacitor','A-2i and A-3i','across Teensy GND and 3.3V'],
+    ['100 nF capacitor ×3','A-29f/31f, A-35f/37f, A-41f/43f','each expression wiper to its − terminal'],
+  ]);
+  partsTable(document.getElementById('partsB'),BROWS.map((r,i)=>[`Adafruit 2104 socket: ${MAN[i>>1]} · ${i%2?'J2 treble':'J1 bass'}`,`rows ${r}–${r+7}, legs in e and f`,`IDC pin 1 at B-${r}e; triangle mark toward row 1; the new cable's IDC socket plugs in here`]));
+  partsTable(document.getElementById('partsC'),[
+    ...[4,17,30,43].map((r,i)=>[`DIP-16 socket for U${i+1}`,`rows ${r}–${r+7}, legs in e and f`,`notch toward row 1; pin 1 at C-${r}e`]),
+    ['10 kΩ resistor ×16 (near side)','near + rail to column a, rows 6–9, 19–22, 32–35, 45–48','inputs E, F, G, H of each chip'],
+    ['10 kΩ resistor ×16 (far side)','far + rail to column j, same rows','inputs D, C, B, A of each chip'],
+    ['100 nF capacitor ×4','C-4h/5h, C-17h/18h, C-30h/31h, C-43h/44h','between each chip\'s VCC strip and its CLK INH (GND) strip'],
+    ['Male header 1×4 ×4 (near)','column c, rows 6–9, 19–22, 32–35, 45–48','switch inputs E–H; long pins up'],
+    ['Male header 1×4 ×4 (far)','column h, same rows','switch inputs D–A'],
+    ['Male header 1×4 ×4 (GND)','rows 54 and 57: holes b–e and f–i','16 GND pins for switch commons'],
+  ]);
+  document.getElementById('exBanner').hidden=!isExample;
+  const mt=document.getElementById('mapTable');
+  mt.innerHTML=`<thead><tr><th>Plug</th>${Array.from({length:16},(_,i)=>`<th>${i+1}</th>`).join('')}</tr></thead><tbody>`+['J1','J2'].map(J=>`<tr><td class="mono">${J} ${J==='J1'?'bass':'treble'}</td>${Array.from({length:16},(_,i)=>`<td class="mono">${map[J][i+1]||'—'}</td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+
+// ---------- map state ----------
+const st=document.getElementById('mapStatus');const ta=document.getElementById('mapText');
+function applyText(txt,save){try{const r=parseMap(txt);render(r.map,false);
+  st.className='status '+(r.warn.length?'err':'ok');
+  st.textContent=r.warn.length?`Map loaded with problems: ${r.warn.join(', ')}. Re-run the discovery for the keys involved before soldering.`:`Using your map. Plug ${r.bass} of the discovery run is the bass plug (J1). All 8 strobes and 8 BR groups found.`;
+  if(save)try{localStorage.setItem('ld34-map',txt)}catch(e){}
+  }catch(e){st.className='status err';st.textContent=e.message}}
+function useExample(){render(exampleMap(),false);st.className='status ok';st.textContent='Using the discovered LD-34 map (6 Dec 2026, all 61 keys). Board B and the wire lists below follow it.';try{localStorage.removeItem('ld34-map')}catch(e){}}
+document.getElementById('useMap').onclick=()=>applyText(ta.value,true);
+document.getElementById('useExample').onclick=()=>{ta.value='';useExample()};
+let saved=null;try{saved=localStorage.getItem('ld34-map')}catch(e){}
+if(saved){ta.value=saved;applyText(saved,false)}else useExample();
+})();
+
+// ---------- addendum: tester wiring ----------
+(()=>{const host=document.getElementById('svgTester');if(!host)return;
+  const TL=['GND',0,1,2,3,4,5,6,7,8,9,10,11,12,'3.3V',24,25,26,27,28,29,30,31,32];
+  const TR=['VIN','GND','3.3V',23,22,21,20,19,18,17,16,15,14,13,'GND',41,40,39,38,37,36,35,34,33];
+  const PA=[0,1,2,3,4,5,6,7,8,9,10,11,12,24,25,26], PB=[23,22,21,20,19,18,17,16,15,14,41,40,39,38,37,36];
+  const WC=['blue','orange','green','purple','yellow','grey','brown','white'];
+  const px=i=>200+i*34, TOPY=262, BOTY=378, VW=1040, VH=620;
+  let body='',wires='',legs='',pins='';
+  body+=`<rect x="176" y="240" width="${px(23)+24-176}" height="160" rx="8" class="body"/>`;
+  body+=`<rect x="146" y="290" width="34" height="60" rx="3" fill="#c9cfd5" stroke="#59636c"/><text x="163" y="320" class="legt" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 163 320)">USB</text>`;
+  body+=`<text x="${(176+px(23)+24)/2}" y="316" class="bodyn" text-anchor="middle">Teensy 4.1 · top view</text><text x="${(176+px(23)+24)/2}" y="332" class="bodyt" text-anchor="middle">↑ plug B edge · plug A edge ↓</text>`;
+  function edge(list,plugPins,plug,y,labY,plugY){list.forEach((p,i)=>{const n=plugPins.indexOf(p);const on=n>=0;const x=px(i);
+    pins+=`<circle cx="${x}" cy="${y}" r="9" class="legc" ${on?'':'opacity=".35"'}/>`;
+    pins+=`<text x="${x}" y="${labY}" class="${p==='VIN'?'vin':'bodyt'}" text-anchor="middle" dominant-baseline="central" ${on?'':'opacity=".5"'} ${String(p).length>2?'font-size="7.5"':''}>${p}</text>`;
+    if(on)pins+=`<text x="${x}" y="${plugY}" text-anchor="middle" dominant-baseline="central" style="fill:#ffd36b;font:600 8.5px var(--f-mono)">${plug}${n+1}</text>`;
+    else if(p===13)pins+=`<text x="${x}" y="${plugY}" text-anchor="middle" dominant-baseline="central" style="fill:#ff8a80;font:600 7.5px var(--f-mono)">LED</text>`;
+  })}
+  edge(TR,PB,'B',TOPY,TOPY+20,TOPY+34);
+  edge(TL,PA,'A',BOTY,BOTY-20,BOTY-34);
+  function brk(plug,plugPins,list,ty,cx,oddY,evenY,titleY){
+    const top=Math.min(oddY,evenY)-22,bot=Math.max(oddY,evenY)+22,colX=k=>cx+(k-3.5)*40;
+    body+=`<rect x="${cx-172}" y="${top}" width="344" height="${bot-top}" rx="5" class="body"/>`;
+    body+=`<text x="${cx}" y="${titleY}" class="ttl" text-anchor="middle">Plug ${plug} · Adafruit 2104 on the breadboard</text>`;
+    body+=`<path d="M${colX(0)-26} ${oddY-6} l8 6 l-8 6 z" fill="#ffd36b"/>`;
+    for(let n=1;n<=16;n++){const k=Math.floor((n-1)/2),x=colX(k),y=n%2?oddY:evenY;const p=plugPins[n-1];const i=list.indexOf(p);const tx=px(i);
+      const ym=(y+ty)/2,d=`M${x} ${y} C${x} ${ym} ${tx} ${ym} ${tx} ${ty}`;const c=WC[(n-1)%8];
+      wires+=`<g class="wire"><title>${plug}${n} → Teensy pin ${p}</title><path class="c" d="${d}"/><path class="w" d="${d}" style="stroke:${COLORS_T[c]}"/></g>`;
+      legs+=`<circle cx="${x}" cy="${y}" r="11" class="legc"/><text x="${x}" y="${y}" class="legt" text-anchor="middle" dominant-baseline="central" style="font-size:9px">${n}</text>`;}
+    // break mark: the breakout is elsewhere on the breadboard, not next to the Teensy
+    const by=Math.round((ty+(ty<oddY?top:bot))/2);const lo=Math.min(colX(0),...plugPins.map(p=>px(list.indexOf(p))))-30,hi=Math.max(colX(7),...plugPins.map(p=>px(list.indexOf(p))))+30;
+    const wave=y0=>{let d=`M${lo} ${y0}`;for(let x=lo;x<hi;x+=16)d+=` q4 -5 8 0 q4 5 8 0`;return d};
+    breaks+=`<rect x="${lo}" y="${by-5}" width="${hi-lo}" height="10" fill="var(--sheet)"/><path d="${wave(by-5)}" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="${wave(by+5)}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`;
+    breaks+=`<text x="${lo-8}" y="${by-4}" class="lbl" text-anchor="end">not to scale:</text><text x="${lo-8}" y="${by+10}" class="lbl" text-anchor="end">breakout sits elsewhere</text>`;
+  }
+  let breaks='';
+  const COLORS_T={blue:'var(--w-blue)',orange:'var(--w-orange)',green:'var(--w-green)',purple:'var(--w-purple)',yellow:'var(--w-yellow)',grey:'var(--w-grey)',brown:'var(--w-brown)',white:'var(--w-white)'};
+  const mid=a=>a.reduce((s,v)=>s+v,0)/a.length;
+  brk('B',PB,TR,TOPY,Math.round(mid(PB.map(p=>px(TR.indexOf(p))))),128,88,44);
+  brk('A',PA,TL,BOTY,Math.round(mid(PA.map(p=>px(TL.indexOf(p))))),512,552,604);
+  host.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" width="${VW}" height="${VH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Discovery tester: 16 jumpers from plug A's breakout to Teensy pins 0 to 12 and 24 to 26, 16 from plug B's breakout to pins 23 to 14 and 41 to 36">${body}${wires}${breaks}${legs}${pins}</svg>`;
+  const tt=document.getElementById('testerTable');
+  tt.innerHTML=`<thead><tr><th>Plug A pin</th><th>Teensy pin</th><th></th><th>Plug B pin</th><th>Teensy pin</th></tr></thead><tbody>`+
+    PA.map((p,i)=>`<tr><td class="mono">A${i+1}</td><td class="mono"><strong>${p}</strong></td><td></td><td class="mono">B${i+1}</td><td class="mono"><strong>${PB[i]}</strong></td></tr>`).join('')+'</tbody>';
+})();
+
+// ---------- nav highlight ----------
+(()=>{const links=[...document.querySelectorAll('.toc a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  if(!('IntersectionObserver' in window))return;
+  const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id));
+    const first=[...map.keys()].find(id=>vis.has(id));if(!first)return;links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(first);a.setAttribute('aria-current','true');
+    if(innerWidth<1180){const bar=a.closest('ol');bar.scrollLeft=a.offsetLeft-bar.clientWidth/2+a.clientWidth/2}},{rootMargin:'-70px 0px -55% 0px'});
+  map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)});})();
+
+// ---------- parts: ordered / have ----------
+(()=>{const t=document.getElementById('partsList');if(!t)return;let st={};try{st=JSON.parse(localStorage.getItem('ld34-parts')||'{}')}catch(e){}
+  const rows=[...t.tBodies[0].rows];const sum=document.getElementById('partsSummary');
+  const key=tr=>tr.cells[tr.cells.length-2].textContent.trim().slice(0,60);
+  const upd=()=>{const o=rows.filter(r=>st[key(r)]?.o).length,h=rows.filter(r=>st[key(r)]?.h).length;sum.textContent=`${o} of ${rows.length} ordered · ${h} of ${rows.length} in hand. Ticks are saved in this browser.`};
+  rows.forEach((tr,i)=>{const k=key(tr),v=st[k]||{};
+    for(const[f,lab]of [['h','have'],['o','ordered']]){const td=document.createElement('td');td.innerHTML=`<input type="checkbox" id="part-${f}-${i}" data-p="${f}" aria-label="${lab}: ${k.replace(/"/g,'')}" ${v[f]?'checked':''}>`;tr.insertBefore(td,tr.firstChild)}
+    tr.classList.toggle('have',!!v.h);
+    tr.addEventListener('change',e=>{const f=e.target.dataset.p;if(!f)return;st[k]=st[k]||{};st[k][f]=e.target.checked;
+      if(f==='h'&&e.target.checked){st[k].o=true;tr.querySelector('[data-p=o]').checked=true}
+      tr.classList.toggle('have',!!st[k].h);try{localStorage.setItem('ld34-parts',JSON.stringify(st))}catch(_){}upd()})});
+  upd();})();
+</script>

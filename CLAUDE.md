@@ -10,7 +10,8 @@ DIY Teensy 4.1 USB-MIDI encoder for an LD-34 organ console (three Fatar manuals,
 - `bench/` — bench-test sketches on the final pin map: `probe` (pedal/piston harness pairs + diode direction, usb=serial), `matrix_test` (reversed-diode key scan, MIDI ch 1–4), `shiftreg_test` (74HC165 chain, MIDI ch 5), `expression_test` (pots, CC 1–3 ch 6); the last three need `usb=serialmidi`. `bench/bench-tests.html` is the source of the Bench tests artifact: https://claude.ai/artifact/P7YK1v5Z973xPX1JoiBaHQ
 - `discovery/discovery.ino` — (outdated: the newer `discovery` and `fatar_discovery.ino` are on the user's MacBook and should replace it) Arduino/Teensy sketch that maps one Fatar manual's connector pinout over USB serial (strobe, BR and MK pins per key).
 - Full-build schematic (rev C, claude.ai artifact): https://claude.ai/artifact/WBPXuMfGGGT8y4W3Swnn8M
-- Build guide (hole-by-hole layout of boards A/B/C, wire lists, checks; paste discovery output into it to redraw board B): https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP. Source: scratchpad copy only; re-read the artifact before editing.
+- `build-guide.html` — build guide (hole-by-hole layout of boards A/B/C, wire lists, checks; paste discovery output into it to redraw board B). Edit this local file; it was last published at https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP (publish only when asked).
+- `bench/shiftreg-explained.html` — illustrated explainer of the 74HC165 piston/stop chain (local only).
 
 ## Key facts and decisions
 
