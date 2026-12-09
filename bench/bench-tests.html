@@ -99,7 +99,11 @@ svg .dim{opacity:.4}
   <p class="tag">Test 2 · bench/probe</p>
   <h2>Pedalboard and piston harness</h2>
   <p>The probe finds which wire pairs close when you press a pedal or piston and which way any diode points. The pedalboard decides how board A is wired: the encoder shares the 8 pedal <em>row</em> wires with the manuals' T lines (Teensy 0–7, read with pull-ups) and drives the 4 <em>columns</em> low, so it needs every pedal diode's <strong>anode on its row wire</strong>.</p>
-  <figure><div class="sheet" id="svgProbe"></div>
+  <div class="seg" role="group" aria-label="Drawing style"><button data-v="d" aria-pressed="true">Diagram</button><button data-v="b" aria-pressed="false">Breadboard</button></div>
+  <figure class="v-b"><div class="sheet" id="bbProbe"></div>
+  <figcaption>Held with row 1 on the left and column a nearest you; holes a–e of a row are joined underneath, and so are f–j. Hover a jumper for its holes. The Teensy sits in rows 1–24, columns c and g, USB end over the left edge. Each green jumper goes from the free hole beside a pin (a on the near side, j on the far side) to one harness wire. Labelled pins are the ones in use.</figcaption></figure>
+  <div class="tw v-b" id="tblProbeBB"></div>
+  <figure class="v-d"><div class="sheet" id="svgProbe"></div>
   <figcaption>Teensy seen from the top, USB on the left. Each harness wire goes to one W position; use as many as the harness has. Grey pins stay empty: VIN, GND, 3.3V, 13 (LED) and 25 upward.</figcaption></figure>
   <div class="two">
     <ol>
@@ -125,9 +129,13 @@ svg .dim{opacity:.4}
   <p class="tag">Test 3 · bench/matrix_test · Serial + MIDI</p>
   <h2>Key scan on the final pins</h2>
   <p>One manual wired exactly as on boards A and B. The sketch drives each BR line low in turn and reads T0–T7 (the diodes' anodes are on the T lines), debounces, prints every key and sends it as MIDI on channel 1. Wire a second manual's BR lines to 20–27 and its T lines to the same eight T strips to test two manuals sharing the bus.</p>
-  <figure><div class="sheet" id="svgMatrix"></div>
+  <div class="seg" role="group" aria-label="Drawing style"><button data-v="d" aria-pressed="true">Diagram</button><button data-v="b" aria-pressed="false">Breadboard</button></div>
+  <figure class="v-b"><div class="sheet" id="bbMatrix"></div>
+  <figcaption>Held with row 1 on the left and column a nearest you; holes a–e of a row are joined underneath, and so are f–j. Hover a jumper for its holes. Each 2104 breakout straddles the centre gap like a chip: J1 in rows 30–37, J2 in rows 43–50, each turned so pin 1 (from test 1) is at the far side of its last row (37f and 50f, by the triangle): the even pins, which carry the T lines, then run along e on the near side. Blue: T lines, Teensy to J1, then J1 to the same pin on J2. Yellow: BR lines.</figcaption></figure>
+  <div class="tw v-b" id="tblMatrixBB"></div>
+  <figure class="v-d"><div class="sheet" id="svgMatrix"></div>
   <figcaption>Breakout pins on the left, Teensy pins on the right. Blue: the eight T lines, joined between the two plugs (a dot is a join on the breadboard: run a jumper from J2's T leg to J1's T strip). Yellow: BR lines. Dimmed MK pins and their legs get no wire.</figcaption></figure>
-  <div class="tw" id="tblMatrix"></div>
+  <div class="tw v-d" id="tblMatrix"></div>
   <div class="two">
     <div style="display:grid;gap:8px;align-content:start">
       <h3>Play these</h3>
@@ -185,7 +193,11 @@ svg .dim{opacity:.4}
   <p class="tag">Test 5 · bench/expression_test · Serial + MIDI</p>
   <h2>Expression shoes</h2>
   <p>Each shoe's pot across 3.3 V and GND, wiper to an analog pin with 100 nF to GND. The sketch prints the smoothed reading, the lowest and highest seen, the noise with the shoe still, and sends CC 1/2/3 on channel 6.</p>
-  <figure><div class="sheet"><svg viewBox="0 30 900 300" width="900" role="img" aria-label="Three pots: ends to 3.3 V and GND, wipers to Teensy 14, 15, 16 with a 100 nF capacitor to GND each" id="svgExpr"></svg></div>
+  <div class="seg" role="group" aria-label="Drawing style"><button data-v="d" aria-pressed="true">Diagram</button><button data-v="b" aria-pressed="false">Breadboard</button></div>
+  <figure class="v-b"><div class="sheet" id="bbExpr"></div>
+  <figcaption>Held with row 1 on the left and column a nearest you; holes a–e of a row are joined underneath, and so are f–j. Hover a jumper for its holes. Each shoe's three pot wires come onto the board: one outer lug to the + rail, the other to the − rail, the middle lug (wiper) beside its Teensy pin. Swap the two outer lugs if a shoe reads high at the heel. If your rails have a break in the middle, bridge it.</figcaption></figure>
+  <div class="tw v-b" id="tblExprBB"></div>
+  <figure class="v-d"><div class="sheet"><svg viewBox="0 30 900 300" width="900" role="img" aria-label="Three pots: ends to 3.3 V and GND, wipers to Teensy 14, 15, 16 with a 100 nF capacitor to GND each" id="svgExpr"></svg></div>
   <figcaption>The middle lug of each pot is the wiper. A shoe that reads high at the heel: swap its two outer wires.</figcaption></figure>
   <ol>
     <li>Upload, rock each shoe slowly heel to toe a few times. <code>lo</code> near 0 and <code>hi</code> near 1023 is ideal; a narrower range is fine, the firmware calibrates it.</li>
@@ -344,12 +356,82 @@ const TR=['VIN','GND','3.3V',23,22,21,20,19,18,17,16,15,14,13,'GND',41,40,39,38,
  const svg=document.getElementById('svgExpr');svg.innerHTML=s;svg.style.color='var(--ink)';
 }
 
-// ---- test 4: breadboard view (one 830-point solderless breadboard) ----
-{const BY={'F-':0,'F+':1,j:2.5,i:3.5,h:4.5,g:5.5,f:6.5,e:9.5,d:10.5,c:11.5,b:12.5,a:13.5,'N+':15,'N-':16};
- const BC=['j','i','h','g','f','e','d','c','b','a'],RAILS=['F-','F+','N+','N-'],isFar=c=>BY[c]<8;
- const hn=h=>h.c.length>1?`${h.c[0]=='F'?'far':'near'} ${h.c[1]=='+'?'+':'−'} rail (row ${h.r})`:`${h.r}${h.c}`;
- const NEAR=['SH/LD','CLK','E','F','G','H','/QH','GND'],FAR=['VCC','INH','D','C','B','A','DS','QH'],NR=[30,43];
- const CV={r:'var(--w-red)',k:'var(--ink)',l:'var(--w-brown)',c:'var(--w-grey)',d:'var(--w-orange)'},CN={r:'Red',k:'Black',l:'Brown',c:'Grey',d:'Orange'};
+// ---- breadboard views: one 830-point solderless breadboard per test ----
+const BY={'F-':0,'F+':1,j:2.5,i:3.5,h:4.5,g:5.5,f:6.5,e:9.5,d:10.5,c:11.5,b:12.5,a:13.5,'N+':15,'N-':16};
+const BC=['j','i','h','g','f','e','d','c','b','a'],RAILS=['F-','F+','N+','N-'],isFar=c=>BY[c]<8;
+const CV={r:'var(--w-red)',k:'var(--ink)',l:'var(--w-brown)',c:'var(--w-grey)',d:'var(--w-orange)',t:'var(--w-blue)',y:'var(--w-yellow)',p:'var(--w-purple)',g:'var(--w-green)'};
+const CN={r:'Red',k:'Black',l:'Brown',c:'Grey',d:'Orange',t:'Blue',y:'Yellow',p:'Purple',g:'Green'};
+const hn=h=>h.off?h.name:h.c.length>1?`${h.c[0]=='F'?'far':'near'} ${h.c[1]=='+'?'+':'−'} rail (row ${h.r})`:`${h.r}${h.c}`;
+const swatch=c=>c?`<span style="display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:${CV[c]}"></span>`:'';
+const tpin=p=>{let i=TL.indexOf(p);if(i>=0)return{r:i+1,near:true};i=TR.indexOf(p);return{r:i+1,near:false}};
+// a part with two leg rows straddling the centre gap: rows r..r+7, legs in e and f
+const dip=(g,r,label,ln,lf,o={})=>{const{X,Yc,P,tx}=g,x0=X(r)-P*.55,x1=X(r+7)+P*.55,y0=Yc('f')-P*.55,y1=Yc('e')+P*.55,cy=(y0+y1)/2;
+  let s=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="3" fill="var(--body)"/>`;
+  s+=o.notch?`<path d="M${x0} ${cy-P*.3}a${P*.3} ${P*.3} 0 0 1 0 ${P*.6}Z" fill="var(--pcbg)"/>`:`<path d="M${x1-P*.15} ${cy-P*.32}l${-P*.5} ${P*.32}l${P*.5} ${P*.32}z" fill="var(--leg)"/>`;
+  s+=tx((x0+x1)/2-(o.notch?0:P*.3),cy,label,'fill:var(--bodyink);font-size:11px;font-weight:600');
+  for(let k=0;k<8;k++){const x=X(r+k);
+    for(const[c,l]of[['e',ln(k)],['f',lf(k)]]){const dim=o.dim&&o.dim(l);
+      s+=`<circle cx="${x}" cy="${Yc(c)}" r="${P*.36}" fill="var(--leg)" stroke="var(--body)" ${dim?'opacity=".4"':''}/>`+tx(x,Yc(c),l,`fill:#222;font-size:8px;font-weight:600${dim?';opacity:.5':''}`)}}
+  return s};
+function breadboard({svg,tbl,to,P,W,parts,partRows,aria}){
+ const from=1,ML=64,om=side=>Math.max(40,...W.filter(o=>o.b.off==side).map(o=>40+o.b.lbl.length*6.8));
+ const MT=om('far'),BH=17*P,H=MT+BH+om('near'),Wd=ML+(to-from+2)*P+16,X=r=>ML+(r-from+1)*P,Yc=c=>MT+P*.5+BY[c]*P;
+ const tx=(x,y,t,st,a,extra)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" dominant-baseline="central" style="${st}" ${extra||''}>${t}</text>`;
+ const SK='fill:var(--silk);font-size:10px',SKB='fill:var(--silk);font-size:11px;font-weight:600';
+ let s=`<rect x="${ML}" y="${MT}" width="${(to-from+2)*P}" height="${BH}" rx="8" fill="var(--pcbg)" stroke="var(--pcbe)" stroke-width="2"/>`;
+ for(const c of RAILS)s+=`<line x1="${X(from)-P*.45}" x2="${X(to)+P*.45}" y1="${Yc(c)}" y2="${Yc(c)}" stroke="${c[1]=='+'?'#d93a2b':'#2d6fd8'}" stroke-width="2" opacity=".8"/>`+tx(ML+P*.5,Yc(c),c[1]=='+'?'+':'−',SKB);
+ for(let r=from;r<=to;r++){const x=X(r);
+   for(const[y0,y1]of[['j','f'],['e','a']])s+=`<line x1="${x}" x2="${x}" y1="${Yc(y0)}" y2="${Yc(y1)}" stroke="var(--strip)" stroke-width="${P*.38}" stroke-linecap="round" opacity=".55"/>`;
+   for(const c of BC.concat(RAILS))s+=`<circle cx="${x}" cy="${Yc(c)}" r="${P*.2}" fill="var(--strip)"/><circle cx="${x}" cy="${Yc(c)}" r="${P*.09}" fill="var(--bhole)"/>`;
+   s+=tx(x,MT+P*2.28,r,SK)+tx(x,MT+P*14.78,r,SK)}
+ for(const c of BC)s+=tx(ML+P*.5,Yc(c),c,SKB);
+ // Teensy, pins in columns c and g, rows 1-24, USB over the left edge
+ {const x0=X(1)-P*.55,x1=X(24)+P*.55,y0=Yc('g')-P*.6,y1=Yc('c')+P*.6;
+  s+=`<rect x="${X(1)-P*2.4}" y="${(y0+y1)/2-P*.9}" width="${P*1.6}" height="${P*1.8}" rx="2" fill="#c9cfd5" stroke="#59636c"/>`+tx(X(1)-P*1.6,(y0+y1)/2,'USB','fill:#333;font-size:9px;font-weight:600','middle',`transform="rotate(-90 ${X(1)-P*1.6} ${(y0+y1)/2})"`);
+  s+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="4" fill="var(--body)"/>`+tx((x0+x1)/2,(y0+y1)/2,'Teensy 4.1 · pins in columns c and g, rows 1–24','fill:var(--bodyink);font-size:12px;font-weight:600');
+  const used=new Set(W.flatMap(o=>[o.a,o.b]).filter(h=>!h.off&&h.r<=24&&h.c.length==1).map(h=>h.r+(isFar(h.c)?'f':'n')));
+  for(let r=1;r<=24;r++){const x=X(r);
+    for(const[c,l,dy,k]of[['c',TL[r-1],-.85,'n'],['g',TR[r-1],.85,'f']]){const hot=used.has(r+k);
+      s+=`<circle cx="${x}" cy="${Yc(c)}" r="${P*.34}" fill="var(--leg)" stroke="var(--body)"/>`;
+      s+=tx(x,Yc(c)+dy*P,l,`fill:${l=='VIN'?'#ff6b5e':hot?'#ffd36b':'var(--bodyink)'};font-size:${String(l).length>2?7.5:9}px;font-weight:${l=='VIN'||hot?700:400}`)}}}
+ s+=parts?parts({X,Yc,P,tx}):'';
+ for(const o of W){const ax=X(o.a.r),ay=Yc(o.a.c);let d,end='';
+   if(o.b.off){const far=o.b.off=='far',bx=X(o.b.r),by=far?MT-16:MT+BH+16;d=`M${ax} ${ay}L${bx} ${by}`;
+     end=tx(bx,by+(far?-8:8),esc(o.b.lbl),'fill:var(--ink);font-size:10.5px;font-weight:600','start',`transform="rotate(${far?-90:90} ${bx} ${by+(far?-8:8)})"`);
+     o._b={x:bx,y:by}}
+   else{const bx=X(o.b.r),by=Yc(o.b.c),dx=bx-ax;o._b={x:bx,y:by};
+     if(Math.abs(dx)<1)d=`M${ax} ${ay}L${bx} ${by}`;
+     else{const L=Math.hypot(dx,by-ay),sg=(isFar(o.a.c)&&isFar(o.b.c))?-1:(!isFar(o.a.c)&&!isFar(o.b.c))?1:(dx>0?-1:1);d=`M${ax} ${ay}Q${(ax+bx)/2} ${(ay+by)/2+Math.min(P*2.6,L*.22)*sg} ${bx} ${by}`}}
+   s+=`<g class="bbw"><title>${CN[o.col]} jumper ${hn(o.a)} → ${hn(o.b)}: ${o.what}</title><path d="${d}" fill="none" stroke="rgba(18,24,30,.55)" stroke-width="${P*.3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${CV[o.col]}" stroke-width="${P*.19}" stroke-linecap="round"/><circle cx="${ax}" cy="${ay}" r="${P*.16}" fill="#9aa4ad"/><circle cx="${o._b.x}" cy="${o._b.y}" r="${P*.16}" fill="#9aa4ad"/>${end}</g>`}
+ document.getElementById(svg).innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" width="${Wd}" role="img" aria-label="${esc(aria)}" xmlns="${NS}">${s}</svg>`;
+ const rows=[['','Teensy 4.1','left pins in 1c–24c, right pins in 1g–24g','USB end over the row 1 edge; nothing in row 1 f–j (VIN, 5 V)'],...(partRows||[])];
+ for(const o of W)rows.push([o.col,`${CN[o.col]} jumper`,`${hn(o.a)} → ${hn(o.b)}`,o.what]);
+ document.getElementById(tbl).innerHTML=`<table><thead><tr><th>What</th><th>Holes</th><th>Notes</th></tr></thead><tbody>${rows.map(([c,a,b,n])=>`<tr><td>${swatch(c)}${esc(a)}</td><td class="m" style="white-space:normal">${esc(b)}</td><td>${esc(n)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+// test 2: probe, one jumper per harness wire, straight off the board
+{const PINS=[0,1,2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18,19,20,21,22,23,24],W=[];
+ PINS.forEach((p,n)=>{const t=tpin(p),N='W'+(n+1);
+   W.push({col:'g',a:{r:t.r,c:t.near?'a':'j'},b:{r:t.r,off:t.near?'near':'far',lbl:N,name:`harness wire ${N}`},what:`Teensy ${p} to harness wire ${N}`})});
+ breadboard({svg:'bbProbe',tbl:'tblProbeBB',to:26,P:22,W,aria:'Teensy on the breadboard in rows 1 to 24; one jumper from each of pins 0 to 12 and 14 to 24 off the board to a harness wire, W1 to W24',
+   partRows:[['','Harness','off the board','one jumper per harness wire; write down which wire went to which W']]});
+}
+
+// test 3: key scan, Man I's two plugs on Adafruit 2104 breakouts
+{const JR=[30,43],W=[],w=(col,a,b,what)=>W.push({col,a,b,what});
+ const sig=(J,p)=>{if(p%2==0)return'T'+(16-p)/2;const q=[13,9,5,1].indexOf(p);return q>=0?'BR'+(q+4*J):'MK'};
+ for(let i=0;i<8;i++){const p=16-2*i,k=(p-2)/2;
+   w('t',{r:2+i,c:'a'},{r:JR[0]+7-k,c:'c'},`T${i}: Teensy ${i} to J1 pin ${p}`);
+   w('t',{r:JR[0]+7-k,c:'a'},{r:JR[1]+7-k,c:'a'},`T${i}: J1 pin ${p} to J2 pin ${p}`)}
+ [8,9,10,11,12,17,18,19].forEach((tp,q)=>{const J=q>>2,p=[13,9,5,1][q&3],t=tpin(tp);
+   w('y',{r:t.r,c:t.near?'b':'j'},{r:JR[J]+7-(p-1)/2,c:'h'},`BR${q}: Teensy ${tp} to J${J+1} pin ${p}`)});
+ breadboard({svg:'bbMatrix',tbl:'tblMatrixBB',to:55,P:19,W,aria:'Teensy in rows 1 to 24; Manual I plug J1 on a 2104 breakout in rows 30 to 37, J2 in rows 43 to 50; blue T jumpers from Teensy 0 to 7 to both breakouts, yellow BR jumpers to the odd pins 13, 9, 5, 1',
+   parts:g=>JR.map((r,J)=>dip(g,r,`J${J+1} · 2104 · ${J?'treble':'bass'}`,k=>16-2*k,k=>15-2*k,{dim:l=>sig(J,l)=='MK',pin1:true})).join(''),
+   partRows:JR.map((r,J)=>['',`Adafruit 2104, J${J+1} (Man I ${J?'treble':'bass'})`,`pin 1 in ${r+7}f: odd pins 15–1 in ${r}f–${r+7}f, even pins 16–2 in ${r}e–${r+7}e`,`straddles the centre gap like a chip, turned so pin 1 (the leg test 1 found) is in the far row at the right. The dimmed MK pins (15, 11, 7, 3) get no wire`])});
+}
+
+// test 4: shift registers
+{const NEAR=['SH/LD','CLK','E','F','G','H','/QH','GND'],FAR=['VCC','INH','D','C','B','A','DS','QH'],NR=[30,43];
  const W=[],w=(col,a,b,what)=>W.push({col,a,b,what});
  w('k',{r:1,c:'a'},{r:1,c:'N-'},'Teensy GND to the near − rail');
  w('r',{r:15,c:'a'},{r:15,c:'N+'},'Teensy 3.3V to the near + rail');
@@ -366,50 +448,47 @@ const TR=['VIN','GND','3.3V',23,22,21,20,19,18,17,16,15,14,13,'GND',41,40,39,38,
  w('k',{r:49,c:'j'},{r:49,c:'F-'},'U2 leg 10 (DS) to GND: end of the chain');
  w('k',{r:53,c:'N-'},{r:53,c:'F-'},'joins the two − rails');
  w('r',{r:54,c:'N+'},{r:54,c:'F+'},'joins the two + rails');
- const from=1,to=55,P=19,ML=64,MT=40,H=MT+17*P+40,Wd=ML+(to-from+2)*P+16,X=r=>ML+(r-from+1)*P,Yc=c=>MT+P*.5+BY[c]*P;
- const tx=(x,y,t,st,a,extra)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" dominant-baseline="central" style="${st}" ${extra||''}>${t}</text>`;
- const SK='fill:var(--silk);font-size:10px',SKB='fill:var(--silk);font-size:11px;font-weight:600';
- let s=`<rect x="${ML}" y="${MT}" width="${(to-from+2)*P}" height="${17*P}" rx="8" fill="var(--pcbg)" stroke="var(--pcbe)" stroke-width="2"/>`;
- for(const c of RAILS)s+=`<line x1="${X(from)-P*.45}" x2="${X(to)+P*.45}" y1="${Yc(c)}" y2="${Yc(c)}" stroke="${c[1]=='+'?'#d93a2b':'#2d6fd8'}" stroke-width="2" opacity=".8"/>`+tx(ML+P*.5,Yc(c),c[1]=='+'?'+':'−',SKB);
- for(let r=from;r<=to;r++){const x=X(r);
-   for(const[y0,y1]of[['j','f'],['e','a']])s+=`<line x1="${x}" x2="${x}" y1="${Yc(y0)}" y2="${Yc(y1)}" stroke="var(--strip)" stroke-width="${P*.38}" stroke-linecap="round" opacity=".55"/>`;
-   for(const c of BC.concat(RAILS))s+=`<circle cx="${x}" cy="${Yc(c)}" r="${P*.2}" fill="var(--strip)"/><circle cx="${x}" cy="${Yc(c)}" r="${P*.09}" fill="var(--bhole)"/>`;
-   s+=tx(x,MT+P*2.28,r,SK)+tx(x,MT+P*14.78,r,SK)}
- for(const c of BC)s+=tx(ML+P*.5,Yc(c),c,SKB);
- // Teensy, pins in columns c and g, rows 1-24, USB over the left edge
- {const x0=X(1)-P*.55,x1=X(24)+P*.55,y0=Yc('g')-P*.6,y1=Yc('c')+P*.6;
-  s+=`<rect x="${X(1)-P*2.4}" y="${(y0+y1)/2-P*.9}" width="${P*1.6}" height="${P*1.8}" rx="2" fill="#c9cfd5" stroke="#59636c"/>`+tx(X(1)-P*1.6,(y0+y1)/2,'USB','fill:#333;font-size:9px;font-weight:600','middle',`transform="rotate(-90 ${X(1)-P*1.6} ${(y0+y1)/2})"`);
-  s+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="4" fill="var(--body)"/>`+tx((x0+x1)/2,(y0+y1)/2,'Teensy 4.1 · pins in columns c and g, rows 1–24','fill:var(--bodyink);font-size:12px;font-weight:600');
-  for(let r=1;r<=24;r++){const x=X(r);
-    for(const[c,l,dy]of[['c',TL[r-1],-.85],['g',TR[r-1],.85]]){s+=`<circle cx="${x}" cy="${Yc(c)}" r="${P*.34}" fill="var(--leg)" stroke="var(--body)"/>`;
-      s+=tx(x,Yc(c)+dy*P,l,`fill:${l=='VIN'?'#ff6b5e':'var(--bodyink)'};font-size:${String(l).length>2?7.5:9}px;font-weight:${l=='VIN'||[13,37,38,'3.3V','GND'].includes(l)?700:400}`)}}}
- // chips, capacitors, pull-ups, switch points
- NR.forEach((r,u)=>{const x0=X(r)-P*.55,x1=X(r+7)+P*.55,y0=Yc('f')-P*.55,y1=Yc('e')+P*.55,cy=(y0+y1)/2;
-   s+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="3" fill="var(--body)"/><path d="M${x0} ${cy-P*.3}a${P*.3} ${P*.3} 0 0 1 0 ${P*.6}Z" fill="var(--pcbg)"/>`+tx((x0+x1)/2,cy,`U${u+1} · 74HC165`,'fill:var(--bodyink);font-size:11px;font-weight:600');
-   for(let k=0;k<8;k++){const x=X(r+k);s+=`<circle cx="${x}" cy="${Yc('e')}" r="${P*.36}" fill="var(--leg)" stroke="var(--body)"/><circle cx="${x}" cy="${Yc('f')}" r="${P*.36}" fill="var(--leg)" stroke="var(--body)"/>`+tx(x,Yc('e'),k+1,'fill:#222;font-size:8px;font-weight:600')+tx(x,Yc('f'),16-k,'fill:#222;font-size:8px;font-weight:600')}
+ const parts=g=>{const{X,Yc,P,tx}=g;let s='';
+  NR.forEach((r,u)=>{s+=dip(g,r,`U${u+1} · 74HC165`,k=>k+1,k=>16-k,{notch:true});
    const ca=X(r),cb=X(r+1),yh=Yc('h');s+=`<line x1="${ca}" y1="${yh}" x2="${cb}" y2="${yh}" stroke="#8a8f95" stroke-width="1.6"/><ellipse cx="${(ca+cb)/2}" cy="${yh-P*.38}" rx="${P*.42}" ry="${P*.3}" fill="#e2b33c" stroke="#7a5a12"/>`;
    for(let k=2;k<6;k++){const x=X(r+k);
      for(const[rl,hc]of[['N+','a'],['F+','j']]){const ya=Yc(rl),yb=Yc(hc),y0=Math.min(ya,yb),hh=Math.abs(yb-ya);
        s+=`<line x1="${x}" y1="${ya}" x2="${x}" y2="${yb}" stroke="#8a8f95" stroke-width="1.4"/><rect x="${x-P*.17}" y="${y0+hh*.18}" width="${P*.34}" height="${hh*.64}" rx="${P*.12}" fill="#d8c39b" stroke="#6b5530"/>`}
      for(const[c,l]of[['c',NEAR[k]],['h',FAR[k]]])s+=`<circle cx="${x}" cy="${Yc(c)}" r="${P*.42}" fill="none" stroke="var(--w-purple)" stroke-width="2"/>`+tx(x,Yc(c=='c'?'b':'i'),l,'fill:var(--w-purple);font-size:11px;font-weight:700')}});
- for(const o of W){const ax=X(o.a.r),ay=Yc(o.a.c),bx=X(o.b.r),by=Yc(o.b.c),dx=bx-ax;let d;
-   if(Math.abs(dx)<1)d=`M${ax} ${ay}L${bx} ${by}`;
-   else{const L=Math.hypot(dx,by-ay),sg=(isFar(o.a.c)&&isFar(o.b.c))?-1:(!isFar(o.a.c)&&!isFar(o.b.c))?1:(dx>0?-1:1);d=`M${ax} ${ay}Q${(ax+bx)/2} ${(ay+by)/2+Math.min(P*2.6,L*.22)*sg} ${bx} ${by}`}
-   s+=`<g class="bbw"><title>${CN[o.col]} jumper ${hn(o.a)} → ${hn(o.b)}: ${o.what}</title><path d="${d}" fill="none" stroke="rgba(18,24,30,.55)" stroke-width="${P*.3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${CV[o.col]}" stroke-width="${P*.19}" stroke-linecap="round"/><circle cx="${ax}" cy="${ay}" r="${P*.16}" fill="#9aa4ad"/><circle cx="${bx}" cy="${by}" r="${P*.16}" fill="#9aa4ad"/></g>`}
- document.getElementById('bbShift').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" width="${Wd}" role="img" aria-label="One breadboard: Teensy in rows 1 to 24, U1 in rows 30 to 37, U2 in rows 43 to 50, with every resistor, capacitor and jumper in its hole" xmlns="${NS}">${s}</svg>`;
- const rows=[['','Teensy 4.1','left pins in 1c–24c, right pins in 1g–24g','USB end over the row 1 edge; nothing in row 1 f–j (VIN, 5 V)']];
+  return s};
+ const partRows=[];
  NR.forEach((r,u)=>{const U='U'+(u+1),rr=[2,3,4,5].map(k=>r+k);
-   rows.push(['',`74HC165 ${U}`,`legs 1–8 in ${r}e–${r+7}e, legs 16–9 in ${r}f–${r+7}f`,'notch toward row 1'],
+   partRows.push(['',`74HC165 ${U}`,`legs 1–8 in ${r}e–${r+7}e, legs 16–9 in ${r}f–${r+7}f`,'notch toward row 1'],
      ['',`100 nF capacitor, ${U}`,`${r}h and ${r+1}h`,'leg 16 strip to the grounded leg 15 strip'],
      ['',`10k resistors ×8, ${U}`,`near + rail to ${rr.map(x=>x+'a').join(', ')}; far + rail to ${rr.map(x=>x+'j').join(', ')}`,'one pull-up per input'],
      ['',`Switch points, ${U}`,`${rr.map(x=>x+'c').join(', ')} (E–H); ${rr.map(x=>x+'h').join(', ')} (D–A)`,'touch a jumper from here to a − rail to "press"'])});
- for(const o of W)rows.push([o.col,`${CN[o.col]} jumper`,`${hn(o.a)} → ${hn(o.b)}`,o.what]);
- document.getElementById('tblShiftBB').innerHTML=`<table><thead><tr><th>What</th><th>Holes</th><th>Notes</th></tr></thead><tbody>${rows.map(([c,a,b,n])=>`<tr><td>${c?`<span style="display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:${CV[c]}"></span>`:''}${esc(a)}</td><td class="m" style="white-space:normal">${esc(b)}</td><td>${esc(n)}</td></tr>`).join('')}</tbody></table>`;
- const sec=document.getElementById('shift');
- const setV=v=>{sec.classList.toggle('bbm',v=='b');sec.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));try{localStorage.setItem('ld34-bench-view',v)}catch(e){}};
- sec.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setV(b.dataset.v)});
+ breadboard({svg:'bbShift',tbl:'tblShiftBB',to:55,P:19,W,parts,partRows,aria:'One breadboard: Teensy in rows 1 to 24, U1 in rows 30 to 37, U2 in rows 43 to 50, with every resistor, capacitor and jumper in its hole'});
+}
+
+// test 5: expression, three shoes off the board, wipers to 14/15/16 with 100 nF each
+{const W=[],w=(col,a,b,what)=>W.push({col,a,b,what}),SH=[[14,'A0',28],[15,'A1',32],[16,'A2',36]];
+ w('r',{r:3,c:'j'},{r:3,c:'F+'},'Teensy 3.3V to the far + rail');
+ w('k',{r:2,c:'j'},{r:2,c:'F-'},'Teensy GND to the far − rail');
+ SH.forEach(([p,a,r0],i)=>{const E='E'+(i+1),t=tpin(p);
+   w('r',{r:r0,c:'F+'},{r:r0,off:'far',lbl:`${E} outer lug`,name:`${E} outer lug`},`${E}: one outer lug to 3.3 V`);
+   w('p',{r:t.r,c:'h'},{r:r0+1,off:'far',lbl:`${E} wiper`,name:`${E} middle lug (wiper)`},`${E}: wiper to Teensy ${p} (${a})`);
+   w('k',{r:r0+2,c:'F-'},{r:r0+2,off:'far',lbl:`${E} other lug`,name:`${E} other outer lug`},`${E}: other outer lug to GND`)});
+ const parts=g=>{const{X,Yc,P}=g;let s='';
+  for(const[p]of SH){const x=X(tpin(p).r),ya=Yc('i'),yb=Yc('F-');
+    s+=`<line x1="${x}" y1="${ya}" x2="${x}" y2="${yb}" stroke="#8a8f95" stroke-width="1.6"/><ellipse cx="${x+P*.05}" cy="${(ya+yb)/2+P*.4}" rx="${P*.3}" ry="${P*.42}" fill="#e2b33c" stroke="#7a5a12"/>`}
+  return s};
+ breadboard({svg:'bbExpr',tbl:'tblExprBB',to:40,P:22,W,parts,aria:'Teensy in rows 1 to 24; 3.3V and GND to the far rails; each shoe pot has one outer lug on the + rail, the other on the − rail and its wiper on Teensy 14, 15 or 16, each with a 100 nF capacitor to the − rail',
+   partRows:SH.map(([p,a],i)=>{const r=tpin(p).r;return['',`100 nF capacitor, E${i+1}`,`${r}i and the far − rail (row ${r})`,`Teensy ${p} (${a}) strip to GND, right beside the pin`]})});
+}
+
+// Diagram / Breadboard toggle, one choice for every test, kept between visits
+{const secs=[...document.querySelectorAll('section .seg')].map(g=>g.closest('section'));
+ const setV=v=>{secs.forEach(sec=>{sec.classList.toggle('bbm',v=='b');sec.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))});try{localStorage.setItem('ld34-bench-view',v)}catch(e){}};
+ secs.forEach(sec=>sec.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+   const y=b.getBoundingClientRect().top;setV(b.dataset.v);window.scrollBy(0,b.getBoundingClientRect().top-y)}));
  let v0='d';try{v0=localStorage.getItem('ld34-bench-view')||'d'}catch(e){}setV(v0=='b'?'b':'d');
 }
+
 }
 </script>
 </body></html>
