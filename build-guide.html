@@ -270,7 +270,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
   <h2>Your keyboard's pin map</h2>
   <p>This is the map found on the LD-34 manual on 6 December 2026 with <code>fatar_discovery.ino</code>: all 61 keys, both contacts, every wire used. Both plugs have the same layout. The even pins 2–16 are the T lines (T7 at pin 2 … T0 at pin 16). The odd pins are BR/MK pairs, four groups per plug: BR at pins 13, 9, 5, 1 and MK at 15, 11, 7, 3. The bass plug (J1) carries groups 0–3, keys 1–32; the treble plug (J2) carries groups 4–7, keys 33–61. All three manuals are the same Fatar model, so one map covers all three. The MK pins are not wired: the encoder plays on the first contact (BR).</p>
   <div class="flag"><strong>The diodes point the other way from the schematic.</strong> The T lines are the diode anodes, so the firmware drives the 24 BR wires LOW one at a time and reads T0–T7 on Teensy pins 0–7. The board wiring stays as drawn; only the firmware direction changes, plus the pedalboard check under <a href="#console">Connecting the console</a>.</div>
-  <div class="note"><p style="margin:0"><strong>Confirm pin 1 before soldering board B.</strong> During discovery the two plugs read with odd and even pins swapped relative to each other, so one of the two tester breakouts had its leg rows swapped. The map above follows the plug-A breakout (Teensy pins 0–12, 24–26). Beep a cable's red-stripe wire to its 2104 leg: if pin 1 turns out to be on the other leg row, every odd/even pair above swaps.</p></div>
+  <div class="note"><p style="margin:0"><strong>Pin 1 confirmed (9 December 2026).</strong> Both new cables and both 2104 breakouts beep the same: pin 1 at row 1 on side e, pin 2 straight across the gap on side f. During discovery the two plugs seemed to read with odd and even pins swapped; that came from the tester's plug-B jumpers, which had each pair crossed, not from the keyboard or the breakouts. Both plugs really have the same layout, as above.</p></div>
   <label for="mapText" class="hint">Discovery output (the part from <code>=== MAP</code> to <code>Unused</code>)</label>
   <textarea id="mapText" spellcheck="false" placeholder="=== MAP (61 keys, lowest note 36) ===&#10;...&#10;Strobe lines (T0..T7):&#10;  T0: A1(0) B1(23)&#10;...&#10;Group lines:&#10;  group 0: BR A9(8)   MK A10(9)&#10;..."></textarea>
   <div class="row">
@@ -301,7 +301,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
   <div id="exBanner" class="status ex" hidden>Example pin map. Board B below is for illustration until you paste your discovery output above.</div>
   <div class="chips" data-board="B"></div>
   <div class="sheet" id="svgB"></div>
-  <div class="note"><p style="margin:0"><strong>Check the socket legs first.</strong> The drawing assumes each 2104 socket puts the odd IDC pins (1, 3, 5 …) on the near side and the even pins (2, 4, 6 …) on the far side, with pins 1 and 2 at the lower row number, pairs side by side. Before soldering, plug the male header into the socket, then beep from IDC pin 1 and pin 2 on top to the legs underneath. If yours differs, tell Claude and the drawing will be redone.</p></div>
+  <div class="note"><p style="margin:0"><strong>Socket legs confirmed.</strong> Each 2104 socket puts the odd IDC pins (1, 3, 5 …) on the near side (column e) and the even pins (2, 4, 6 …) on the far side (column f), with pins 1 and 2 at the lower row number, pairs side by side. Beep-checked on both breakouts on 9 December 2026; the drawing follows this.</p></div>
   <h3>Parts on board B</h3>
   <div class="tw"><table id="partsB"></table></div>
   <h3>Wires on board B</h3>
@@ -357,7 +357,6 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
   <ol class="steps">
     <li><span>Cut one pre-made IDC cable in half and crimp a Micro-MaTch plug onto each cut end, pressing it in a bench vise between two blocks of wood. Beep pins 1, 8 and 16 end to end. These two cables are for discovery; make the other four once they work.</span></li>
     <li><span>Run discovery (wired as in the <a href="#tester">addendum</a> at the end of this page) through the new cables. Paste its map into the box on this page.</span></li>
-    <li><span>Beep-test one Adafruit 2104 socket to confirm the leg layout (see the note under board B).</span></li>
     <li><span><strong>Board A:</strong> solder the two 24-pin female headers into columns c and g, rows 1–24. Plug the Teensy in while soldering so the headers end up straight, then take it out. Solder the screw terminals and the capacitors, then the wires in the order of the board A list.</span></li>
     <li><span><strong>Board B:</strong> solder the six sockets, then the blue strobe chain, one strobe at a time (T0 all the way along, then T1 …). Tick each one off.</span></li>
     <li><span><strong>Board C:</strong> solder the four DIP sockets (empty, notch to the left), then resistors, capacitors, header pins and jumpers. Leave the chips out for now.</span></li>
@@ -428,7 +427,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
     <li>Shift register: LOAD (pin 13), CLK (37) and DATA (38) run on wires of about 20–30 cm to four 74HC165s. Firmware sets low drive strength and slow slew on CLK and LOAD and clocks at 1 MHz or less. A 100 Ω series resistor at the Teensy end of CLK is an option if you see double-clocking.</li>
     <li>74HC165 decoupling: 100 nF from pin 16 (VCC) to the pin 15 strip (CLK INH, tied to GND by a short jumper), placed right at the chip. Pin 8 goes to the near − rail. The two − rails are bridged at row 59, the + rails at row 60.</li>
     <li>Expression pots: 10 kΩ linear across 3.3 V and GND, wiper to A0–A2 with 100 nF to GND at the board.</li>
-    <li>Open items: whether the LD-34 pedalboard really is a diode matrix with its <strong>anodes</strong> on the 8 row wires (needed now that pins 0–7 are inputs), the 10-pin piston harness pinout, the total count of pistons and stops (more than 32 needs a fifth 74HC165 on rows 52–59 of board C, chained from U4), and the Adafruit 2104 leg layout.</li>
+    <li>Open items: whether the LD-34 pedalboard really is a diode matrix with its <strong>anodes</strong> on the 8 row wires (needed now that pins 0–7 are inputs), the 10-pin piston harness pinout, and the total count of pistons and stops (more than 32 needs a fifth 74HC165 on rows 52–59 of board C, chained from U4). The Adafruit 2104 leg layout is confirmed.</li>
   </ul>
 </section>
 
@@ -460,7 +459,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
   <div class="tw"><table id="testerTable"></table></div>
   <ul>
     <li><strong>Pin 1</strong> is at the red stripe on both ends of the new cable, and at the triangle on the 2104. Check the pin-1 mark on the Fatar PCB before plugging in.</li>
-    <li><strong>2104 legs:</strong> the drawing assumes odd pins (1, 3 … 15) in one row and even pins (2, 4 … 16) in the other, pins 1 and 2 side by side. Beep IDC pin 1 and pin 2 to the legs once to confirm.</li>
+    <li><strong>2104 legs:</strong> odd pins (1, 3 … 15) are in one row and even pins (2, 4 … 16) in the other, pins 1 and 2 side by side (confirmed by beep test).</li>
     <li>The serial output names every pin as plug pin plus Teensy pin, for example <code>A5(4)</code> or <code>B11(41)</code>, so a mis-plugged jumper shows up as a wrong pair.</li>
     <li>After the run, send <code>p</code> and paste the map into <a href="#map">Your keyboard's pin map</a>.</li>
   </ul>
