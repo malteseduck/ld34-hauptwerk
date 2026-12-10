@@ -1,0 +1,98 @@
+
+================ REPORT ================
+61 key presses logged (in the order pressed).
+Key  1: 1st drive J2-14=p38  ->  sense J2-15=p37   |   2nd drive J2-16=p36  ->  sense J2-15=p37
+Key  2: 1st drive J2-14=p38  ->  sense J2-13=p39   |   2nd drive J2-16=p36  ->  sense J2-13=p39
+Key  3: 1st drive J2-14=p38  ->  sense J2-11=p41   |   2nd drive J2-16=p36  ->  sense J2-11=p41
+Key  4: 1st drive J2-14=p38  ->  sense J2-9=p15   |   2nd drive J2-16=p36  ->  sense J2-9=p15
+Key  5: 1st drive J2-14=p38  ->  sense J2-7=p17   |   2nd drive J2-16=p36  ->  sense J2-7=p17
+Key  6: 1st drive J2-14=p38  ->  sense J2-5=p19   |   2nd drive J2-16=p36  ->  sense J2-5=p19
+Key  7: 1st drive J2-14=p38  ->  sense J2-3=p21   |   2nd drive J2-16=p36  ->  sense J2-3=p21
+Key  8: 1st drive J2-14=p38  ->  sense J2-1=p23   |   2nd drive J2-16=p36  ->  sense J2-1=p23
+Key  9: 1st drive J2-10=p14  ->  sense J2-15=p37   |   2nd drive J2-12=p40  ->  sense J2-15=p37
+Key 10: 1st drive J2-10=p14  ->  sense J2-13=p39   |   2nd drive J2-12=p40  ->  sense J2-13=p39
+Key 11: 1st drive J2-10=p14  ->  sense J2-11=p41   |   2nd drive J2-12=p40  ->  sense J2-11=p41
+Key 12: 1st drive J2-10=p14  ->  sense J2-9=p15   |   2nd drive J2-12=p40  ->  sense J2-9=p15
+Key 13: 1st drive J2-10=p14  ->  sense J2-7=p17   |   2nd drive J2-12=p40  ->  sense J2-7=p17
+Key 14: 1st drive J2-10=p14  ->  sense J2-5=p19   |   2nd drive J2-12=p40  ->  sense J2-5=p19
+Key 15: 1st drive J2-10=p14  ->  sense J2-3=p21   |   2nd drive J2-12=p40  ->  sense J2-3=p21
+Key 16: 1st drive J2-10=p14  ->  sense J2-1=p23   |   2nd drive J2-12=p40  ->  sense J2-1=p23
+Key 17: 1st drive J2-6=p18  ->  sense J2-15=p37   |   2nd drive J2-8=p16  ->  sense J2-15=p37
+Key 18: 1st drive J2-6=p18  ->  sense J2-13=p39   |   2nd drive J2-8=p16  ->  sense J2-13=p39
+Key 19: 1st drive J2-6=p18  ->  sense J2-11=p41   |   2nd drive J2-8=p16  ->  sense J2-11=p41
+Key 20: 1st drive J2-6=p18  ->  sense J2-9=p15   |   2nd drive J2-8=p16  ->  sense J2-9=p15
+Key 21: 1st drive J2-6=p18  ->  sense J2-7=p17   |   2nd drive J2-8=p16  ->  sense J2-7=p17
+Key 22: 1st drive J2-6=p18  ->  sense J2-5=p19   |   2nd drive J2-8=p16  ->  sense J2-5=p19
+Key 23: 1st drive J2-6=p18  ->  sense J2-3=p21   |   2nd drive J2-8=p16  ->  sense J2-3=p21
+Key 24: 1st drive J2-6=p18  ->  sense J2-1=p23   |   2nd drive J2-8=p16  ->  sense J2-1=p23
+Key 25: 1st drive J2-2=p22  ->  sense J2-15=p37   |   2nd drive J2-4=p20  ->  sense J2-15=p37
+Key 26: 1st drive J2-2=p22  ->  sense J2-13=p39   |   2nd drive J2-4=p20  ->  sense J2-13=p39
+Key 27: 1st drive J2-2=p22  ->  sense J2-11=p41   |   2nd drive J2-4=p20  ->  sense J2-11=p41
+Key 28: 1st drive J2-2=p22  ->  sense J2-9=p15   |   2nd drive J2-4=p20  ->  sense J2-9=p15
+Key 29: 1st drive J2-2=p22  ->  sense J2-7=p17   |   2nd drive J2-4=p20  ->  sense J2-7=p17
+Key 30: 1st drive J2-2=p22  ->  sense J2-5=p19   |   2nd drive J2-4=p20  ->  sense J2-5=p19
+Key 31: 1st drive J2-2=p22  ->  sense J2-3=p21   |   2nd drive J2-4=p20  ->  sense J2-3=p21
+Key 32: 1st drive J2-2=p22  ->  sense J2-1=p23   |   2nd drive J2-4=p20  ->  sense J2-1=p23
+Key 33: 1st drive J1-13=p12  ->  sense J1-16=p26   |   2nd drive J1-15=p25  ->  sense J1-16=p26
+Key 34: 1st drive J1-13=p12  ->  sense J1-14=p24   |   2nd drive J1-15=p25  ->  sense J1-14=p24
+Key 35: 1st drive J1-13=p12  ->  sense J1-12=p11   |   2nd drive J1-15=p25  ->  sense J1-12=p11
+Key 36: 1st drive J1-13=p12  ->  sense J1-10=p9   |   2nd drive J1-15=p25  ->  sense J1-10=p9
+Key 37: 1st drive J1-13=p12  ->  sense J1-8=p7   |   2nd drive J1-15=p25  ->  sense J1-8=p7
+Key 38: 1st drive J1-13=p12  ->  sense J1-6=p5   |   2nd drive J1-15=p25  ->  sense J1-6=p5
+Key 39: 1st drive J1-13=p12  ->  sense J1-4=p3   |   2nd drive J1-15=p25  ->  sense J1-4=p3
+Key 40: 1st drive J1-13=p12  ->  sense J1-2=p1   |   2nd drive J1-15=p25  ->  sense J1-2=p1
+Key 41: 1st drive J1-9=p8  ->  sense J1-16=p26   |   2nd drive J1-11=p10  ->  sense J1-16=p26
+Key 42: 1st drive J1-9=p8  ->  sense J1-14=p24   |   2nd drive J1-11=p10  ->  sense J1-14=p24
+Key 43: 1st drive J1-9=p8  ->  sense J1-12=p11   |   2nd drive J1-11=p10  ->  sense J1-12=p11
+Key 44: 1st drive J1-9=p8  ->  sense J1-10=p9   |   2nd drive J1-11=p10  ->  sense J1-10=p9
+Key 45: 1st drive J1-9=p8  ->  sense J1-8=p7   |   2nd drive J1-11=p10  ->  sense J1-8=p7
+Key 46: 1st drive J1-9=p8  ->  sense J1-6=p5   |   2nd drive J1-11=p10  ->  sense J1-6=p5
+Key 47: 1st drive J1-9=p8  ->  sense J1-4=p3   |   2nd drive J1-11=p10  ->  sense J1-4=p3
+Key 48: 1st drive J1-9=p8  ->  sense J1-2=p1   |   2nd drive J1-11=p10  ->  sense J1-2=p1
+Key 49: 1st drive J1-5=p4  ->  sense J1-16=p26   |   2nd drive J1-7=p6  ->  sense J1-16=p26
+Key 50: 1st drive J1-5=p4  ->  sense J1-14=p24   |   2nd drive J1-7=p6  ->  sense J1-14=p24
+Key 51: 1st drive J1-5=p4  ->  sense J1-12=p11   |   2nd drive J1-7=p6  ->  sense J1-12=p11
+Key 52: 1st drive J1-5=p4  ->  sense J1-10=p9   |   2nd drive J1-7=p6  ->  sense J1-10=p9
+Key 53: 1st drive J1-5=p4  ->  sense J1-8=p7   |   2nd drive J1-7=p6  ->  sense J1-8=p7
+Key 54: 1st drive J1-5=p4  ->  sense J1-6=p5   |   2nd drive J1-7=p6  ->  sense J1-6=p5
+Key 55: 1st drive J1-5=p4  ->  sense J1-4=p3   |   2nd drive J1-7=p6  ->  sense J1-4=p3
+Key 56: 1st drive J1-5=p4  ->  sense J1-2=p1   |   2nd drive J1-7=p6  ->  sense J1-2=p1
+Key 57: 1st drive J1-1=p0  ->  sense J1-16=p26   |   2nd drive J1-3=p2  ->  sense J1-16=p26
+Key 58: 1st drive J1-1=p0  ->  sense J1-14=p24   |   2nd drive J1-3=p2  ->  sense J1-14=p24
+Key 59: 1st drive J1-1=p0  ->  sense J1-12=p11   |   2nd drive J1-3=p2  ->  sense J1-12=p11
+Key 60: 1st drive J1-1=p0  ->  sense J1-10=p9   |   2nd drive J1-3=p2  ->  sense J1-10=p9
+Key 61: 1st drive J1-1=p0  ->  sense J1-8=p7   |   2nd drive J1-3=p2  ->  sense J1-8=p7
+
+--- What it means ---
+61 keys with two contacts (Fatar-style).
+Strobe lines are the diode ANODES (reversed): the groups must be driven and the strobes read. Tell Claude.
+Assuming key n uses strobe T(n mod 8) and group n div 8:
+  T0 = J2-15=p37
+  T1 = J2-13=p39
+  T2 = J2-11=p41
+  T3 = J2-9=p15
+  T4 = J2-7=p17
+  T5 = J2-5=p19
+  T6 = J2-3=p21
+  T7 = J2-1=p23
+  BR0 = J2-14=p38
+  BR1 = J2-10=p14
+  BR2 = J2-6=p18
+  BR3 = J2-2=p22
+  BR4 = J1-13=p12
+  BR5 = J1-9=p8
+  BR6 = J1-5=p4
+  BR7 = J1-1=p0
+  MK0 = J2-16=p36
+  MK1 = J2-12=p40
+  MK2 = J2-8=p16
+  MK3 = J2-4=p20
+  MK4 = J1-15=p25
+  MK5 = J1-11=p10
+  MK6 = J1-7=p6
+  MK7 = J1-3=p2
+Some keys broke the mod-8 pattern. The per-key list above is the real map - send it to Claude.
+
+Wires never used by any key: none
+========================================
+Copy everything from REPORT down and paste it to Claude.
