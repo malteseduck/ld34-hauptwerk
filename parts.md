@@ -17,7 +17,7 @@ The Fatar ribbon plugs are Micro-MaTch (zigzag 1.27 mm), which do not fit 2.54 m
 
 ## Order after discovery (full build; confirm counts first)
 
-Matches the build guide (three full-size solderable breadboard PCBs): https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP. Circuit logic per the rev C schematic: https://claude.ai/artifact/WBPXuMfGGGT8y4W3Swnn8M
+Matches the build guide (three full-size solderable breadboard PCBs): https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP.
 
 | Qty | Part | Notes |
 |---|---|---|

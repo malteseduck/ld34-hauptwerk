@@ -1,6 +1,6 @@
 # Image prompts (for Gemini or another image generator)
 
-These show roughly what the build looks like. They are not wiring references: image generators can't draw pin-accurate wiring. Wire from the schematic (https://claude.ai/artifact/WBPXuMfGGGT8y4W3Swnn8M) and `plan.md`.
+These show roughly what the build looks like. They are not wiring references: image generators can't draw pin-accurate wiring. Wire from the build guide (https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP) and `plan.md`.
 
 ## Prompt 1: whole console, overview
 

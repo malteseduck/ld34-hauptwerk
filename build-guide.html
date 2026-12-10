@@ -163,7 +163,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
 <header>
   <p class="eyebrow">LD-34 Hauptwerk conversion · build guide · rev C pin map</p>
   <h1>LD-34 encoder build guide</h1>
-  <p>Hole-by-hole drawings for soldering the full Teensy 4.1 MIDI encoder on three solderable breadboards. Start with the overview, then build one board at a time. Every wire is listed with its colour, start hole and end hole, and you can tick them off as you go. The circuit logic is the same as the <a href="https://claude.ai/artifact/WBPXuMfGGGT8y4W3Swnn8M">rev C schematic</a>; this page shows where each part physically goes.</p>
+  <p>Hole-by-hole drawings for soldering the full Teensy 4.1 MIDI encoder on three solderable breadboards. Start with the overview, then build one board at a time. Every wire is listed with its colour, start hole and end hole, and you can tick them off as you go. This page is the reference for the whole build.</p>
 </header>
 
 <section id="overview">
@@ -269,7 +269,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
 <section id="map">
   <h2>Your keyboard's pin map</h2>
   <p>This is the map found on the LD-34 manual on 6 December 2026 with <code>fatar_discovery.ino</code>: all 61 keys, both contacts, every wire used. Both plugs have the same layout. The even pins 2–16 are the T lines (T7 at pin 2 … T0 at pin 16). The odd pins are BR/MK pairs, four groups per plug: BR at pins 13, 9, 5, 1 and MK at 15, 11, 7, 3. The bass plug (J1) carries groups 0–3, keys 1–32; the treble plug (J2) carries groups 4–7, keys 33–61. All three manuals are the same Fatar model, so one map covers all three. The MK pins are not wired: the encoder plays on the first contact (BR).</p>
-  <div class="flag"><strong>The diodes point the other way from the schematic.</strong> The T lines are the diode anodes, so the firmware drives the 24 BR wires LOW one at a time and reads T0–T7 on Teensy pins 0–7. The board wiring stays as drawn; only the firmware direction changes, plus the pedalboard check under <a href="#console">Connecting the console</a>.</div>
+  <div class="flag"><strong>Scan direction.</strong> The T lines are the diode anodes, so the firmware drives the 24 BR wires LOW one at a time and reads T0–T7 on Teensy pins 0–7. The pedalboard diodes point the same way (anodes on its 8 row wires, confirmed), so its rows share pins 0–7 and its 4 columns are driven LOW.</div>
   <div class="note"><p style="margin:0"><strong>Pin 1 confirmed (9 December 2026).</strong> Both new cables and both 2104 breakouts beep the same: pin 1 at row 1 on side e, pin 2 straight across the gap on side f. During discovery the two plugs seemed to read with odd and even pins swapped; that came from the tester's plug-B jumpers, which had each pair crossed, not from the keyboard or the breakouts. Both plugs really have the same layout, as above.</p></div>
   <label for="mapText" class="hint">Discovery output (the part from <code>=== MAP</code> to <code>Unused</code>)</label>
   <textarea id="mapText" spellcheck="false" placeholder="=== MAP (61 keys, lowest note 36) ===&#10;...&#10;Strobe lines (T0..T7):&#10;  T0: A1(0) B1(23)&#10;...&#10;Group lines:&#10;  group 0: BR A9(8)   MK A10(9)&#10;..."></textarea>
@@ -395,7 +395,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
 
 <section id="parts">
   <h2>Parts for this build</h2>
-  <p>This replaces the "after discovery" list. The small drawings show roughly what each part looks like (not to scale). The main change from the schematic: individual 10 kΩ resistors instead of resistor networks, because they fit the board's strips without extra jumpers.</p>
+  <p>This replaces the "after discovery" list. The small drawings show roughly what each part looks like (not to scale). Individual 10 kΩ resistors are used instead of resistor networks, because they fit the board's strips without extra jumpers.</p>
   <p id="partsSummary" class="hint" aria-live="polite"></p>
   <div class="tw"><table id="partsList">
     <thead><tr><th>Ordered</th><th>Have</th><th>Qty</th><th>Looks like</th><th>Part</th><th>Used for</th></tr></thead>

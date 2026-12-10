@@ -30,9 +30,9 @@ Convert an LD-34 organ console to a Hauptwerk MIDI console using a DIY Teensy 4.
 - One MIDI channel per division (e.g. Man I=1, Man II=2, Man III=3, Pedal=4, Pistons/stops=5, Expression CC 1–3 on 6).
 - Note = lowest note + group*8 + T index (61-note manual from C → MIDI 36).
 
-### Full-build schematic (rev B)
+### Full-build pin map
 
-Target design: https://claude.ai/artifact/WBPXuMfGGGT8y4W3Swnn8M. Encoder side uses 2.54 mm IDC (Adafruit 2104); the keyboard side is Micro-MaTch via the new cables. Build guide: https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP
+Encoder side uses 2.54 mm IDC (Adafruit 2104); the keyboard side is Micro-MaTch via the new cables. Build guide (the build reference): https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP
 
 | Teensy pin | Signal |
 |---|---|

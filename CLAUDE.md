@@ -12,8 +12,7 @@ DIY Teensy 4.1 USB-MIDI encoder for an LD-34 organ console (three Fatar manuals,
 - `discovery/discovery.ino` — older discovery sketch (same wiring), superseded by `fatar_discovery`.
 - `discovery/ld34_manual_map.md`, `discovery/ld34_manual_report.txt` — the discovered key map (Teensy pin per group/position, tester wiring) and the raw 61-key report.
 - `ld34_manual_midi/` — USB MIDI test firmware for ONE manual on the discovery tester wiring (`usb=serialmidi`; device name "LD-34 Manual" via `name.c`). Ch 1, key 1 = note 36, note on at MK, off when BR opens, velocity from BR→MK time; serial `d` toggles note printing. For trying the manual in GrandOrgue/Hauptwerk before the boards are built.
-- Full-build schematic (rev C, claude.ai artifact): https://claude.ai/artifact/WBPXuMfGGGT8y4W3Swnn8M
-- `build-guide.html` — build guide (hole-by-hole layout of boards A/B/C, wire lists, checks; paste discovery output into it to redraw board B). Edit this local file; it was last published at https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP (publish only when asked).
+- `build-guide.html` — build guide (hole-by-hole layout of boards A/B/C, wire lists, checks; paste discovery output into it to redraw board B). The only build reference (the old schematic artifact was deleted 2026-12-09). Edit this local file; it is published at https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP (publish only when asked).
 - `bench/shiftreg-explained.html` — illustrated explainer of the 74HC165 piston/stop chain (local only).
 
 ## Key facts and decisions
@@ -27,7 +26,7 @@ DIY Teensy 4.1 USB-MIDI encoder for an LD-34 organ console (three Fatar manuals,
 ## Status / open questions
 
 - Discovery done 2026-12-06 (all 61 keys; map is in the build guide artifact). Both plugs share one layout: even pins 2–16 = T7..T0, BR at 13/9/5/1, MK at 15/11/7/3; J1 bass = groups 0–3, J2 treble = groups 4–7.
-- Diodes have their **anodes on the T lines**, opposite to the schematic: firmware drives BR lines LOW one at a time and reads T0–T7 (pins 0–7) with pull-ups. Board wiring unchanged.
+- Diodes have their **anodes on the T lines**, so the firmware drives BR lines LOW one at a time and reads T0–T7 (pins 0–7) with pull-ups. Board wiring unchanged.
 - Pin 1 confirmed 2026-12-09: both new cables and both 2104 breakouts have pin 1 at row 1 side e, pin 2 across the gap on side f. The odd/even swap seen on plug B during discovery came from crossed tester jumpers (wire 1 on Teensy pin 22, wire 2 on 23, …), not the keyboard; both Fatar plugs have the same layout. Teensy pin numbers in the map were always correct.
 - Pedalboard probed 2026-12-09: 8×4 diode matrix with anodes on the 8 row wires (probe W1–W8), cathodes on 4 column wires (W16–W19) — wire as drawn on the shared T bus. Top-manual pistons probed: plain switches, 15 pistons + 1 common (W10), no diodes → 74HC165 chain.
 - Lower manual has 16 pistons, about 12 toe studs (counted, not probed). Stop tabs are not wired (user decision). Pistons + toe studs = 43 inputs → 6× 74HC165 (48, 5 spare).
