@@ -10,15 +10,15 @@ Convert an LD-34 organ console to a Hauptwerk MIDI console using a DIY Teensy 4.
 - Each key has two contacts: BR (break, first to close) and MK (make, second). Matrix is driven by strobe lines T0–T7; group lines of 8 notes each (group 0 = lowest 8).
 - Likely per-connector layout: T0–T7 + BR groups (4) + MK groups (4) for that half. Unverified — pinout varies by Fatar model; must be confirmed by discovery sketch.
 - Organ use needs only one contact set (BR or MK), no velocity.
-- Pedalboard and pistons are probably plain switches with a common (no diodes). **Open question:** the schematic draws the pedalboard as an 8×4 diode matrix (reed switch + diode per pedal) on the shared strobe bus. That is unverified for the LD-34; check the pedalboard before wiring it.
-- Existing piston harness uses a 10-pin connector (pinout unknown — map with multimeter).
+- **Pedalboard confirmed 2026-12-09 (bench probe):** 8×4 diode matrix, 32 pedals, 12 wires. Probe wires W1–W8 are the diode ANODES (8 rows), W16–W19 the CATHODES (4 columns); every pedal is a distinct row/column pair. Wire as drawn: rows → Teensy 0–7 (shared T bus, read with pull-ups), columns → 36, 39, 40, 41 (driven LOW). Pedal order within the matrix still to be set with learn mode.
+- **Top-manual pistons confirmed 2026-12-09 (bench probe):** plain switches, no diodes, 16 wires = 1 common (probe W10) + 15 pistons, one wire each. Common → GND, 15 wires → 74HC165 inputs. Lower manual has 17 pistons and there appear to be 12 toe studs (counted by the user 2026-12-09, not probed yet). Known so far: 15 + 17 + 12 = 44 inputs → at least 6× 74HC165 (48), before any middle-manual pistons or stops. The 10-pin harness mentioned earlier is still unmapped.
 - Teensy 4.1: 55 I/O pins, 3.3 V logic (NOT 5 V tolerant), native USB MIDI.
 
 ## Planned architecture
 
 - Shared strobe bus T0–T7 (8 pins), paralleled to all three manuals.
 - Each manual: 8 sense lines to its own Teensy pins (24 total).
-- Pistons, stops, toe studs: 74HC165 shift-register chain (3 pins), no diodes needed. Pedals: either on the same chain (plain switches) or as a diode matrix on the strobe bus (see open question above).
+- Pistons, stops, toe studs: 74HC165 shift-register chain (3 pins), no diodes needed. Pedals: diode matrix on the strobe bus (confirmed).
 - Swell shoes / crescendo: potentiometers on analog pins (3).
 - Total ≈ 38–42 of 55 pins.
 - One MIDI channel per division (e.g. Man I=1, Man II=2, Man III=3, Pedal=4, Pistons/stops=5, Expression CC 1–3 on 6).
@@ -30,17 +30,17 @@ Target design: https://claude.ai/artifact/WBPXuMfGGGT8y4W3Swnn8M. Encoder side u
 
 | Teensy pin | Signal |
 |---|---|
-| 0–7 | T0–T7 strobe (all manuals, and pedal rows if diode matrix) |
+| 0–7 | T0–T7 strobe (all manuals and pedal rows) |
 | 8–11, 12, 17–19 | Man I BR0–3 (bass), BR4–7 (treble) |
 | 20–23, 24–27 | Man II BR0–3, BR4–7 |
 | 28–31, 32–35 | Man III BR0–3, BR4–7 |
-| 36, 39, 40, 41 | Pedal columns C1–C4 (if diode matrix) |
+| 36, 39, 40, 41 | Pedal columns C1–C4 |
 | 13 / 37 / 38 | 74HC165 LOAD / CLK / DATA (pin 13 LED blinks, harmless) |
 | 14, 15, 16 | Expression 1–3 (A0–A2), 10k pots |
 
 Pin numbers are final; the manual BR/strobe assignments come from the discovery map. Only BR is wired; MK pins unconnected.
 
-Known gaps: 4× 74HC165 gives only 32 inputs, so count stops/pistons/toe studs and add chips. Manual III can be wired now and left unplugged.
+Known gaps: 4× 74HC165 gives only 32 inputs, and pistons + toe studs counted so far need 44 (top 15, lower 17, toe studs 12), so plan on at least 6 chips; add more for stops (8 inputs each). Manual III can be wired now and left unplugged.
 
 ## Next steps
 

@@ -29,8 +29,10 @@ DIY Teensy 4.1 USB-MIDI encoder for an LD-34 organ console (three Fatar manuals,
 - Discovery done 2026-12-06 (all 61 keys; map is in the build guide artifact). Both plugs share one layout: even pins 2–16 = T7..T0, BR at 13/9/5/1, MK at 15/11/7/3; J1 bass = groups 0–3, J2 treble = groups 4–7.
 - Diodes have their **anodes on the T lines**, opposite to the schematic: firmware drives BR lines LOW one at a time and reads T0–T7 (pins 0–7) with pull-ups. Board wiring unchanged.
 - Pin 1 confirmed 2026-12-09: both new cables and both 2104 breakouts have pin 1 at row 1 side e, pin 2 across the gap on side f. The odd/even swap seen on plug B during discovery came from crossed tester jumpers (wire 1 on Teensy pin 22, wire 2 on 23, …), not the keyboard; both Fatar plugs have the same layout. Teensy pin numbers in the map were always correct.
-- Unverified: whether the pedalboard is a diode matrix with anodes on the rows (now required to share pins 0–7) or plain switches, the 10-pin piston harness pinout, piston/stop count.
-- 4× 74HC165 gives only 32 inputs; count pistons/stops/toe studs and add chips if needed.
+- Pedalboard probed 2026-12-09: 8×4 diode matrix with anodes on the 8 row wires (probe W1–W8), cathodes on 4 column wires (W16–W19) — wire as drawn on the shared T bus. Top-manual pistons probed: plain switches, 15 pistons + 1 common (W10), no diodes → 74HC165 chain.
+- Lower manual has 17 pistons, about 12 toe studs (counted, not probed). Pistons + toe studs so far = 44 inputs → at least 6× 74HC165.
+- Unverified: lower-manual piston and toe-stud wiring, toe studs and stops, the 10-pin piston harness pinout, total piston/stop count.
+- 4× 74HC165 gives only 32 inputs; pistons + toe studs counted so far need 44, so at least 6 chips, more for stops (8 inputs each).
 
 ## Tooling
 
