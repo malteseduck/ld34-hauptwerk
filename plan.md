@@ -11,13 +11,13 @@ Convert an LD-34 organ console to a Hauptwerk MIDI console using a DIY Teensy 4.
 - Likely per-connector layout: T0–T7 + BR groups (4) + MK groups (4) for that half. Unverified — pinout varies by Fatar model; must be confirmed by discovery sketch.
 - Organ use needs only one contact set (BR or MK), no velocity.
 - **Pedalboard confirmed 2026-12-09 (bench probe):** 8×4 diode matrix, 32 pedals, 12 wires. Probe wires W1–W8 are the diode ANODES (8 rows), W16–W19 the CATHODES (4 columns); every pedal is a distinct row/column pair. Wire as drawn: rows → Teensy 0–7 (shared T bus, read with pull-ups), columns → 36, 39, 40, 41 (driven LOW). Pedal order within the matrix still to be set with learn mode.
-- **Top-manual pistons confirmed 2026-12-09 (bench probe):** plain switches, no diodes, 16 wires = 1 common (probe W10) + 15 pistons, one wire each. Common → GND, 15 wires → 74HC165 inputs. Lower manual has 16 pistons and there appear to be 12 toe studs (counted by the user 2026-12-09, not probed yet). Stop tabs will NOT be wired (user decision 2026-12-09). The 10-pin harness mentioned earlier is still unmapped.
+- **Top-manual pistons confirmed 2026-12-09 (bench probe):** plain switches, no diodes, 16 wires = 1 common (probe W10) + 15 pistons, one wire each. Common → GND, 15 wires → 74HC165 inputs. Lower manual has 16 pistons and there are 13 toe studs (counted from photo 2026-12-09, not probed yet). Stop tabs will NOT be wired (user decision 2026-12-09). The 10-pin harness mentioned earlier is still unmapped.
 - **Console inventory from photo (2026-12-09)**, Allen Protégé console, 2 manuals (Swell top, Great bottom):
   - Swell piston rail (15): R, 6–10, SW/PD, 1–6, Tutti I, Tutti II — matches the probe.
   - Great piston rail (16, confirmed by the user): Set, 1–5, GT/PD, 1–6, SW/GT, Cres B, Cancel.
   - Stop tabs (~51 visible): Pedal 16 (incl. Great/Swell to Pedal, Pedal 2nd Voices; left end cut off), Swell 15 (incl. Tremulant, Swell 2nd Voices), Great 15 (incl. Chimes, Tremulant, Swell to Great, Great 2nd Voices), General 5 (Tuba Unenclosed, All Swells to Swell, Bass Coupler, Melody Coupler, Alternate Tuning). Not being wired (user decision).
-  - Toe studs ~12 (SW to GT, GT to PD, SW to PD reversibles visible), 3 expression shoes (Great-Pedal, Swell, Crescendo).
-  - Input total (no stop tabs): 15 + 16 + 12 = 43 → 6× 74HC165 (48 inputs, 5 spare).
+  - Toe studs 13: Gen 6–10 (5), SW to GT, GT to PD, SW to PD (3 reversibles), Piano Damper, Ped 1–4 (4). 3 expression shoes: Great-Pedal, Swell, Crescendo.
+  - Input total (no stop tabs): 15 + 16 + 13 = 44 → 6× 74HC165 (48 inputs, 4 spare).
 - Teensy 4.1: 55 I/O pins, 3.3 V logic (NOT 5 V tolerant), native USB MIDI.
 
 ## Planned architecture
@@ -46,7 +46,7 @@ Encoder side uses 2.54 mm IDC (Adafruit 2104); the keyboard side is Micro-MaTch 
 
 Pin numbers are final; the manual BR/strobe assignments come from the discovery map. Only BR is wired; MK pins unconnected.
 
-74HC165 chain: 6 chips (U1–U6, 48 inputs) for 43 inputs (top 15, lower 16, toe studs 12), 5 spare. Manual III can be wired now and left unplugged.
+74HC165 chain: 6 chips (U1–U6, 48 inputs) for 44 inputs (top 15, lower 16, toe studs 13), 4 spare. Manual III can be wired now and left unplugged.
 
 ## Next steps
 
