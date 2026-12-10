@@ -32,7 +32,7 @@ DIY Teensy 4.1 USB-MIDI encoder for an LD-34 organ console (three Fatar manuals,
 - Pedalboard probed 2026-12-09: 8×4 diode matrix with anodes on the 8 row wires (probe W1–W8), cathodes on 4 column wires (W16–W19) — wire as drawn on the shared T bus. Top-manual pistons probed: plain switches, 15 pistons + 1 common (W10), no diodes → 74HC165 chain.
 - Lower manual has 16 pistons, about 12 toe studs (counted, not probed). Stop tabs are not wired (user decision). Pistons + toe studs = 43 inputs → 6× 74HC165 (48, 5 spare).
 - Unverified: lower-manual piston and toe-stud wiring, exact toe-stud count, the 10-pin piston harness pinout.
-- 4× 74HC165 gives only 32 inputs; the chain needs 6 chips. parts.md, schematic and build guide still show 4.
+- The 74HC165 chain is 6 chips (U1–U6, 48 inputs, 5 spare); board C has them at rows 3, 12, 21, 30, 39, 48.
 
 ## Tooling
 

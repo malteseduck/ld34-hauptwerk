@@ -46,7 +46,7 @@ Target design: https://claude.ai/artifact/WBPXuMfGGGT8y4W3Swnn8M. Encoder side u
 
 Pin numbers are final; the manual BR/strobe assignments come from the discovery map. Only BR is wired; MK pins unconnected.
 
-Known gaps: 4× 74HC165 gives only 32 inputs, and pistons + toe studs need 43 (top 15, lower 16, toe studs 12), so the chain needs 6 chips (48 inputs, 5 spare). Manual III can be wired now and left unplugged.
+74HC165 chain: 6 chips (U1–U6, 48 inputs) for 43 inputs (top 15, lower 16, toe studs 12), 5 spare. Manual III can be wired now and left unplugged.
 
 ## Next steps
 

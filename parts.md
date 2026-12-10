@@ -24,12 +24,12 @@ Matches the build guide (three full-size solderable breadboard PCBs): https://cl
 | 3 | ElectroCookie full-size solderable breadboard PCB (3-pack, 63 rows; layout a–e / f–j, two rails each edge). Adafruit Perma-Proto 1606 (60 rows) is equivalent; the guide uses rows 1–60 only. Not for discovery: that needs a solderless breadboard. | Board A (Teensy), B (manual sockets), C (74HC165s). |
 | 2 | Female header 1×24, 2.54 mm | Teensy socket on board A, columns c and g, rows 1–24. |
 | 6 | Adafruit 2104 IDC breakout 2×8 | Keyboard ribbon sockets on board B. Reuse the keyboards' existing ribbons. |
-| 4 (buy 5) | 74HC165 (DIP-16) | U1–U4, 32 inputs. Add a chip per extra 8 pistons/stops. Power at 3.3 V. |
-| 4 (buy 5) | DIP-16 socket | One per 74HC165. |
-| 32 (buy 50) | 10 kΩ resistor, ¼ W | Pull-ups, one per 74HC165 input (replaces the SIP networks; fits the board strips). |
-| 8 (buy 10) | 100 nF ceramic capacitor | 4 at the 74HC165s, 1 Teensy 3V3/GND, 3 on expression wipers. |
+| 6 (buy 7) | 74HC165 (DIP-16) | U1–U6, 48 inputs: 15 Swell + 16 Great pistons, ~12 toe studs, 5 spare (stop tabs not wired). Power at 3.3 V. |
+| 6 (buy 7) | DIP-16 socket | One per 74HC165. |
+| 48 (buy 60) | 10 kΩ resistor, ¼ W | Pull-ups, one per 74HC165 input (replaces the SIP networks; fits the board strips). |
+| 10 (buy 12) | 100 nF ceramic capacitor | 6 at the 74HC165s, 1 Teensy 3V3/GND, 3 on expression wipers. |
 | 11 (buy 12) | 2-way PCB screw terminal, 5.08 mm, interlocking | Pedalboard R1–R8, C1–C4 and expression E1–E3 on board A. |
-| 2 | Male header 1×40, 2.54 mm | 32 input pins + 16 GND pins on board C. |
+| 2 | Male header 1×40, 2.54 mm | 48 input pins + 16 GND pins on board C. |
 | 1 kit | 22 AWG solid-core hookup wire, 10 colours | Colour code is in the build guide. |
 | 1 kit | Dupont female crimp housings/pins | Piston and stop wires onto board C pins. |
 | 3 | 10 kΩ linear pot | Expression shoes, only if not reusing originals (measure first). |
