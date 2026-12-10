@@ -89,6 +89,14 @@ figcaption{font-size:.85rem;color:var(--muted)}
 .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
 .dl{display:grid;gap:10px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet);padding:14px 16px}
 .dl h3 code{font-size:1rem}
+.views{display:grid;gap:16px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;justify-self:start}
+.seg button{font:600 15px var(--f-body);min-height:44px;padding:0 18px;border:0;background:var(--sheet);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:-5px}
+.v-b,.v-s{display:grid;gap:12px}.v-s{display:none}.views.sch .v-b{display:none}.views.sch .v-s{display:grid}
+.sc text{fill:var(--ink)} .scl{font:500 11px var(--f-mono)} .scn{font:500 10px var(--f-mono);fill:var(--muted)} .sch{font:600 13px var(--f-head)}
+.scb{fill:var(--sheet);stroke:var(--ink);stroke-width:1.4} .scd{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4}
 
 /* SVG */
 svg text{fill:var(--ink)}
@@ -150,7 +158,7 @@ section,header{scroll-margin-top:64px}
   <p>On this page</p>
   <ol>
     <li><a href="#overview">How it works</a></li>
-    <li><a href="#basics">New to electronics?</a></li>
+    <li><a href="#basics">Glossary and techniques</a></li>
     <li><a href="#photos">The keyboard board</a></li>
     <li><a href="#power">Power and ground</a></li>
     <li class="grp"><a href="#trace">1 · Trace the ribbons</a></li>
@@ -163,7 +171,7 @@ section,header{scroll-margin-top:64px}
     <li><a href="#parts">Parts</a></li>
     <li><a href="#sketches">Sketches</a></li>
     <li><a href="#trouble">Troubleshooting</a></li>
-    <li><a href="#ee">Engineer's notes</a></li>
+    <li><a href="#ee">Engineering notes</a></li>
   </ol>
 </nav>
 <main>
@@ -215,22 +223,22 @@ section,header{scroll-margin-top:64px}
 </section>
 
 <section id="basics">
-  <h2>New to electronics? Start here</h2>
-  <p>You don't need to be an organ builder or an engineer for this build. You need a multimeter, a soldering iron for step 4, and patience to follow the steps in order. These are the words and skills the rest of the page uses.</p>
-  <div class="flag"><strong>Safety first.</strong> Unplug the organ from the wall before you open it, and keep it unplugged for the whole job. Stay away from the organ's power supply and amplifiers: old capacitors there can hold a charge. Everything you touch in this guide runs on 3.3 V from a USB cable, which is harmless.</div>
+  <h2>Glossary and techniques</h2>
+  <p>Terms and bench techniques used in the steps below. Tools needed: a multimeter with a continuity beep, and a soldering iron for step 4.</p>
+  <div class="flag"><strong>Keep the organ unplugged</strong> from the wall for the whole job, and stay clear of its power supply and amplifiers: old capacitors there can hold a charge. Everything in this guide runs on 3.3 V from the USB cable.</div>
   <div class="tw"><table>
-    <thead><tr><th>Word</th><th>What it means here</th></tr></thead>
+    <thead><tr><th>Term</th><th>Meaning in this guide</th></tr></thead>
     <tbody>
-      <tr><td><strong>Teensy 4.1</strong></td><td>A small computer board, about the size of a stick of gum. It runs one program (a <em>sketch</em>) and plugs into the PC by USB.</td></tr>
-      <tr><td><strong>Sketch</strong></td><td>A program for the Teensy, written in the Arduino language. You don't write any: download the two on this page, change a few numbers, and upload them.</td></tr>
-      <tr><td><strong>Breadboard</strong></td><td>A board full of holes for building circuits. In each row, holes a–e are joined to each other underneath, and so are f–j. The long lines of holes along the edges (the <em>rails</em>) are joined end to end: + (red line) carries 3.3 V and − (blue line) is ground. A <em>solderless</em> breadboard grips wires pushed into it (used for the tester); a <em>solderable</em> one has the same layout but you solder the parts (used for the final board).</td></tr>
-      <tr><td><strong>Jumper wire</strong></td><td>A short wire with a pin on each end, for pushing into breadboard holes.</td></tr>
-      <tr><td><strong>Ribbon cable</strong></td><td>The flat grey cable from each keyboard. One edge has a coloured stripe: that wire is number 1, and the others count across from it.</td></tr>
-      <tr><td><strong>IDC socket / 2104 breakout</strong></td><td>An IDC socket is the black connector pressed onto the end of a ribbon cable. The Adafruit 2104 is a small board that plugs into a breadboard and gives the socket somewhere to plug in. Its pins are numbered like the socket's: 1 by the triangle.</td></tr>
-      <tr><td><strong>Chip pin numbers</strong></td><td>Hold a chip with its notch (or dot) to the left: pin 1 is bottom left, the pins count left to right along the bottom (1–8), then right to left along the top (9–16).</td></tr>
-      <tr><td><strong>Shift register</strong></td><td>The CD4021 chip on the keyboard board. It takes a snapshot of 8 key contacts and sends them out one at a time down one wire.</td></tr>
-      <tr><td><strong>Pull-up resistor</strong></td><td>A resistor that holds a wire at 3.3 V (a "1") until a key connects it to ground (a "0"). The keyboard boards already have them (RN8).</td></tr>
-      <tr><td><strong>Ground (GND)</strong></td><td>The 0 V return wire that every part shares.</td></tr>
+      <tr><td><strong>Teensy 4.1</strong></td><td>Microcontroller board that runs the firmware and connects to the PC by USB, where it appears as a MIDI device.</td></tr>
+      <tr><td><strong>Sketch</strong></td><td>An Arduino program. This build uses two: the tester and the MIDI firmware, both downloadable from this page, with settings at the top of each file.</td></tr>
+      <tr><td><strong>Breadboard</strong></td><td>Holes a–e of each row are joined underneath, as are f–j. The <em>rails</em> along the edges run the full length: + (red line) is 3.3 V, − (blue line) is ground. The tester uses a solderless breadboard; the final board is a solderable one with the same layout.</td></tr>
+      <tr><td><strong>Jumper wire</strong></td><td>Wire with a pin on each end, for solderless breadboards.</td></tr>
+      <tr><td><strong>Ribbon cable</strong></td><td>The flat cable from each keyboard board. The striped edge is wire 1; the others count across from it.</td></tr>
+      <tr><td><strong>IDC socket / 2104 breakout</strong></td><td>An IDC socket is the connector crimped onto a ribbon cable. The Adafruit 2104 is a 2×8 header on a small board that plugs into a breadboard, so the socket can plug into it. Pin 1 is by the triangle on both.</td></tr>
+      <tr><td><strong>Chip pin numbers</strong></td><td>With the notch or dot to the left, pin 1 is bottom left; pins count along the bottom (1–8), then back along the top (9–16).</td></tr>
+      <tr><td><strong>Shift register</strong></td><td>The CD4021 on the keyboard boards: it latches 8 contacts at once and shifts them out one bit at a time on a single wire.</td></tr>
+      <tr><td><strong>Pull-up resistor</strong></td><td>Holds a line at 3.3 V (a 1) until a contact pulls it to ground (a 0). The keyboard boards already have them (RN8).</td></tr>
+      <tr><td><strong>Ground (GND)</strong></td><td>The 0 V reference shared by every part.</td></tr>
     </tbody>
   </table></div>
   <div class="two">
@@ -349,9 +357,14 @@ section,header{scroll-margin-top:64px}
     </div>
   </div>
   <div class="row"><label for="testDiv">Keyboard socket drawn for</label><select id="testDiv"><option value="0">Great</option><option value="1">Swell</option><option value="2">Pedal</option></select></div>
-  <div class="chips" data-board="T"></div>
+  <div class="views">
+  <div class="seg" role="group" aria-label="Tester drawing"><button type="button" data-v="b" aria-pressed="true">Breadboard</button><button type="button" data-v="s" aria-pressed="false">Schematic</button></div>
+  <div class="v-b"><div class="chips" data-board="T"></div>
   <div class="sheet" id="svgT"></div>
-  <p class="hint">Hover a wire for what it joins. The self-test chip's eight keys K1–K8 are loose jumpers: push one end into the hole shown and touch the other end to the near − rail to "press" that key.</p>
+  <p class="hint">Hover a wire for what it joins. The self-test chip's eight keys K1–K8 are loose jumpers: push one end into the hole shown and touch the other end to the near − rail to "press" that key.</p></div>
+  <div class="v-s"><div class="sheet" id="schT"></div>
+  <p class="hint">Schematic of the same circuit. Coloured lines are the nets (same colours as the wires); a dot is a connection, a plain crossing is not. Ribbon wire numbers follow step 1.</p></div>
+  </div>
   <h3>Parts on the tester</h3>
   <div class="tw"><table id="partsT"></table></div>
   <h3>Wires on the tester</h3>
@@ -388,8 +401,8 @@ pin 7  bit   7 (chip 1 input P1)  released</pre>
       </ol>
       <pre>=== MAP: 61 keys on pin 4 ===
 The keys are in order: firstBit = 63, step = -1.
-In rodgers_midi.ino set this division's line to:
-  ..., 61 keys, ..., 63, -1, nullptr},</pre>
+In rodgers_midi.ino, give this division:
+  keys 61, firstBit 63, step -1, map nullptr</pre>
       <p class="hint">Example output; your numbers come from your keyboard.</p>
     </div>
   </div>
@@ -400,9 +413,14 @@ In rodgers_midi.ino set this division's line to:
   <h2>Build the encoder board</h2>
   <p>The permanent board is one full-size solderable breadboard (ElectroCookie, 63 rows, or Adafruit Perma-Proto; only rows 1–60 are used). It is a breadboard you solder: holes a–e of each row are joined by a copper strip, as are f–j, and the four long rails run the full length. Holes are written <code>E-row column</code>, for example <code>E-27c</code>. Wires lie on top; push each stripped end through its hole and solder it underneath.</p>
   <div class="flag"><strong>Row 1, far side (holes f–j) is the Teensy's VIN pin: 5 V.</strong> Solder nothing else into that strip, ever.</div>
-  <div class="chips" data-board="E"></div>
+  <div class="views">
+  <div class="seg" role="group" aria-label="Encoder board drawing"><button type="button" data-v="b" aria-pressed="true">Breadboard</button><button type="button" data-v="s" aria-pressed="false">Schematic</button></div>
+  <div class="v-b"><div class="chips" data-board="E"></div>
   <div class="sheet" id="svgE"></div>
-  <p class="hint">Teensy seen from the top, USB end off the left edge. The three sockets follow your ribbon wire numbers from step 1; change them there and this drawing and its lists redraw.</p>
+  <p class="hint">Teensy seen from the top, USB end off the left edge. The three sockets follow your ribbon wire numbers from step 1; change them there and this drawing and its lists redraw.</p></div>
+  <div class="v-s"><div class="sheet" id="schE"></div>
+  <p class="hint">Schematic of the encoder board and what each ribbon wire reaches on the keyboard boards. Coloured lines are the nets; a dot is a connection, a plain crossing is not.</p></div>
+  </div>
   <h3>Parts on the board</h3>
   <div class="tw"><table id="partsE"></table></div>
   <h3>Wires on the board</h3>
@@ -421,7 +439,7 @@ In rodgers_midi.ino set this division's line to:
     </div>
     <div style="display:grid;gap:10px">
       <h3>Expression shoes</h3>
-      <p class="prose">If a shoe is a potentiometer (three wires: two ends and a wiper), disconnect it from the organ and connect its wiper to the <em>E1 W</em> or <em>E2 W</em> pin and its ends to <em>3V3</em> and <em>GND</em> (far side, rows 56–59). If a shoe reads backwards, set <code>EXPR_INVERT</code> in the firmware. If the shoes use light sensors or anything else, measure them first: the Teensy's analog inputs accept 0–3.3 V only.</p>
+      <p class="prose">If a shoe is a potentiometer (three wires: two ends and a wiper), disconnect it from the organ and connect its wiper to the <em>E1 W</em> or <em>E2 W</em> pin and its ends to <em>3V3</em> and <em>GND</em> (far side, rows 56–59). If a shoe reads backwards, set <code>EXPRESSION_FLIP</code> in the firmware. If the shoes use light sensors or anything else, measure them first: the Teensy's analog inputs accept 0–3.3 V only.</p>
       <h3>Mounting</h3>
       <p class="prose">Mount the board on four nylon standoffs on a piece of plywood, away from any mains wiring. Route the USB cable out to the PC; it is the only cable leaving the console from this board.</p>
     </div>
@@ -434,7 +452,7 @@ In rodgers_midi.ino set this division's line to:
   <ol class="steps">
     <li><span>Install the Arduino IDE 2. In <em>File → Preferences → Additional boards manager URLs</em>, add <code>https://www.pjrc.com/teensy/package_teensy_index.json</code>. Then <em>Tools → Board → Boards Manager</em>, search "Teensy" and install it.</span></li>
     <li><span>Download <code>rodgers_midi.ino</code> and <code>name.c</code> from <a href="#sketches">Sketches</a> into one folder named <code>rodgers_midi</code>. The Arduino IDE needs the folder and the .ino to share a name.</span></li>
-    <li><span>Edit the settings at the top of <code>rodgers_midi.ino</code> with the tester's results: each chain's bit count in <code>CHAINS</code>; each keyboard's <code>activeLow</code>, <code>firstBit</code> and <code>step</code> (or a map array) in <code>DIVS</code>.</span></li>
+    <li><span>Edit the settings at the top of <code>rodgers_midi.ino</code> with the tester's results: each chain's bit count in <code>CHAINS</code>; each keyboard's <code>activeLow</code>, <code>firstBit</code> and <code>step</code> (or a map array) in <code>DIVISIONS</code>. Set <code>EXPRESSION_COUNT</code> once the shoes are wired.</span></li>
     <li><span><em>Tools → Board</em>: Teensy 4.1. <em>Tools → USB Type</em>: <strong>Serial + MIDI</strong>. Upload. The Teensy appears as a MIDI device named <strong>Rodgers 770</strong>.</span></li>
     <li><span>In Hauptwerk, enable <em>Rodgers 770</em> as a console MIDI input port, then use auto-detect on each keyboard, the pedal and the expression shoes. The channels are Great 1, Swell 2, Pedal 3, stops 4, expression CC 7 and 11 on 5.</span></li>
     <li><span>Optional: open the Serial Monitor and send <code>d</code> to print every note the firmware sends.</span></li>
@@ -522,7 +540,7 @@ In rodgers_midi.ino set this division's line to:
       <tr><td>Every bit reads 0</td><td>No power on the board, DATA on the wrong wire, or keys idle low</td><td>Measure 3.3 V across the ribbon's 3V3 and GND wires. Re-check DATA. Hold the top key and send <code>i</code>.</td></tr>
       <tr><td>Bits change between two reads</td><td>Loose GND, CLK or LOAD wire</td><td>Push every jumper home; check the GND wire first.</td></tr>
       <tr><td>Every bit reads 1, no end found</td><td>The first chip's SER is tied high, or the chain is longer than 128 bits</td><td>Find SER (step 1.4) and tie it to GND.</td></tr>
-      <tr><td>One press prints two keys a bit apart</td><td>Double clocking on a long ribbon</td><td>Fit the 220 Ω resistors; raise <code>HALF_US</code> to 10.</td></tr>
+      <tr><td>One press prints two keys a bit apart</td><td>Double clocking on a long ribbon</td><td>Fit the 220 Ω resistors; raise <code>HALF_CLOCK_US</code> to 10.</td></tr>
       <tr><td>A key never prints</td><td>Dirty or bent contact wire</td><td>Clean the contact and the busbar; check the wire touches the bar when pressed.</td></tr>
       <tr><td>Keys come out in a scrambled order</td><td>Normal on some boards</td><td>Use the walk's map array in the firmware.</td></tr>
     </tbody>
@@ -530,7 +548,7 @@ In rodgers_midi.ino set this division's line to:
 </section>
 
 <section id="ee">
-  <h2>Notes for an engineer reviewing this</h2>
+  <h2>Engineering notes</h2>
   <ul>
     <li>CD4021B at V<sub>DD</sub> = 3.3 V from the Teensy 4.1 regulator. V<sub>IH</sub> ≈ 0.7 V<sub>DD</sub> = 2.3 V, met by the Teensy's 3.3 V outputs. Q8 swings rail to rail into the Teensy input (pull-down enabled so an unplugged chain reads 0).</li>
     <li>Clock: 5 µs half period, 100 kHz, far below the CD4021B's limit at 3.3 V. Parallel load is asynchronous while P/S is high (held 5 µs); the first bit (last chip's P8) is valid on Q8 before the first rising edge.</li>
@@ -546,425 +564,674 @@ In rodgers_midi.ino set this division's line to:
 
 <script type="text/plain" id="src-tester" data-file="rodgers_tester/rodgers_tester.ino">
 /*
-  rodgers_tester.ino  -  Rodgers 770 conversion, Teensy 4.1
-  ------------------------------------------------------------------
-  Bench tester for keyboard boards built from CD4021 shift registers
-  (8 key contacts per chip, chips chained, one data wire out).
+  ==========================================================================
+  rodgers_tester.ino
+  Bench tester for Rodgers keyboard boards that use CD4021 shift registers
+  ==========================================================================
 
-  Arduino IDE + Teensyduino:  Board: Teensy 4.1,  USB Type: Serial.
-  Open the Serial Monitor (any baud). Type a letter and press Enter.
+  WHAT IT DOES
+    Reads up to four chains of CD4021 shift registers and prints, in the
+    Serial Monitor, how long each chain is and every key you press. It also
+    records a "key walk" (press every key once, lowest first) and prints the
+    key map that rodgers_midi.ino needs.
 
-  WIRING (see the build guide, "Build the tester"):
-    Teensy pin 2  -> CLOCK   (CD4021 pin 10 on every chip)
-    Teensy pin 3  -> LOAD    (CD4021 pin 9, P/S, on every chip)
-    Teensy pin 4  -> DATA of the keyboard under test (Q8 of its last chip)
-    Teensy pin 7  -> DATA of the self-test chip on the breadboard
-    Pins 5 and 6 are read too, so a second and third keyboard can be
-    plugged in later without changing anything.
-    3.3V and GND power the keyboard board. NEVER connect the organ's own
-    supply to anything: the Teensy is 3.3 V only.
+  HOW TO LOAD IT
+    Arduino IDE with Teensy support installed.
+      Tools > Board ............ Teensy 4.1
+      Tools > USB Type ......... Serial
+    Upload, then open Tools > Serial Monitor (any baud rate).
 
-  COMMANDS
-    i  survey: how many bits each chain has, idle level, stuck bits
-    d  dump the bits of every chain as they read right now
-    w  walk: press every key once, lowest first, then send w again;
-       prints the key map for rodgers_midi.ino
-    h  help
+  WIRING (the build guide, "Build the tester", has the full layout)
+    Teensy pin 2 ... CLOCK  -> CD4021 pin 10 on every chip
+    Teensy pin 3 ... LOAD   -> CD4021 pin 9 (P/S) on every chip
+    Teensy pin 4 ... DATA of the keyboard under test (Q8, pin 3, of its last chip)
+    Teensy pin 7 ... DATA of the self-test chip on the breadboard
+    Pins 5 and 6 are read too, so more keyboards can be plugged in later.
+    The keyboard board is powered from the Teensy's 3.3V and GND pins.
+    NEVER connect the organ's own power supply: the Teensy is 3.3 V only.
 
-  Everything else is automatic: every press and release is printed as
-  "pin 4  bit 17 (chip 3 input P7)  PRESSED".
+  COMMANDS (type a letter in the Serial Monitor and press Enter)
+    i   survey: chain length, idle level and stuck bits of every chain
+    d   dump: print every bit of every chain as it reads right now
+    w   walk: start, press every key once (lowest first), send w again
+    h   help
+
+  HOW THE BITS ARE NUMBERED
+    Bit 0 is input P8 of the chip whose Q8 reaches the ribbon ("chip 1").
+    Bits 1..7 are its P7..P1. Bit 8 is P8 of the next chip up the chain,
+    and so on. The tester prints both: "bit 17 (chip 3 input P7)".
 */
 
 #include <Arduino.h>
 
-// ---------------- settings ----------------
-const int  PIN_CLK  = 2;
-const int  PIN_LOAD = 3;
-const int  DATA_PINS[] = { 4, 5, 6, 7 };
-const int  NCH = sizeof(DATA_PINS) / sizeof(DATA_PINS[0]);
-const int  MAXBITS = 128;            // bits read per chain (16 chips)
-const bool LOAD_ACTIVE_HIGH = true;  // CD4021: true.  74HC165: false.
-const int  HALF_US = 5;              // half a clock period, microseconds
-const int  DEBOUNCE_SCANS = 3;       // a bit must read the same this many scans
 
-// ---------------- state ----------------
-uint8_t raw[NCH][MAXBITS];     // this scan
-uint8_t state[NCH][MAXBITS];   // debounced
-uint8_t cnt[NCH][MAXBITS];
-uint8_t idle[NCH][MAXBITS];    // level of each bit at the last survey
-int     len[NCH];              // bits in each chain, 0 = nothing seen
+// ==========================================================================
+// SETTINGS
+// ==========================================================================
 
-bool    walking = false;
-int     walkCh = -1;
-int16_t walkMap[MAXBITS];
-int     walkN = 0;
+const int  PIN_CLOCK = 2;
+const int  PIN_LOAD  = 3;
+const int  DATA_PINS[] = { 4, 5, 6, 7 };     // one per chain
 
-// ---------------- shift register ----------------
-void scanInto(uint8_t out[][MAXBITS]) {
-  // CD4021: P/S high copies the 8 contacts into each chip, low lets it shift.
+const bool LOAD_ACTIVE_HIGH = true;    // CD4021: true.  74HC165: false.
+const int  HALF_CLOCK_US    = 5;       // half a clock period: 5 us = 100 kHz
+const int  MAX_BITS         = 128;     // bits read per chain (16 chips)
+const int  DEBOUNCE_SCANS   = 3;       // a bit must read the same this many scans
+
+
+// ==========================================================================
+// STATE
+// ==========================================================================
+
+const int NUM_CHAINS = sizeof(DATA_PINS) / sizeof(DATA_PINS[0]);
+
+uint8_t rawBits[NUM_CHAINS][MAX_BITS];     // this scan, as read
+uint8_t stableBits[NUM_CHAINS][MAX_BITS];  // after debouncing
+uint8_t changeCount[NUM_CHAINS][MAX_BITS]; // scans in a row that differed
+uint8_t idleBits[NUM_CHAINS][MAX_BITS];    // what each bit read at the last survey
+int     chainLength[NUM_CHAINS];           // bits in each chain; 0 = nothing found
+
+// Key walk
+bool    walking   = false;
+int     walkChain = -1;          // the chain of the first key pressed
+int16_t walkMap[MAX_BITS];       // walkMap[key] = bit, lowest key first
+int     walkCount = 0;
+
+
+// ==========================================================================
+// READING THE SHIFT REGISTERS
+// ==========================================================================
+
+// Reads MAX_BITS bits from every chain into out[chain][bit].
+// All chains share CLOCK and LOAD, so they are read at the same time.
+void readChains(uint8_t out[][MAX_BITS]) {
+  // A LOAD pulse copies every key contact into its chip at once.
   digitalWriteFast(PIN_LOAD, LOAD_ACTIVE_HIGH ? HIGH : LOW);
-  delayMicroseconds(HALF_US);
+  delayMicroseconds(HALF_CLOCK_US);
   digitalWriteFast(PIN_LOAD, LOAD_ACTIVE_HIGH ? LOW : HIGH);
-  delayMicroseconds(HALF_US);
-  for (int b = 0; b < MAXBITS; b++) {
-    // The first bit (last chip's P8) is on DATA before any clock.
-    for (int c = 0; c < NCH; c++) out[c][b] = digitalReadFast(DATA_PINS[c]);
-    digitalWriteFast(PIN_CLK, HIGH);
-    delayMicroseconds(HALF_US);
-    digitalWriteFast(PIN_CLK, LOW);
-    delayMicroseconds(HALF_US);
+  delayMicroseconds(HALF_CLOCK_US);
+
+  for (int bit = 0; bit < MAX_BITS; bit++) {
+    // The current bit is already on DATA; read it, then clock in the next one.
+    for (int c = 0; c < NUM_CHAINS; c++) {
+      out[c][bit] = digitalReadFast(DATA_PINS[c]);
+    }
+    digitalWriteFast(PIN_CLOCK, HIGH);
+    delayMicroseconds(HALF_CLOCK_US);
+    digitalWriteFast(PIN_CLOCK, LOW);
+    delayMicroseconds(HALF_CLOCK_US);
   }
 }
 
-// bit 0 is P8 of the chip nearest the ribbon; bit 7 is its P1; bit 8 is P8 of the next chip
-void describeBit(int b) {
-  Serial.printf("bit %3d (chip %d input P%d)", b, b / 8 + 1, 8 - (b % 8));
+// Prints "bit  17 (chip 3 input P7)".
+void printBit(int bit) {
+  Serial.printf("bit %3d (chip %d input P%d)", bit, bit / 8 + 1, 8 - (bit % 8));
 }
 
-// ---------------- survey ----------------
+
+// ==========================================================================
+// SURVEY  (command i)
+// ==========================================================================
+
+// Reads every chain twice with nothing pressed and reports, per chain:
+//   - noise   (the two reads differ: a loose wire)
+//   - length  (where the bits stop changing: the end of the chain)
+//   - whether keys idle HIGH or LOW, and any bit already active
+// The bits it reads become the "idle" pattern that key presses are compared to.
 void survey() {
-  static uint8_t first[NCH][MAXBITS];
-  scanInto(first);
+  static uint8_t firstRead[NUM_CHAINS][MAX_BITS];
+  readChains(firstRead);
   delay(5);
-  scanInto(raw);
+  readChains(rawBits);
+
   Serial.println();
   Serial.println(F("=== SURVEY (release every key and stop first) ==="));
-  for (int c = 0; c < NCH; c++) {
-    int pin = DATA_PINS[c];
-    bool noisy = memcmp(first[c], raw[c], MAXBITS) != 0;
-    uint8_t tail = raw[c][MAXBITS - 1];
-    int end = MAXBITS - 1;
-    while (end >= 0 && raw[c][end] == tail) end--;
-    Serial.printf("pin %d: ", pin);
+
+  for (int c = 0; c < NUM_CHAINS; c++) {
+    Serial.printf("pin %d: ", DATA_PINS[c]);
+    chainLength[c] = 0;
+
+    bool noisy = memcmp(firstRead[c], rawBits[c], MAX_BITS) != 0;
+
+    // After the last chip, the chain shifts in its serial input (usually tied
+    // low), so the bits end in a run of one value. Find where that run starts.
+    uint8_t tailValue = rawBits[c][MAX_BITS - 1];
+    int lastDifferent = MAX_BITS - 1;
+    while (lastDifferent >= 0 && rawBits[c][lastDifferent] == tailValue) lastDifferent--;
+
     if (noisy) {
-      Serial.println(F("bits change between two reads with nothing pressed. Check GND, 3.3V and the LOAD and CLOCK wires."));
-      len[c] = 0;
-    } else if (end < 0) {
-      Serial.printf("every bit reads %d. ", tail);
-      if (tail == 0) Serial.println(F("Nothing connected, or the board is not powered, or the keys idle low (then hold the TOP key and send i again)."));
-      else Serial.println(F("Board idles high but no end of chain was found: the chain is longer than 128 bits or its serial input is tied high."));
-      len[c] = 0;
+      Serial.println(F("bits change between two reads with nothing pressed. "
+                       "Check the GND, 3.3V, LOAD and CLOCK wires."));
+    } else if (lastDifferent < 0 && tailValue == 0) {
+      Serial.println(F("every bit reads 0. Nothing connected, the board is not powered, "
+                       "or the keys idle low (then hold the TOP key and send i again)."));
+    } else if (lastDifferent < 0) {
+      Serial.println(F("every bit reads 1. The chain is longer than 128 bits, "
+                       "or its serial input is tied high."));
     } else {
-      len[c] = ((end + 1) + 7) / 8 * 8;
-      int ones = 0;
-      for (int b = 0; b < len[c]; b++) ones += raw[c][b];
-      bool idleHigh = ones * 2 >= len[c];
-      Serial.printf("%d bits = %d chips. Keys idle %s, so a pressed key reads %d (activeLow = %s). After the chain the bits read %d.\n",
-                    len[c], len[c] / 8, idleHigh ? "HIGH" : "LOW", idleHigh ? 0 : 1,
-                    idleHigh ? "true" : "false", tail);
-      for (int b = 0; b < len[c]; b++)
-        if (raw[c][b] != (idleHigh ? 1 : 0)) {
-          Serial.print(F("        already active: "));
-          describeBit(b);
-          Serial.println(F("  (held key, latched stop or stuck contact)"));
-        }
+      chainLength[c] = (lastDifferent + 1 + 7) / 8 * 8;   // round up to whole chips
+      reportChain(c, tailValue);
     }
-    memcpy(idle[c], raw[c], MAXBITS);
-    memcpy(state[c], raw[c], MAXBITS);
-    memset(cnt[c], 0, MAXBITS);
+
+    memcpy(idleBits[c],   rawBits[c], MAX_BITS);
+    memcpy(stableBits[c], rawBits[c], MAX_BITS);
+    memset(changeCount[c], 0, MAX_BITS);
   }
   Serial.println(F("Press keys now. Every change is printed. Send h for help."));
 }
 
-void dump() {
-  scanInto(raw);
-  Serial.println();
-  for (int c = 0; c < NCH; c++) {
-    int n = len[c] ? len[c] : 32;
-    Serial.printf("pin %d:", DATA_PINS[c]);
-    for (int b = 0; b < n; b++) {
-      if (b % 8 == 0) Serial.print(' ');
-      Serial.print(raw[c][b]);
+// Second half of the survey for a chain that was found.
+void reportChain(int c, uint8_t tailValue) {
+  int len = chainLength[c];
+  int ones = 0;
+  for (int bit = 0; bit < len; bit++) ones += rawBits[c][bit];
+  bool idleHigh = ones * 2 >= len;     // most keys are up, so the majority is "idle"
+
+  Serial.printf("%d bits = %d chips. Keys idle %s, so a pressed key reads %d "
+                "(activeLow = %s). After the chain the bits read %d.\n",
+                len, len / 8, idleHigh ? "HIGH" : "LOW", idleHigh ? 0 : 1,
+                idleHigh ? "true" : "false", tailValue);
+
+  for (int bit = 0; bit < len; bit++) {
+    if (rawBits[c][bit] != (idleHigh ? 1 : 0)) {
+      Serial.print(F("        already active: "));
+      printBit(bit);
+      Serial.println(F("  (held key, latched stop or stuck contact)"));
     }
-    Serial.println(len[c] ? "" : "   (first 32 bits; no chain found)");
   }
 }
 
-// ---------------- walk ----------------
+
+// ==========================================================================
+// DUMP  (command d)
+// ==========================================================================
+
+void dump() {
+  readChains(rawBits);
+  Serial.println();
+  for (int c = 0; c < NUM_CHAINS; c++) {
+    int count = chainLength[c] ? chainLength[c] : 32;
+    Serial.printf("pin %d:", DATA_PINS[c]);
+    for (int bit = 0; bit < count; bit++) {
+      if (bit % 8 == 0) Serial.print(' ');   // a space between chips
+      Serial.print(rawBits[c][bit]);
+    }
+    Serial.println(chainLength[c] ? "" : "   (first 32 bits; no chain found)");
+  }
+}
+
+
+// ==========================================================================
+// KEY WALK  (command w)
+// ==========================================================================
+
 void walkStart() {
-  walking = true; walkCh = -1; walkN = 0;
+  walking = true;
+  walkChain = -1;
+  walkCount = 0;
   Serial.println();
   Serial.println(F("=== WALK === Press every key once, LOWEST key first, one at a time."));
   Serial.println(F("Send w again after the top key."));
 }
 
+// Called for every press during a walk: records the bit of each new key.
+void walkRecord(int c, int bit) {
+  if (walkChain < 0) walkChain = c;        // the first key decides the chain
+  if (c != walkChain) {
+    Serial.println(F("   (other chain: ignored during the walk)"));
+    return;
+  }
+  for (int k = 0; k < walkCount; k++) {
+    if (walkMap[k] == bit) {
+      Serial.println(F("   (already recorded)"));
+      return;
+    }
+  }
+  if (walkCount < MAX_BITS) {
+    walkMap[walkCount++] = bit;
+    Serial.printf("   key %d -> bit %d\n", walkCount, bit);
+  }
+}
+
+// Ends the walk and prints the map in the form rodgers_midi.ino uses.
 void walkEnd() {
   walking = false;
   Serial.println();
-  if (walkCh < 0 || walkN == 0) { Serial.println(F("No keys recorded.")); return; }
-  int pin = DATA_PINS[walkCh];
-  Serial.printf("=== MAP: %d keys on pin %d ===\n", walkN, pin);
-  bool linear = walkN > 1;
-  int step = walkN > 1 ? walkMap[1] - walkMap[0] : 1;
-  if (step != 1 && step != -1) linear = false;
-  for (int k = 1; k < walkN && linear; k++) if (walkMap[k] - walkMap[k - 1] != step) linear = false;
-  if (linear) {
+  if (walkChain < 0 || walkCount == 0) {
+    Serial.println(F("No keys recorded."));
+    return;
+  }
+  int pin = DATA_PINS[walkChain];
+  Serial.printf("=== MAP: %d keys on pin %d ===\n", walkCount, pin);
+
+  // Are the keys in a simple order (each key one bit up, or one bit down)?
+  int  step = walkCount > 1 ? walkMap[1] - walkMap[0] : 1;
+  bool inOrder = (step == 1 || step == -1);
+  for (int k = 1; k < walkCount && inOrder; k++) {
+    if (walkMap[k] - walkMap[k - 1] != step) inOrder = false;
+  }
+
+  if (inOrder) {
     Serial.printf("The keys are in order: firstBit = %d, step = %d.\n", walkMap[0], step);
-    Serial.printf("In rodgers_midi.ino set this division's line to:  ..., %d keys, ..., %d, %d, nullptr},\n",
-                  walkN, walkMap[0], step);
+    Serial.printf("In rodgers_midi.ino, give this division:  keys %d, firstBit %d, step %d, map nullptr\n",
+                  walkCount, walkMap[0], step);
   } else {
     Serial.println(F("The keys are not in a simple order. Paste this array into rodgers_midi.ino"));
-    Serial.println(F("and put its name in the division's last field:"));
+    Serial.println(F("and put its name in the division's map field:"));
   }
-  Serial.printf("const int16_t MAP_PIN%d[%d] = {", pin, walkN);
-  for (int k = 0; k < walkN; k++) {
+  Serial.printf("const int16_t MAP_PIN%d[%d] = {", pin, walkCount);
+  for (int k = 0; k < walkCount; k++) {
     if (k % 16 == 0) Serial.print("\n  ");
     Serial.print(walkMap[k]);
-    if (k < walkN - 1) Serial.print(", ");
+    if (k < walkCount - 1) Serial.print(", ");
   }
   Serial.println("\n};");
 }
 
-void onChange(int c, int b, bool active) {
+
+// ==========================================================================
+// KEY EVENTS
+// ==========================================================================
+
+// Called once per debounced change. active = the bit differs from its idle level.
+void onChange(int c, int bit, bool active) {
   Serial.printf("pin %d  ", DATA_PINS[c]);
-  describeBit(b);
+  printBit(bit);
   Serial.println(active ? "  PRESSED" : "  released");
-  if (!walking || !active) return;
-  if (walkCh < 0) walkCh = c;
-  if (c != walkCh) { Serial.println(F("   (other chain: ignored during the walk)")); return; }
-  for (int k = 0; k < walkN; k++) if (walkMap[k] == b) { Serial.println(F("   (already recorded)")); return; }
-  if (walkN < MAXBITS) {
-    walkMap[walkN++] = b;
-    Serial.printf("   key %d -> bit %d\n", walkN, b);
+  if (walking && active) walkRecord(c, bit);
+}
+
+// Compares this scan with the debounced state and reports changes that last
+// DEBOUNCE_SCANS scans in a row (contact bounce lasts a millisecond or two).
+void checkForChanges() {
+  for (int c = 0; c < NUM_CHAINS; c++) {
+    for (int bit = 0; bit < chainLength[c]; bit++) {
+      if (rawBits[c][bit] == stableBits[c][bit]) {
+        changeCount[c][bit] = 0;
+        continue;
+      }
+      if (++changeCount[c][bit] < DEBOUNCE_SCANS) continue;
+      stableBits[c][bit]  = rawBits[c][bit];
+      changeCount[c][bit] = 0;
+      onChange(c, bit, stableBits[c][bit] != idleBits[c][bit]);
+    }
   }
 }
 
-void help() {
+
+// ==========================================================================
+// SERIAL COMMANDS
+// ==========================================================================
+
+void printHelp() {
   Serial.println();
   Serial.println(F("i = survey   d = dump bits   w = start/finish a key walk   h = help"));
-  Serial.printf("CLOCK pin %d, LOAD pin %d (%s), DATA pins", PIN_CLK, PIN_LOAD, LOAD_ACTIVE_HIGH ? "active high, CD4021" : "active low, 74HC165");
-  for (int c = 0; c < NCH; c++) Serial.printf(" %d", DATA_PINS[c]);
+  Serial.printf("CLOCK pin %d, LOAD pin %d (%s), DATA pins", PIN_CLOCK, PIN_LOAD,
+                LOAD_ACTIVE_HIGH ? "active high, CD4021" : "active low, 74HC165");
+  for (int c = 0; c < NUM_CHAINS; c++) Serial.printf(" %d", DATA_PINS[c]);
   Serial.println();
 }
 
-// ---------------- main ----------------
+void handleSerial() {
+  while (Serial.available()) {
+    switch (Serial.read()) {
+      case 'i': survey(); break;
+      case 'd': dump(); break;
+      case 'w': walking ? walkEnd() : walkStart(); break;
+      case 'h':
+      case '?': printHelp(); break;
+      default:  break;          // ignore Enter and anything else
+    }
+  }
+}
+
+
+// ==========================================================================
+// SETUP AND LOOP
+// ==========================================================================
+
 void setup() {
-  pinMode(PIN_CLK, OUTPUT);
+  pinMode(PIN_CLOCK, OUTPUT);
   pinMode(PIN_LOAD, OUTPUT);
-  digitalWriteFast(PIN_CLK, LOW);
+  digitalWriteFast(PIN_CLOCK, LOW);
   digitalWriteFast(PIN_LOAD, LOAD_ACTIVE_HIGH ? LOW : HIGH);
-  for (int c = 0; c < NCH; c++) pinMode(DATA_PINS[c], INPUT_PULLDOWN);  // an empty input reads 0
+
+  // Pull-downs: a DATA pin with nothing plugged in reads 0 instead of noise.
+  for (int c = 0; c < NUM_CHAINS; c++) pinMode(DATA_PINS[c], INPUT_PULLDOWN);
+
   Serial.begin(115200);
-  while (!Serial && millis() < 4000) {}
+  while (!Serial && millis() < 4000) {}     // wait up to 4 s for the Serial Monitor
+
   Serial.println(F("rodgers_tester ready."));
-  help();
+  printHelp();
   survey();
 }
 
 void loop() {
-  while (Serial.available()) {
-    char ch = Serial.read();
-    if (ch == 'i') survey();
-    else if (ch == 'd') dump();
-    else if (ch == 'w') { if (walking) walkEnd(); else walkStart(); }
-    else if (ch == 'h' || ch == '?') help();
-  }
-
-  scanInto(raw);
-  for (int c = 0; c < NCH; c++) {
-    if (!len[c]) continue;
-    for (int b = 0; b < len[c]; b++) {
-      if (raw[c][b] == state[c][b]) { cnt[c][b] = 0; continue; }
-      if (++cnt[c][b] < DEBOUNCE_SCANS) continue;
-      state[c][b] = raw[c][b];
-      cnt[c][b] = 0;
-      onChange(c, b, state[c][b] != idle[c][b]);
-    }
-  }
+  handleSerial();
+  readChains(rawBits);
+  checkForChanges();
   delay(1);
 }
 </script>
 <script type="text/plain" id="src-midi" data-file="rodgers_midi/rodgers_midi.ino">
 /*
-  rodgers_midi.ino  -  Rodgers 770 conversion, Teensy 4.1
-  ------------------------------------------------------------------
-  USB-MIDI encoder for a console whose keyboards, pedal (and possibly
-  stops) are read by chains of CD4021 shift registers on the original
-  key-contact boards. One Teensy reads every chain at once and sends
-  note on/off over USB. No MIDI shield, no MIDI-to-USB adapter.
+  ==========================================================================
+  rodgers_midi.ino
+  USB-MIDI encoder for a Rodgers console with CD4021 keyboard boards
+  ==========================================================================
 
-  Arduino IDE + Teensyduino:  Board: Teensy 4.1,  USB Type: Serial + MIDI.
-  Shows up as a MIDI device named "Rodgers 770" (see name.c, keep it in
-  the same folder as this file).
+  WHAT IT DOES
+    The keyboards (and pedal) of the console are read by chains of CD4021
+    shift registers on their original key-contact boards. One Teensy reads
+    every chain at once, about once a millisecond, and sends a MIDI note on
+    or note off over USB whenever a key goes down or up. Optional: two
+    expression shoes (potentiometers) sent as MIDI controllers.
 
-  WIRING (see the build guide, "Build the encoder board"):
-    pin 2 CLOCK (through 220 ohm) and pin 3 LOAD (through 220 ohm) go to
-    every keyboard. DATA: Great pin 4, Swell pin 5, Pedal pin 6, spare
-    chain (stops, pistons) pin 7. Expression wipers: A0 (pin 14), A1 (pin 15).
+  HOW TO LOAD IT
+    Keep name.c in the same folder as this file (the folder must be named
+    rodgers_midi). Arduino IDE with Teensy support installed:
+      Tools > Board ............ Teensy 4.1
+      Tools > USB Type ......... Serial + MIDI
+    After upload the Teensy shows up as a MIDI device named "Rodgers 770".
 
-  SET UP (once, with rodgers_tester.ino):
-    1. Run the tester's survey (i) with each keyboard plugged in: it prints
-       the chain length and activeLow for each DATA pin. Put them below.
-    2. Run its walk (w) on each keyboard: it prints firstBit and step, or a
-       map array. Put them in that division's line below.
+  WIRING (the build guide, "Build the encoder board", has the full layout)
+    Teensy pin 2 ... CLOCK, through a 220 ohm resistor, to every keyboard
+    Teensy pin 3 ... LOAD,  through a 220 ohm resistor, to every keyboard
+    Teensy pin 4 ... DATA from the Great
+    Teensy pin 5 ... DATA from the Swell
+    Teensy pin 6 ... DATA from the Pedal
+    Teensy pin 7 ... DATA from a spare chain (stops, pistons), if any
+    Teensy A0 / A1 . expression shoe wipers (pins 14 and 15)
 
-  SERIAL (any baud, Serial Monitor):  d = toggle printing of events, h = help
+  SETTING IT UP (once, with rodgers_tester.ino)
+    1. Run the tester's survey (i) with each keyboard plugged in. For each
+       DATA pin it prints the chain length and activeLow. Put them in
+       CHAINS and DIVISIONS below.
+    2. Run the tester's walk (w) on each keyboard. It prints firstBit and
+       step, or a map array. Put them in that keyboard's DIVISIONS line.
+
+  SERIAL MONITOR (optional, any baud)
+    d   print every note and controller as it is sent (on/off)
+    h   help: shows the settings in use
 */
 
 #include <Arduino.h>
 
-// ---------------- shift-register wiring ----------------
-const int  PIN_CLK  = 2;
-const int  PIN_LOAD = 3;
+
+// ==========================================================================
+// SETTINGS: SHIFT-REGISTER WIRING
+// ==========================================================================
+
+const int  PIN_CLOCK = 2;
+const int  PIN_LOAD  = 3;
 const bool LOAD_ACTIVE_HIGH = true;   // CD4021: true.  74HC165: false.
-const int  HALF_US = 5;               // half a clock period; 5 us = 100 kHz, safe on long ribbons
+const int  HALF_CLOCK_US    = 5;      // half a clock period: 5 us = 100 kHz, safe on long ribbons
 
-// One entry per DATA wire: Teensy pin, and how many bits to read (8 per chip, 0 = unused).
-struct Chain { int pin; int bits; };
-Chain CHAINS[] = {
-  { 4, 64 },   // chain 0: Great  (8 chips)
-  { 5, 64 },   // chain 1: Swell  (8 chips)
-  { 6, 32 },   // chain 2: Pedal  (4 chips)  <- set from the tester's survey
-  { 7,  0 },   // chain 3: spare (stops / pistons), 0 = not read
+// One line per DATA wire: the Teensy pin, and how many bits to read
+// (8 per chip; 0 = not connected, not read). The tester's survey gives the bits.
+struct Chain {
+  int pin;
+  int bits;
 };
-const int NCHAIN = sizeof(CHAINS) / sizeof(CHAINS[0]);
-const int MAXBITS = 128;
 
-// ---------------- divisions ----------------
-// Key k of a division (k = 0 for the lowest key) is bit  firstBit + k * step
-// of its chain, or  map[k]  when map is not nullptr.
+Chain CHAINS[] = {
+  //  pin  bits
+  {   4,   64 },   // chain 0: Great  (8 chips)
+  {   5,   64 },   // chain 1: Swell  (8 chips)
+  {   6,   32 },   // chain 2: Pedal  (4 chips: check with the tester)
+  {   7,    0 },   // chain 3: spare, for stops or pistons
+};
+
+
+// ==========================================================================
+// SETTINGS: DIVISIONS (keyboards, pedal, stops)
+// ==========================================================================
+
+// Which bit belongs to which key. For key k (k = 0 is the lowest key):
+//   if map is nullptr:  bit = firstBit + k * step      (step is +1 or -1)
+//   otherwise:          bit = map[k]
 // activeLow = true when the tester's survey says "Keys idle HIGH".
 struct Division {
   const char    *name;
-  int            chain;      // index into CHAINS
-  uint8_t        channel;    // MIDI channel 1-16
-  uint8_t        firstNote;  // MIDI note of the lowest key (36 = C2)
-  int            keys;
+  int            chain;       // which line of CHAINS
+  uint8_t        channel;     // MIDI channel, 1-16
+  uint8_t        firstNote;   // MIDI note of the lowest key (36 = C2)
+  int            keys;        // number of keys
   bool           activeLow;
   int            firstBit;
-  int            step;       // +1 or -1
+  int            step;
   const int16_t *map;
 };
 
-// Paste map arrays from the tester's walk here when the keys are not in order, e.g.
-// const int16_t MAP_PIN4[61] = { 63, 62, ... };
+// When the walk says the keys are not in order, paste its array here and put
+// its name in the map field, for example:
+//   const int16_t MAP_PIN4[61] = { 63, 62, 61, ... };
 
-Division DIVS[] = {
-  // name     chain ch  note keys activeLow firstBit step map
-  { "Great",  0,    1,  36,  61,  true,     0,       1,   nullptr },
-  { "Swell",  1,    2,  36,  61,  true,     0,       1,   nullptr },
-  { "Pedal",  2,    3,  36,  32,  true,     0,       1,   nullptr },
-  // Stops and pistons, if they arrive on a CD4021 chain on pin 7 (set CHAINS[3].bits too):
-  // { "Stops", 3,    4,   0,  32,  true,     0,       1,   nullptr },
+Division DIVISIONS[] = {
+  //  name      chain  channel  firstNote  keys  activeLow  firstBit  step  map
+  { "Great",    0,     1,       36,        61,   true,      0,        1,    nullptr },
+  { "Swell",    1,     2,       36,        61,   true,      0,        1,    nullptr },
+  { "Pedal",    2,     3,       36,        32,   true,      0,        1,    nullptr },
+  // Stops and pistons, if they arrive on a CD4021 chain on pin 7
+  // (also set CHAINS line 3 to the number of bits):
+  // { "Stops",  3,     4,        0,        32,   true,      0,        1,    nullptr },
 };
-const int NDIV = sizeof(DIVS) / sizeof(DIVS[0]);
-const int MAXKEYS = 128;
-const uint8_t VELOCITY = 100;
-const int DEBOUNCE_SCANS = 3;         // about 3 ms
 
-// ---------------- expression shoes ----------------
-const int     EXPR_USED = 0;          // set to 1 or 2 once the shoes are wired as potentiometers
-const int     EXPR_PIN[2]    = { A0, A1 };
-const uint8_t EXPR_CC[2]     = { 7, 11 };    // CC 7 and CC 11; learn them in Hauptwerk
-const bool    EXPR_INVERT[2] = { false, false };  // true if the shoe reads 127 at the heel
-const uint8_t EXPR_CHANNEL   = 5;
+const uint8_t NOTE_VELOCITY  = 100;
+const int     DEBOUNCE_SCANS = 3;     // a key must read the same 3 scans (about 3 ms)
 
-// ---------------- state ----------------
-uint8_t bits[NCHAIN][MAXBITS];
-bool    down[NDIV][MAXKEYS];
-uint8_t cnt[NDIV][MAXKEYS];
-int     exprLast[2] = { -1, -1 };
-float   exprSmooth[2] = { 0, 0 };
-bool    debugPrint = false;
-int     maxBits = 0;
 
-void scan() {
+// ==========================================================================
+// SETTINGS: EXPRESSION SHOES
+// ==========================================================================
+
+// Set EXPRESSION_COUNT to 1 or 2 once the shoes are wired as potentiometers
+// (wiper to A0 / A1, ends to 3.3V and GND). Each shoe sends a MIDI controller.
+const int     EXPRESSION_COUNT   = 0;
+const int     EXPRESSION_PIN[2]  = { A0, A1 };
+const uint8_t EXPRESSION_CC[2]   = { 7, 11 };          // controller numbers
+const bool    EXPRESSION_FLIP[2] = { false, false };   // true if it reads 127 at the heel
+const uint8_t EXPRESSION_CHANNEL = 5;
+
+
+// ==========================================================================
+// STATE
+// ==========================================================================
+
+const int NUM_CHAINS    = sizeof(CHAINS) / sizeof(CHAINS[0]);
+const int NUM_DIVISIONS = sizeof(DIVISIONS) / sizeof(DIVISIONS[0]);
+const int MAX_BITS = 128;       // longest chain supported (16 chips)
+const int MAX_KEYS = 128;       // most keys in one division
+
+uint8_t chainBits[NUM_CHAINS][MAX_BITS];      // the last scan, as read
+bool    keyDown[NUM_DIVISIONS][MAX_KEYS];     // debounced: is the key down?
+uint8_t changeCount[NUM_DIVISIONS][MAX_KEYS]; // scans in a row that disagreed
+int     bitsToRead = 0;                       // the longest chain
+
+float   expressionSmooth[2] = { 0, 0 };
+int     expressionSent[2]   = { -1, -1 };     // last value sent; -1 = none yet
+
+bool    printEvents = false;
+
+
+// ==========================================================================
+// READING THE SHIFT REGISTERS
+// ==========================================================================
+
+// Reads every chain into chainBits[chain][bit]. All chains share CLOCK and
+// LOAD, so one pass reads them all; it takes about 0.65 ms for 64 bits.
+void readChains() {
+  // A LOAD pulse copies every key contact into its chip at once.
   digitalWriteFast(PIN_LOAD, LOAD_ACTIVE_HIGH ? HIGH : LOW);
-  delayMicroseconds(HALF_US);
+  delayMicroseconds(HALF_CLOCK_US);
   digitalWriteFast(PIN_LOAD, LOAD_ACTIVE_HIGH ? LOW : HIGH);
-  delayMicroseconds(HALF_US);
-  for (int b = 0; b < maxBits; b++) {
-    for (int c = 0; c < NCHAIN; c++)
-      if (b < CHAINS[c].bits) bits[c][b] = digitalReadFast(CHAINS[c].pin);
-    digitalWriteFast(PIN_CLK, HIGH);
-    delayMicroseconds(HALF_US);
-    digitalWriteFast(PIN_CLK, LOW);
-    delayMicroseconds(HALF_US);
+  delayMicroseconds(HALF_CLOCK_US);
+
+  for (int bit = 0; bit < bitsToRead; bit++) {
+    // The current bit is already on DATA; read it, then clock in the next one.
+    for (int c = 0; c < NUM_CHAINS; c++) {
+      if (bit < CHAINS[c].bits) chainBits[c][bit] = digitalReadFast(CHAINS[c].pin);
+    }
+    digitalWriteFast(PIN_CLOCK, HIGH);
+    delayMicroseconds(HALF_CLOCK_US);
+    digitalWriteFast(PIN_CLOCK, LOW);
+    delayMicroseconds(HALF_CLOCK_US);
   }
 }
 
-int bitFor(const Division &d, int k) {
+
+// ==========================================================================
+// KEYS -> MIDI NOTES
+// ==========================================================================
+
+// The chain bit that holds key k of a division.
+int bitForKey(const Division &d, int k) {
   return d.map ? d.map[k] : d.firstBit + k * d.step;
 }
 
-void checkKeys() {
-  bool sent = false;
-  for (int i = 0; i < NDIV; i++) {
-    const Division &d = DIVS[i];
-    const Chain &ch = CHAINS[d.chain];
-    for (int k = 0; k < d.keys && k < MAXKEYS; k++) {
-      int b = bitFor(d, k);
-      if (b < 0 || b >= ch.bits) continue;
-      bool now = d.activeLow ? bits[d.chain][b] == 0 : bits[d.chain][b] == 1;
-      if (now == down[i][k]) { cnt[i][k] = 0; continue; }
-      if (++cnt[i][k] < DEBOUNCE_SCANS) continue;
-      cnt[i][k] = 0;
-      down[i][k] = now;
+// Sends a note on or off for every key whose state has changed and stayed
+// changed for DEBOUNCE_SCANS scans in a row.
+void sendKeyChanges() {
+  bool sentSomething = false;
+
+  for (int i = 0; i < NUM_DIVISIONS; i++) {
+    const Division &d = DIVISIONS[i];
+    const Chain &chain = CHAINS[d.chain];
+
+    for (int k = 0; k < d.keys && k < MAX_KEYS; k++) {
+      int bit = bitForKey(d, k);
+      if (bit < 0 || bit >= chain.bits) continue;        // key not on this chain
+
+      uint8_t level = chainBits[d.chain][bit];
+      bool down = d.activeLow ? (level == 0) : (level == 1);
+
+      if (down == keyDown[i][k]) {                         // no change
+        changeCount[i][k] = 0;
+        continue;
+      }
+      if (++changeCount[i][k] < DEBOUNCE_SCANS) continue;  // not settled yet
+
+      changeCount[i][k] = 0;
+      keyDown[i][k] = down;
       uint8_t note = d.firstNote + k;
-      if (now) usbMIDI.sendNoteOn(note, VELOCITY, d.channel);
-      else     usbMIDI.sendNoteOff(note, 0, d.channel);
-      sent = true;
-      if (debugPrint) Serial.printf("%s key %d (note %d, bit %d) %s\n", d.name, k + 1, note, b, now ? "on" : "off");
+      if (down) usbMIDI.sendNoteOn(note, NOTE_VELOCITY, d.channel);
+      else      usbMIDI.sendNoteOff(note, 0, d.channel);
+      sentSomething = true;
+
+      if (printEvents) {
+        Serial.printf("%s key %d (note %d, bit %d) %s\n",
+                      d.name, k + 1, note, bit, down ? "on" : "off");
+      }
     }
   }
-  if (sent) usbMIDI.send_now();
+  if (sentSomething) usbMIDI.send_now();   // don't wait for the USB buffer to fill
 }
 
-void checkExpression() {
-  for (int e = 0; e < EXPR_USED; e++) {
-    exprSmooth[e] += (analogRead(EXPR_PIN[e]) - exprSmooth[e]) * 0.2f;
-    int v = (int)exprSmooth[e] >> 3;             // 10-bit reading -> 0..127
-    if (EXPR_INVERT[e]) v = 127 - v;
-    if (exprLast[e] < 0 || abs(v - exprLast[e]) >= 2 || (v != exprLast[e] && (v == 0 || v == 127))) {
-      exprLast[e] = v;
-      usbMIDI.sendControlChange(EXPR_CC[e], v, EXPR_CHANNEL);
-      usbMIDI.send_now();
-      if (debugPrint) Serial.printf("expression %d: CC %d = %d\n", e + 1, EXPR_CC[e], v);
-    }
+
+// ==========================================================================
+// EXPRESSION SHOES -> MIDI CONTROLLERS
+// ==========================================================================
+
+// Smooths each pot reading and sends a controller when it moves by 2 or more
+// (or reaches either end), so a resting shoe sends nothing.
+void sendExpressionChanges() {
+  for (int e = 0; e < EXPRESSION_COUNT; e++) {
+    expressionSmooth[e] += (analogRead(EXPRESSION_PIN[e]) - expressionSmooth[e]) * 0.2f;
+
+    int value = (int)expressionSmooth[e] >> 3;      // 10-bit reading -> 0..127
+    if (EXPRESSION_FLIP[e]) value = 127 - value;
+
+    bool first   = expressionSent[e] < 0;
+    bool moved   = abs(value - expressionSent[e]) >= 2;
+    bool hitEnd  = value != expressionSent[e] && (value == 0 || value == 127);
+    if (!(first || moved || hitEnd)) continue;
+
+    expressionSent[e] = value;
+    usbMIDI.sendControlChange(EXPRESSION_CC[e], value, EXPRESSION_CHANNEL);
+    usbMIDI.send_now();
+    if (printEvents) Serial.printf("expression %d: CC %d = %d\n", e + 1, EXPRESSION_CC[e], value);
   }
 }
 
-void help() {
+
+// ==========================================================================
+// SERIAL COMMANDS
+// ==========================================================================
+
+void printHelp() {
   Serial.println(F("rodgers_midi: d = print events on/off, h = help"));
-  for (int i = 0; i < NDIV; i++)
-    Serial.printf("  %-6s pin %d, MIDI ch %d, notes %d-%d\n", DIVS[i].name, CHAINS[DIVS[i].chain].pin,
-                  DIVS[i].channel, DIVS[i].firstNote, DIVS[i].firstNote + DIVS[i].keys - 1);
+  for (int i = 0; i < NUM_DIVISIONS; i++) {
+    const Division &d = DIVISIONS[i];
+    Serial.printf("  %-6s DATA pin %d, MIDI channel %d, notes %d-%d\n",
+                  d.name, CHAINS[d.chain].pin, d.channel, d.firstNote, d.firstNote + d.keys - 1);
+  }
 }
+
+void handleSerial() {
+  while (Serial.available()) {
+    switch (Serial.read()) {
+      case 'd':
+        printEvents = !printEvents;
+        Serial.println(printEvents ? "printing events" : "quiet");
+        break;
+      case 'h':
+      case '?':
+        printHelp();
+        break;
+      default:
+        break;            // ignore Enter and anything else
+    }
+  }
+}
+
+
+// ==========================================================================
+// SETUP AND LOOP
+// ==========================================================================
 
 void setup() {
-  pinMode(PIN_CLK, OUTPUT);
+  pinMode(PIN_CLOCK, OUTPUT);
   pinMode(PIN_LOAD, OUTPUT);
-  digitalWriteFast(PIN_CLK, LOW);
+  digitalWriteFast(PIN_CLOCK, LOW);
   digitalWriteFast(PIN_LOAD, LOAD_ACTIVE_HIGH ? LOW : HIGH);
-  for (int c = 0; c < NCHAIN; c++) {
-    pinMode(CHAINS[c].pin, INPUT_PULLDOWN);
-    if (CHAINS[c].bits > MAXBITS) CHAINS[c].bits = MAXBITS;
-    if (CHAINS[c].bits > maxBits) maxBits = CHAINS[c].bits;
+
+  for (int c = 0; c < NUM_CHAINS; c++) {
+    pinMode(CHAINS[c].pin, INPUT_PULLDOWN);      // an unplugged chain reads 0
+    if (CHAINS[c].bits > MAX_BITS) CHAINS[c].bits = MAX_BITS;
+    if (CHAINS[c].bits > bitsToRead) bitsToRead = CHAINS[c].bits;
   }
+
   analogReadResolution(10);
   analogReadAveraging(8);
-  for (int e = 0; e < EXPR_USED; e++) exprSmooth[e] = analogRead(EXPR_PIN[e]);
+  for (int e = 0; e < EXPRESSION_COUNT; e++) expressionSmooth[e] = analogRead(EXPRESSION_PIN[e]);
+
   Serial.begin(115200);
 }
 
 void loop() {
-  static elapsedMicros since;
-  while (usbMIDI.read()) {}           // ignore incoming MIDI
-  while (Serial.available()) {
-    char c = Serial.read();
-    if (c == 'd') { debugPrint = !debugPrint; Serial.println(debugPrint ? "printing events" : "quiet"); }
-    else if (c == 'h' || c == '?') help();
-  }
-  if (since < 1000) return;           // scan once a millisecond
-  since = 0;
-  scan();
-  checkKeys();
-  checkExpression();
+  static elapsedMicros sinceScan;
+
+  while (usbMIDI.read()) {}      // incoming MIDI is not used; read it so it doesn't pile up
+  handleSerial();
+
+  if (sinceScan < 1000) return;  // scan once a millisecond
+  sinceScan = 0;
+
+  readChains();
+  sendKeyChanges();
+  sendExpressionChanges();
 }
 </script>
 <script type="text/plain" id="src-name" data-file="rodgers_midi/name.c">
-// Names the Teensy's USB MIDI device "Rodgers 770" (shown in Hauptwerk's MIDI port list).
-// Keep this file in the same folder as rodgers_midi.ino.
+/*
+  name.c - part of rodgers_midi (keep it in the same folder as rodgers_midi.ino)
+
+  Gives the Teensy's USB MIDI device the name "Rodgers 770", which is what
+  Hauptwerk shows in its list of MIDI ports. To change the name, edit the
+  letters in MIDI_NAME and set MIDI_NAME_LEN to the number of letters.
+*/
+
 #include "usb_names.h"
 
 #define MIDI_NAME     {'R','o','d','g','e','r','s',' ','7','7','0'}
@@ -1216,6 +1483,79 @@ function chips(bd,groups){const el=document.querySelector(`.chips[data-board="${
     const f=btn.dataset.f,svg=document.querySelector('#svg'+bd+' svg');if(!svg)return;svg.classList.toggle('dim',!!f);
     svg.querySelectorAll('.wire').forEach(w=>w.classList.toggle('off',!!f&&w.dataset.g!==f))}}
 
+// ---------- schematic renderer ----------
+// A Teensy block on the left, one vertical line per net, and each part's pins
+// joined to their nets by horizontal lines. Dots mark connections.
+const NET={v3:'var(--w-red)',gnd:'var(--ink)',clk:'var(--w-grey)',load:'var(--w-brown)',d4:'var(--w-orange)',d5:'var(--w-orange)',
+  d6:'var(--w-orange)',d7:'var(--w-orange)',a0:'var(--w-purple)',a1:'var(--w-purple)'};
+const NETNAME={v3:'3V3',gnd:'GND',clk:'CLOCK',load:'LOAD',d4:'DATA pin 4',d5:'DATA pin 5',d6:'DATA pin 6',d7:'DATA pin 7',a0:'A0',a1:'A1'};
+function schematic(sp){
+  const G=26,BX0=290,bx={};sp.buses.forEach((b,i)=>bx[b]=BX0+i*G);
+  const PX=BX0+sp.buses.length*G+24,PW=180,NX=PX+PW+18,TOP=110;
+  const links=[];let body='',wires='';
+  const ln=(x1,y1,x2,y2,c,w=2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
+  const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="3.6" fill="${c}"/>`;
+  const res=(x,y,len,c)=>{const a=x+len*.2,b=x+len*.8,st=(b-a)/6;let d=`M${x} ${y} H${a}`;for(let i=0;i<6;i++)d+=` L${a+st*(i+.5)} ${y+(i%2?5:-5)}`;return `<path d="${d} L${b} ${y} H${x+len}" fill="none" stroke="${c}" stroke-width="1.6"/>`};
+  // Teensy
+  const TS=30,rows=sp.teensy,yOf={};
+  body+=`<rect x="40" y="${TOP}" width="120" height="${rows.length*TS+34}" rx="4" class="scb"/><text x="100" y="${TOP+20}" class="sch" text-anchor="middle">Teensy 4.1</text>`;
+  rows.forEach((r,i)=>{const y=TOP+44+i*TS,c=NET[r.bus];yOf[r.bus]=y;
+    body+=`<text x="152" y="${y+4}" class="scl" text-anchor="end">${r.label}</text>`;
+    if(r.res){wires+=ln(160,y,176,y,c)+res(176,y,56,c)+ln(232,y,bx[r.bus],y,c);body+=`<text x="204" y="${y-10}" class="scn" text-anchor="middle">${r.res}</text>`}
+    else wires+=ln(160,y,bx[r.bus],y,c);
+    links.push({bus:r.bus,y})});
+  if(sp.cap){const x=258,y1=yOf.v3,y2=yOf.gnd,m=(y1+y2)/2;
+    wires+=ln(x,y1,x,m-3,NET.v3,1.6)+ln(x-8,m-3,x+8,m-3,'var(--ink)',2)+ln(x-8,m+3,x+8,m+3,'var(--ink)',2)+ln(x,m+3,x,y2,'var(--ink)',1.6)+dot(x,y1,NET.v3)+dot(x,y2,NET.gnd);
+    body+=`<text x="${x-12}" y="${m+4}" class="scn" text-anchor="end">${sp.cap}</text>`}
+  // parts
+  let y=TOP;
+  for(const p of sp.parts){const RS=p.rowH||24,h=p.rows.length*RS+36;
+    body+=`<rect x="${PX}" y="${y}" width="${PW}" height="${h}" rx="4" class="scb"/><text x="${PX+10}" y="${y+20}" class="sch">${p.name}</text>`;
+    if(p.side)body+=`<text x="${NX}" y="${y+20}" class="scn" style="font-style:italic">${p.side}</text>`;
+    p.rows.forEach((r,i)=>{const ry=y+40+i*RS;
+      body+=`<text x="${PX+10}" y="${ry+4}" class="scl">${r.label}</text>`;
+      if(r.bus){wires+=ln(bx[r.bus],ry,PX,ry,NET[r.bus]);links.push({bus:r.bus,y:ry})}
+      if(r.note)body+=`<text x="${NX}" y="${ry+4}" class="scn">${r.note}</text>`;
+      if(r.pull){const n=PX+PW+20,k='var(--ink)';
+        wires+=ln(PX+PW,ry,n,ry,k,1.6)+ln(n,ry-9,n,ry+9,k,1.6)+dot(n,ry,k);
+        wires+=ln(n,ry-9,n+8,ry-9,k,1.6)+res(n+8,ry-9,48,NET.v3);body+=`<text x="${n+62}" y="${ry-5}" class="scn">10 kΩ to 3V3</text>`;
+        wires+=ln(n,ry+9,n+14,ry+9,k,1.6)+`<circle cx="${n+17}" cy="${ry+9}" r="2.6" fill="none" stroke="${k}"/>`+ln(n+19,ry+8,n+38,ry+1,k,1.6)+`<circle cx="${n+41}" cy="${ry+9}" r="2.6" fill="none" stroke="${k}"/>`+ln(n+44,ry+9,n+56,ry+9,k,1.6);
+        body+=`<text x="${n+62}" y="${ry+13}" class="scn">${r.pull} to GND (touch jumper)</text>`}
+    });
+    y+=h+20}
+  // nets
+  for(const b of sp.buses){const ys=links.filter(l=>l.bus===b).map(l=>l.y);if(!ys.length)continue;const lo=Math.min(...ys),hi=Math.max(...ys),x=bx[b],c=NET[b];
+    wires+=ln(x,lo,x,hi,c);for(const yy of ys)if(yy!==lo&&yy!==hi)wires+=dot(x,yy,c);
+    body+=`<text x="${x+4}" y="${TOP-8}" class="scn" transform="rotate(-90 ${x+4} ${TOP-8})" style="fill:${c==='var(--ink)'?'var(--muted)':c}">${NETNAME[b]}</text>`}
+  const W=NX+330,H=Math.max(y,TOP+rows.length*TS+60)+10;
+  return `<svg class="sc" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${sp.label}">${wires}${body}</svg>`;
+}
+// The keyboard-socket part of a schematic: one row per traced ribbon wire.
+function socketPart(name,div,dataBus){const p=PINS[div],rows=[];
+  const add=(k,bus,note)=>{const v=p[k];if(v>=1&&v<=16)rows.push({label:`wire ${v} · ${SHORT[k]}`,bus,note})};
+  add('vdd','v3','→ CD4021 pin 16 (VDD), every chip');
+  add('gnd','gnd','→ CD4021 pin 8 (VSS), every chip');
+  add('clk','clk','→ CD4021 pin 10 (CLOCK), every chip');
+  add('load','load','→ CD4021 pin 9 (P/S), every chip');
+  add('data',dataBus,'← CD4021 pin 3 (Q8) of the last chip');
+  add('ser','gnd','→ CD4021 pin 11 (SER) of the first chip');
+  if(p.bus)add('bus',p.busTo==='3V3'?'v3':'gnd','→ key busbar');
+  return{name,side:'On the keyboard board:',rows}}
+function specT(div){return{label:'Tester schematic',buses:['v3','gnd','clk','load','d4','d7'],cap:'100 nF',
+  teensy:[{label:'3.3V',bus:'v3'},{label:'GND',bus:'gnd'},{label:'2 CLOCK',bus:'clk'},{label:'3 LOAD',bus:'load'},{label:'4 DATA',bus:'d4'},{label:'7 DATA',bus:'d7'}],
+  parts:[{name:'U1 · CD4021 self-test',rowH:34,side:'100 nF across pins 16 and 8 (rails)',rows:[
+    {label:'16 VDD',bus:'v3'},{label:'8 VSS',bus:'gnd'},{label:'11 SER',bus:'gnd'},{label:'10 CLOCK',bus:'clk'},{label:'9 P/S',bus:'load'},{label:'3 Q8',bus:'d7'},
+    ...[[7,1],[6,2],[5,3],[4,4],[13,5],[14,6],[15,7],[1,8]].map(([pin,k])=>({label:`${pin} P${k}`,pull:'K'+k}))]},
+    socketPart(`J1 · ${DIVN[div]} ribbon (2104)`,div,'d4')]}}
+function specE(){return{label:'Encoder board schematic',buses:['v3','gnd','clk','load','d4','d5','d6','d7','a0','a1'],cap:'C1 100 nF',
+  teensy:[{label:'3.3V',bus:'v3'},{label:'GND',bus:'gnd'},{label:'2 CLOCK',bus:'clk',res:'R1 220 Ω'},{label:'3 LOAD',bus:'load',res:'R2 220 Ω'},
+    {label:'4 DATA',bus:'d4'},{label:'5 DATA',bus:'d5'},{label:'6 DATA',bus:'d6'},{label:'7 DATA',bus:'d7'},{label:'14 A0',bus:'a0'},{label:'15 A1',bus:'a1'}],
+  parts:[socketPart('J1 · Great (2104)',0,'d4'),socketPart('J2 · Swell (2104)',1,'d5'),socketPart('J3 · Pedal (2104)',2,'d6'),
+    {name:'J4 · expansion header',side:'Optional stops / pistons chain:',rows:[{label:'3V3',bus:'v3'},{label:'GND',bus:'gnd'},{label:'CLK',bus:'clk'},{label:'LOAD',bus:'load'},{label:'DATA',bus:'d7',note:'← Q8 of that chain\'s last chip'}]},
+    {name:'J5 · expression',side:'Shoe potentiometers:',rows:[{label:'E1 W',bus:'a0',note:'shoe 1 wiper · C2 100 nF to GND'},{label:'GND',bus:'gnd',note:'− end of both shoes'},{label:'E2 W',bus:'a1',note:'shoe 2 wiper · C3 100 nF to GND'},{label:'3V3',bus:'v3',note:'+ end of both shoes'}]}]}}
+document.querySelectorAll('.views').forEach(v=>v.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  v.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));v.classList.toggle('sch',b.dataset.v==='s')}));
+
 // ---------- render ----------
 const st=document.getElementById('pinStatus'),sel=document.getElementById('testDiv');
 function render(){
@@ -1228,6 +1568,8 @@ function render(){
     const T=buildT(+sel.value),E=buildE();
     document.getElementById('svgT').innerHTML=draw('T',T,{label:'Tester breadboard layout'});
     document.getElementById('svgE').innerHTML=draw('E',E,{label:'Encoder board layout'});
+    document.getElementById('schT').innerHTML=schematic(specT(+sel.value));
+    document.getElementById('schE').innerHTML=schematic(specE());
     wireTable(document.getElementById('wiresT'),T.W,'T');
     wireTable(document.getElementById('wiresE'),E.W,'E');
   }catch(err){st.className='status err';st.textContent='Cannot draw with these numbers: '+err.message}
