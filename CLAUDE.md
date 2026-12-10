@@ -30,7 +30,7 @@ DIY Teensy 4.1 USB-MIDI encoder for an LD-34 organ console (three Fatar manuals,
 - Pin 1 confirmed 2026-12-09: both new cables and both 2104 breakouts have pin 1 at row 1 side e, pin 2 across the gap on side f. The odd/even swap seen on plug B during discovery came from crossed tester jumpers (wire 1 on Teensy pin 22, wire 2 on 23, …), not the keyboard; both Fatar plugs have the same layout. Teensy pin numbers in the map were always correct.
 - Pedalboard probed 2026-12-09: 8×4 diode matrix with anodes on the 8 row wires (probe W1–W8), cathodes on 4 column wires (W16–W19) — wire as drawn on the shared T bus. Top-manual pistons probed: plain switches, 15 pistons + 1 common (W10), no diodes → 74HC165 chain.
 - Lower manual has 16 pistons, 13 toe studs (from photo: Gen 6–10, SW to GT, GT to PD, SW to PD, Piano Damper, Ped 1–4; not probed). Stop tabs are not wired (user decision). Pistons + toe studs = 44 inputs → 6× 74HC165 (48, 4 spare).
-- Unverified: lower-manual piston and toe-stud wiring, exact toe-stud count, the 10-pin piston harness pinout.
+- Unverified: lower-manual piston and toe-stud wiring, exact toe-stud count.
 - The 74HC165 chain is 6 chips (U1–U6, 48 inputs, 4 spare); board C has them at rows 3, 12, 21, 30, 39, 48.
 
 ## Tooling

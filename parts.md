@@ -11,7 +11,7 @@
 | 4 | Pre-made 16-pin (2×8) 2.54 mm IDC ribbon cable, female socket both ends, about 1 m, 1.27 mm ribbon, 28 AWG preferred, grey with red stripe | Cut each in half: 2 keyboard cables per cable (3 for the build + 1 spare). The IDC end plugs onto the Adafruit 2104. Avoid 30 AWG if possible (may not crimp reliably in Micro-MaTch). |
 | 1-2 | Solderless breadboard, 830 pt | Teensy and each breakout straddle the centre gap, so use two boards side by side. |
 | 2 packs | [Adafruit 1957](https://www.adafruit.com/product/1957) male-male jumper wires, 20 x 6" | 32 wires from the breakouts to the Teensy pins (40 supplied). |
-| 1 | Multimeter with continuity beep | Needed for the 10-pin piston harness anyway. |
+| 1 | Multimeter with continuity beep | Handy for checking piston and toe-stud wiring. |
 
 The Fatar ribbon plugs are Micro-MaTch (zigzag 1.27 mm), which do not fit 2.54 mm headers. Make new cables instead of modifying the originals: cut a pre-made 2×8 IDC cable in half and crimp a Micro-MaTch plug on each cut end (cut square with sharp scissors), red stripe to pin 1 on both ends. Wire n = pin n on both connector types, so the discovery map is unchanged. Crimp with a bench vise between two wood blocks. Keep the original cables as spares.
 

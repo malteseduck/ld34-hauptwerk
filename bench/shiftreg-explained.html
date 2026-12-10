@@ -114,7 +114,7 @@ th{font-size:14px;color:var(--mut);font-weight:500}
   </div>
   <div class="seg" role="group" aria-label="Drawing style"><button data-v="d" aria-pressed="true">Diagram</button><button data-v="b" aria-pressed="false">Breadboard</button></div>
   <figure>
-    <div class="wide v-d"><svg id="ov" viewBox="0 0 1120 466" role="img" aria-label="Pistons wired through a 10-pin plug to board C, where four 74HC165 chips pass their readings along a chain to Teensy pin 38; LOAD and CLK go from the Teensy to every chip."></svg></div>
+    <div class="wide v-d"><svg id="ov" viewBox="0 0 1120 466" role="img" aria-label="Pistons wired through their harness plug to board C, where four 74HC165 chips pass their readings along a chain to Teensy pin 38; LOAD and CLK go from the Teensy to every chip."></svg></div>
     <div class="wide v-b" id="bbAll"></div>
     <figcaption><span class="v-b">Board C hole by hole, the same layout as the <a href="../build-guide.html#boardC">build guide</a>. Hold the board with row 1 on your left and column a nearest you. The five holes a–e of one row are a single copper strip, and so are f–j, so parts in the same half-row are joined. The printed red and blue lines are the + and − rails. Wires running off the edge go to the Teensy. The same holes work on a solderless 830-point breadboard for bench testing. Hover a wire to see what it joins.</span><span class="v-d">The whole path, left to right: Teensy, board C with chips U1 to U4, the harness plug, the pistons. Eight pistons are drawn going to U4; U1, U2 and U3 each take eight more the same way. Simplified: every chip also needs 3.3 V, GND and a capacitor, and the real leg numbers are in "The chip, leg by leg" below. On a narrow screen, scroll sideways.</span></figcaption>
   </figure>
@@ -214,7 +214,7 @@ th{font-size:14px;color:var(--mut);font-weight:500}
     <li>Unused inputs keep their pull-up and read 1 forever. Never leave an input with no pull-up.</li>
     <li>More than 32 switches: add U5 at the far end. U5 leg 9 goes to U4 leg 10 (take U4's leg 10 off ground), U5 leg 10 goes to GND, and LOAD, CLK and power are wired like the others. The test sketch counts the chips at start-up.</li>
   </ul>
-  <div class="note"><p><b>Still unknown: the 10-pin harness pinout.</b> Unplug it from the old organ electronics first, and never connect it to the organ's own power. With a multimeter on continuity (beep): the pin that beeps against the most pins while you press pistons is the common. Then hold one probe on the common, press one piston at a time, and find which pin beeps. The <code>bench/probe</code> sketch does this automatically. With one common, a 10-pin plug carries at most 9 switches, so the stops and toe studs probably arrive on other connectors.</p></div>
+  <div class="note"><p><b>Still to probe: the Great pistons and the toe studs.</b> Unplug each harness from the old organ electronics first, and never connect it to the organ's own power. The <code>bench/probe</code> sketch finds the common wire and which wire each piston uses; a multimeter on continuity does the same by hand (the common beeps against a piston's wire while that piston is held).</p></div>
 </div></section>
 
 <section class="band"><div class="in">
@@ -263,7 +263,7 @@ for(let k=0;k<8;k++){const ly=150+(k+.5)*18.75;s+=P(`M701 ${ly}H770L806 ${yc(k)}
 s+=P('M806 368H780V404','k')+D(780,404,'k');
 s+='<rect x="806" y="62" width="30" height="356" rx="4" class="conn"/>';
 for(let k=0;k<8;k++)s+=`<circle cx="821" cy="${yc(k)}" r="4" class="pin"/>`;
-s+='<circle cx="821" cy="368" r="4" class="pin"/><circle cx="821" cy="398" r="4" class="pinh"/>'+T(821,452,'10-pin plug','','middle');
+s+='<circle cx="821" cy="368" r="4" class="pin"/><circle cx="821" cy="398" r="4" class="pinh"/>'+T(821,452,'harness plug','','middle');
 s+='<rect x="880" y="36" width="220" height="388" rx="12" class="panel"/>'+T(990,58,'Pistons, rear view','t-iv','middle');
 for(let k=0;k<8;k++)s+=`<rect x="988" y="${yc(k)-9}" width="36" height="18" rx="3" class="swb"/>`;
 for(let k=0;k<8;k++)s+=L(836,yc(k),996,yc(k),'s')+L(1016,yc(k),1036,yc(k),'k');
