@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LD-34 Temporary Breadboard Hookup</title>
+<meta name="claude:search" content="Hole-by-hole guide for a temporary solderless-breadboard hookup of two Fatar organ manuals and a 32-note diode-matrix pedalboard to a removable Teensy 4.1 USB-MIDI encoder, using the final pin map.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#eef1f3; --sheet:#ffffff; --ink:#18222c; --muted:#56636f; --rule:#d3dae0;
+  --accent:#a2561b; --warn:#b3261e; --warnbg:#fbeceb;
+  --bb:#f4f1ea; --bbedge:#cfc8b8; --hole:#3b3a36; --strip:#d9d2c2;
+  --body:#2c3542; --bodyink:#eef2f5; --leg:#e5c07b; --casing:rgba(18,24,30,.55);
+  --w-blue:#2d6fd8; --w-yellow:#d9b20f; --w-green:#2c9d4d; --w-orange:#f08a24; --w-brown:#8b5a2b; --w-red:#d93a2b;
+  --f-head:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#0f1418; --sheet:#161d23; --ink:#e4e9ee; --muted:#9aa6b1; --rule:#2b353e;
+  --accent:#e39b5f; --warn:#ff8a80; --warnbg:#3a1d1b;
+  --bb:#262a2e; --bbedge:#3a4046; --hole:#0b0d0f; --strip:#30363c;
+  --body:#3b4653; --bodyink:#f2f4f6; --casing:rgba(230,236,242,.45); color-scheme:dark}}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);margin:0;padding:32px max(16px,env(safe-area-inset-left,0px)) 64px}
+main{max-width:1180px;margin:0 auto;display:grid;gap:52px}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2.1rem} h2{font-size:1.45rem} h3{font-size:1.1rem}
+.eyebrow{font:500 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+header p{max-width:70ch;margin:10px 0 0;color:var(--muted)}
+section{display:grid;gap:16px;min-width:0}
+section>p,.prose{max-width:70ch;margin:0}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;padding:10px}
+.sheet svg{display:block;max-width:none}
+.hint{font-size:.85rem;color:var(--muted);margin:0}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.mono,code{font-family:var(--f-mono);font-size:.86em}
+td.mono{white-space:nowrap}
+tr.done td{color:var(--muted)} tr.done td.mono{text-decoration:line-through}
+.sw{display:inline-block;width:22px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle;box-shadow:0 0 0 1px var(--casing)}
+ul,ol{margin:0;padding-left:1.3em;max-width:70ch;display:grid;gap:7px}
+.flag{border:1px solid var(--warn);background:var(--warnbg);border-radius:10px;padding:12px 16px;max-width:76ch}
+.flag strong{color:var(--warn)}
+.note{border-left:3px solid var(--accent);padding:2px 0 2px 14px;max-width:72ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 .8rem var(--f-mono);border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chips button i{display:inline-block;width:14px;height:6px;border-radius:3px}
+.chips button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--sheet)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+.steps{counter-reset:s;list-style:none;padding:0;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;gap:8px}
+.steps li::before{content:counter(s);font:600 .9rem var(--f-mono);color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:1.8em;height:1.8em;display:grid;place-items:center}
+pre{font:.85rem/1.5 var(--f-mono);background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;overflow-x:auto;margin:0;max-width:76ch}
+.row{display:flex;gap:10px}
+.btn{font:500 .85rem var(--f-body);border-radius:8px;padding:6px 12px;cursor:pointer;border:1px solid var(--rule);background:transparent;color:var(--ink)}
+
+/* drawing */
+svg text{fill:var(--ink)}
+.bb{fill:var(--bb);stroke:var(--bbedge);stroke-width:2}
+.hl{fill:var(--hole)}
+.stripl{stroke:var(--strip);stroke-width:9;stroke-linecap:round}
+.railp{stroke:var(--w-red);stroke-width:1.5;opacity:.6}
+.railn{stroke:var(--w-blue);stroke-width:1.5;opacity:.6}
+.lbl{font:500 9px var(--f-mono);fill:var(--muted)}
+.lblb{font:600 10px var(--f-mono);fill:var(--muted)}
+.body{fill:var(--body);opacity:.93}
+.bodyt{fill:var(--bodyink);font:500 8px var(--f-mono)}
+.bodyn{fill:var(--bodyink);font:600 12px var(--f-head)}
+.legc{fill:var(--leg)}
+.sock{fill:#20242a;opacity:.9}
+.conn{fill:#ecebe6;stroke:#8f8a7c;stroke-width:1}
+.connt{font:500 8px var(--f-mono);fill:#3a3a3a}
+.wire path.c{fill:none;stroke:var(--casing);stroke-width:4.6;stroke-linecap:round}
+.wire path.w{fill:none;stroke-width:2.8;stroke-linecap:round}
+.wire circle{stroke:var(--casing);stroke-width:1}
+.wire{transition:opacity .15s}
+.wire:hover path.w{stroke-width:4.5}
+.dim .wire.off{opacity:.08}
+@media (prefers-reduced-motion:reduce){.wire{transition:none}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="eyebrow">LD-34 · temporary hookup · rev A · 10 Dec 2026</p>
+  <h1>Two manuals and the pedalboard on one breadboard</h1>
+  <p>A no-solder hookup that lets you play the Great, the Swell and the pedals in Hauptwerk now. It uses the final pin map, so the firmware and every Teensy pin number carry straight over to the real build. Nothing is wired onto the Teensy itself: it sits in the breadboard and every jumper goes into a breadboard hole beside its pin, so you can lift it out and drop it back in.</p>
+</header>
+
+<section id="overview">
+  <h2>What goes where</h2>
+  <ul>
+    <li><strong>Breadboard:</strong> one full-size solderless breadboard (830 holes, 63 rows, columns a–j). The power rails are not used; leave them empty.</li>
+    <li><strong>Teensy 4.1</strong> (header pins soldered, long pins down) in rows 1–24, pins in columns <code>c</code> and <code>g</code>, USB end hanging off row 1.</li>
+    <li><strong>Four Adafruit 2104 sockets</strong> straddle the centre gap, one per keyboard plug: Man I bass at rows 26–33, Man I treble 36–43, Man II bass 46–53, Man II treble 56–63. Each new keyboard cable's IDC socket plugs on top.</li>
+    <li><strong>Pedalboard</strong> harness (white connector 1051): 12 jumpers straight from the connector to the breadboard.</li>
+    <li><strong>60 jumpers</strong> in all: 40 for the strobe bus (blue and orange), 16 for the manuals' BR lines (yellow and green), 4 for the pedal columns (brown). The longest run is about 15 cm, from the Teensy to the far socket.</li>
+    <li>No power, no ground, no resistors. USB powers the Teensy and its internal pull-ups do the rest.</li>
+  </ul>
+  <div class="tw"><table>
+    <thead><tr><th>Division</th><th>Console</th><th>Cables</th><th>MIDI channel</th></tr></thead>
+    <tbody>
+      <tr><td>Man I</td><td>Great (bottom manual)</td><td>bass plug → J1 socket rows 26–33, treble → J2 rows 36–43</td><td class="mono">1</td></tr>
+      <tr><td>Man II</td><td>Swell (top manual)</td><td>bass plug → J1 socket rows 46–53, treble → J2 rows 56–63</td><td class="mono">2</td></tr>
+      <tr><td>Pedal</td><td>32-note pedalboard</td><td>connector 1051, 12 jumpers</td><td class="mono">4</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Great = Man I and Swell = Man II is a choice, not a wiring fact: swap the two manuals' cables and only their MIDI channels swap.</p>
+</section>
+
+<section id="drawing">
+  <h2>The breadboard, hole by hole</h2>
+  <p>Seen from above with row 1 on the left. Hover a wire for its two ends; use the buttons to show one group at a time. Every Teensy wire goes into column <code>b</code> (left edge) or <code>h</code> (right edge); every socket wire goes into column <code>a</code> (BR) or <code>i</code>/<code>j</code> (strobes). Those holes are clear of the Teensy and the sockets.</p>
+  <div class="chips" id="chips" role="group" aria-label="Show wires">
+    <button aria-pressed="true" data-g="all"><i style="background:var(--ink)"></i>All</button>
+    <button aria-pressed="false" data-g="T"><i style="background:var(--w-blue)"></i>Strobe bus T0–T7</button>
+    <button aria-pressed="false" data-g="m1"><i style="background:var(--w-yellow)"></i>Man I BR</button>
+    <button aria-pressed="false" data-g="m2"><i style="background:var(--w-green)"></i>Man II BR</button>
+    <button aria-pressed="false" data-g="ped"><i style="background:var(--w-orange)"></i>Pedalboard</button>
+  </div>
+  <div class="sheet"><svg id="bbsvg" role="img" aria-labelledby="bbt"><title id="bbt">Breadboard layout: Teensy 4.1 in rows 1 to 24, four IDC sockets in rows 26 to 63, pedal connector below, with all 60 jumpers</title></svg></div>
+  <p class="hint">Not to scale along the jumpers: route them any way you like, only the two holes matter. The drawing assumes each 2104 is plugged with its pin-1 triangle toward row 1 and pin 1 in column e, as beep-checked on 9 December.</p>
+</section>
+
+<section id="build">
+  <h2>Setting it up</h2>
+  <ol class="steps">
+    <li><span><strong>Mark the board.</strong> Put a dot of marker or a bit of tape at row 1 and at columns <code>c</code> and <code>g</code>. That is where the Teensy goes back every time.</span></li>
+    <li><span><strong>Teensy in.</strong> USB end off the row-1 end of the board, the GND/0–12 edge in column <code>c</code> rows 1–24, the VIN/23–14 edge in column <code>g</code>. Press it down evenly. Left free: columns a–b beside the left pins, h–j beside the right pins.</span></li>
+    <li><span><strong>Sockets in.</strong> Four 2104s across the centre gap, legs in e and f, pin-1 triangle toward row 1: first leg row 26, 36, 46 and 56. The two empty rows between sockets leave room for the cable plugs' ends.</span></li>
+    <li><span><strong>Strobe bus</strong> (40 jumpers, table below). T0 first: Teensy row 2 b → row 33 i; row 33 j → row 43 i; row 43 j → row 53 i; row 53 j → row 63 i; pedal wire into row 63 j. Then T1 to T7 the same way, one row further toward row 1 each time on the sockets. Tick each off.</span></li>
+    <li><span><strong>BR lines</strong> (16 jumpers): from column <code>a</code> beside socket pins 1, 5, 9, 13 to the Teensy pins in the table. Socket pins 3, 7, 11, 15 (the MK contacts) stay empty.</span></li>
+    <li><span><strong>Pedalboard</strong> (12 jumpers): the left eight wires of connector 1051 (positions 1–8) to the row-63-end socket's strobe holes, the right four (positions 16–19) to Teensy pins 36, 39, 40, 41. Push the jumpers into the connector the same way as for the probe. If its contacts turn out to be pins, use female-to-male jumpers.</span></li>
+    <li><span><strong>Keyboard cables:</strong> IDC sockets onto the 2104s, red stripe at the triangle (pin 1). Great bass → rows 26–33, Great treble → 36–43, Swell bass → 46–53, Swell treble → 56–63. Micro-MaTch ends onto the Fatar boards with the stripe at their pin 1.</span></li>
+    <li><span><strong>Firmware:</strong> flash <code>bench/matrix_test</code> with USB type Serial + MIDI (commands below), then plug in USB. Hauptwerk sees a MIDI input called "Teensy MIDI": Great on channel 1, Swell on 2, pedals on 4. Each manual is C2 (note 36) to C7.</span></li>
+  </ol>
+<pre>arduino-cli compile --fqbn teensy:avr:teensy41:usb=serialmidi bench/matrix_test
+arduino-cli upload  --fqbn teensy:avr:teensy41:usb=serialmidi -p &lt;port&gt; bench/matrix_test</pre>
+  <div class="flag"><p style="margin:0"><strong>Pedal note order.</strong> The pedalboard's rows and columns have not been mapped to pedals yet, so the 32 pedals will each send their own note, but not in keyboard order (low C will not be note 36). Hauptwerk needs them in order. That needs a pedal order table in the firmware (the planned learn mode); the wiring here does not change for it.</p></div>
+  <div class="flag"><p style="margin:0"><strong>3.3 V only.</strong> Nothing in this setup needs power. Keep the breadboard rails empty and never let a 5 V wire near any Teensy pin. Leave Teensy pin 13 (the LED pin) unconnected.</p></div>
+</section>
+
+<section id="remove">
+  <h2>Taking the Teensy out (and putting it back)</h2>
+  <ul>
+    <li>Unplug USB. Lift the Teensy straight up, rocking gently end to end, a little at a time, so the pins do not bend. No jumper is on the Teensy, so the whole hookup stays as it is.</li>
+    <li>To put it back: USB end at row 1, pins in columns <code>c</code> and <code>g</code>, rows 1–24 (your marks). One row off shifts every signal by a pin, so check row 1 before pressing down.</li>
+    <li>The real build uses the same pin numbers and the same firmware, and its board A has female headers in the same columns c and g, rows 1–24. The Teensy moves over as it is.</li>
+  </ul>
+</section>
+
+<section id="list">
+  <h2>Wire list</h2>
+  <p>Ticks are saved in this browser. "Row 33 i" means breadboard row 33, column i.</p>
+  <div class="row"><button class="btn" id="clr">Clear all ticks</button></div>
+  <div class="tw"><table id="wl"><thead><tr><th></th><th>Wire</th><th>Signal</th><th>From</th><th>To</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="pins">
+  <h2>Teensy pins used</h2>
+  <div class="tw"><table id="pt"><thead><tr><th>Teensy pin</th><th>Breadboard row</th><th>Wire hole</th><th>Signal</th></tr></thead><tbody></tbody></table></div>
+  <p class="hint">All other pins stay unconnected now. 28–35 are Man III, 13/37/38 the piston shift registers and 14–16 the expression shoes in the full build.</p>
+</section>
+
+</main>
+
+<script>
+// ---------- geometry ----------
+const P=18, X0=76, COLS='abcdefghij';
+const COLY={a:96,b:114,c:132,d:150,e:168,f:222,g:240,h:258,i:276,j:294};
+const X=r=>X0+(r-1)*P;
+const hole=(r,c)=>({x:X(r),y:COLY[c]});
+
+// Teensy 4.1 top view, USB at row 1. Left edge (column c): GND, 0-12, 3.3V, 24-32. Right edge (column g): VIN, GND, 3.3V, 23-13, GND, 41-33.
+const LEFT=['GND',...Array.from({length:13},(_,i)=>i),'3.3V',...Array.from({length:9},(_,i)=>24+i)];
+const RIGHT=['VIN','GND','3.3V',...Array.from({length:11},(_,i)=>23-i),'GND',...Array.from({length:9},(_,i)=>41-i)];
+function tpin(p){let r=LEFT.indexOf(p);if(r>=0)return{r:r+1,c:'b',edge:'c'};r=RIGHT.indexOf(p);return{r:r+1,c:'h',edge:'g'}}
+
+// Sockets: pin 2k-1 at row r+k-1 col e, pin 2k at col f. T(k) = pin 16-2k, BR group q of the half = pin 13-4q.
+const SOCK=[{n:'Man I bass (J1)',s:'Great bass',r:26,m:0,h:0},{n:'Man I treble (J2)',s:'Great treble',r:36,m:0,h:1},
+            {n:'Man II bass (J1)',s:'Swell bass',r:46,m:1,h:0},{n:'Man II treble (J2)',s:'Swell treble',r:56,m:1,h:1}];
+const BRP=[[8,9,10,11,12,17,18,19],[20,21,22,23,24,25,26,27]];
+const PED_COL=[36,39,40,41];
+const tRow=(s,k)=>s.r+7-k;
+const brPin=q=>13-4*q, brRow=(s,q)=>s.r+(brPin(q)-1)/2;
+
+// ---------- wires ----------
+const W=[]; let n=0;
+const col={T:'var(--w-blue)',m1:'var(--w-yellow)',m2:'var(--w-green)',pr:'var(--w-orange)',pc:'var(--w-brown)'};
+const tl=p=>{const t=tpin(p);return{r:t.r,c:t.c,txt:`Teensy ${p} · row ${t.r} ${t.c}`}};
+const sl=(s,r,c,pin)=>({r,c,txt:`${s.n} pin ${pin} · row ${r} ${c}`});
+// Pedal connector positions drawn under rows 44..62
+const PEDX=pos=>X(43)+(pos-1)*P;
+for(let k=0;k<8;k++){
+  W.push({id:'T'+k+'a',g:'T',col:col.T,sig:'T'+k,a:tl(k),b:sl(SOCK[0],tRow(SOCK[0],k),'i',16-2*k)});
+  for(let i=0;i<3;i++)W.push({id:'T'+k+String.fromCharCode(98+i),g:'T',col:col.T,sig:'T'+k,
+    a:sl(SOCK[i],tRow(SOCK[i],k),'j',16-2*k),b:sl(SOCK[i+1],tRow(SOCK[i+1],k),'i',16-2*k)});
+}
+for(const s of SOCK)for(let q=0;q<4;q++){const g=s.h*4+q,p=BRP[s.m][g];
+  W.push({id:`BR${s.m}${g}`,g:s.m?'m2':'m1',col:s.m?col.m2:col.m1,sig:`${s.m?'Man II':'Man I'} BR${g}`,a:sl(s,brRow(s,q),'a',brPin(q)),b:tl(p)})}
+for(let k=0;k<8;k++){const s=SOCK[3];
+  W.push({id:'PR'+k,g:'ped',col:col.pr,sig:`Pedal row R${k+1} → T${k}`,a:{ped:k+1,txt:`Connector 1051 position ${k+1}`},b:sl(s,tRow(s,k),'j',16-2*k)})}
+for(let c=0;c<4;c++)W.push({id:'PC'+c,g:'ped',col:col.pc,sig:`Pedal column C${c+1}`,a:{ped:16+c,txt:`Connector 1051 position ${16+c}`},b:tl(PED_COL[c])});
+
+// ---------- draw ----------
+const svg=document.getElementById('bbsvg');
+const Wd=X(63)+60, Hd=480; svg.setAttribute('viewBox',`0 0 ${Wd} ${Hd}`);svg.setAttribute('width',Wd);svg.setAttribute('height',Hd);
+let s='';
+s+=`<rect x="${X(1)-34}" y="28" width="${X(63)-X(1)+60}" height="300" rx="8" class="bb"/>`;
+// rails (unused)
+for(const[y,c]of[[44,'railp'],[60,'railn'],[312,'railp'],[328,'railn']])s+=`<line x1="${X(1)-20}" y1="${y}" x2="${X(63)+12}" y2="${y}" class="${c}"/>`;
+s+=`<text x="${X(63)+16}" y="56" class="lbl">rails</text><text x="${X(63)+16}" y="70" class="lbl">unused</text>`;
+// strips and holes
+for(let r=1;r<=63;r++){
+  s+=`<line x1="${X(r)}" y1="${COLY.a}" x2="${X(r)}" y2="${COLY.e}" class="stripl"/><line x1="${X(r)}" y1="${COLY.f}" x2="${X(r)}" y2="${COLY.j}" class="stripl"/>`;
+  for(const c of COLS)s+=`<rect x="${X(r)-2.5}" y="${COLY[c]-2.5}" width="5" height="5" rx="1" class="hl"/>`;
+  if(r==1||r%5==0)s+=`<text x="${X(r)}" y="${COLY.a-10}" class="lbl" text-anchor="middle">${r}</text><text x="${X(r)}" y="${COLY.j+16}" class="lbl" text-anchor="middle">${r}</text>`;
+}
+for(const c of COLS)s+=`<text x="${X(1)-22}" y="${COLY[c]+3}" class="lblb" text-anchor="middle">${c}</text>`;
+// Teensy body
+const ty0=COLY.c-9, ty1=COLY.g+9;
+s+=`<rect x="${X(1)-40}" y="${(ty0+ty1)/2-16}" width="34" height="32" rx="3" fill="#9aa4ad"/><text x="${X(1)-38}" y="${(ty0+ty1)/2+30}" class="lbl">USB</text>`;
+s+=`<rect x="${X(1)-11}" y="${ty0}" width="${X(24)-X(1)+22}" height="${ty1-ty0}" rx="5" class="body"/>`;
+s+=`<text x="${(X(1)+X(24))/2}" y="${(COLY.e+COLY.f)/2-2}" class="bodyn" text-anchor="middle">Teensy 4.1</text><text x="${(X(1)+X(24))/2}" y="${(COLY.e+COLY.f)/2+12}" class="bodyt" text-anchor="middle">top view · USB off row 1 · pins in c and g</text>`;
+for(let r=1;r<=24;r++){
+  s+=`<circle cx="${X(r)}" cy="${COLY.c}" r="3.2" class="legc"/><circle cx="${X(r)}" cy="${COLY.g}" r="3.2" class="legc"/>`;
+  s+=`<text x="${X(r)}" y="${COLY.c+15}" class="bodyt" text-anchor="middle">${LEFT[r-1]}</text><text x="${X(r)}" y="${COLY.g-9}" class="bodyt" text-anchor="middle">${RIGHT[r-1]}</text>`;
+}
+// sockets
+for(const so of SOCK){
+  const x0=X(so.r)-10,x1=X(so.r+7)+10;
+  s+=`<rect x="${x0}" y="${COLY.e-9}" width="${x1-x0}" height="${COLY.f-COLY.e+18}" rx="3" class="sock"/>`;
+  s+=`<path d="M${X(so.r)-8} ${COLY.e-7} l6 0 l-6 6z" fill="#e5c07b"/>`;
+  for(let k=1;k<=8;k++){const r=so.r+k-1;
+    s+=`<circle cx="${X(r)}" cy="${COLY.e}" r="3" class="legc"/><circle cx="${X(r)}" cy="${COLY.f}" r="3" class="legc"/>`;
+    const odd=2*k-1, ev=2*k, q=(13-odd)/4;
+    const ol=Number.isInteger(q)&&q>=0?'BR'+(so.h*4+q):'MK';
+    s+=`<text x="${X(r)}" y="${COLY.e+14}" class="bodyt" text-anchor="middle">${odd}</text><text x="${X(r)}" y="${COLY.f-8}" class="bodyt" text-anchor="middle">${ev}</text>`;
+    s+=`<text x="${X(r)}" y="${COLY.e-13}" class="lbl" text-anchor="middle" style="font-size:7.5px">${ol}</text><text x="${X(r)}" y="${COLY.f+19}" class="lbl" text-anchor="middle" style="font-size:7.5px">T${8-k}</text>`;
+  }
+  s+=`<text x="${(x0+x1)/2}" y="346" class="lblb" text-anchor="middle">${so.n}</text><text x="${(x0+x1)/2}" y="360" class="lbl" text-anchor="middle">${so.s} · rows ${so.r}–${so.r+7}</text>`;
+}
+// pedal connector
+const cy=420;
+s+=`<rect x="${PEDX(1)-11}" y="${cy-12}" width="${PEDX(19)-PEDX(1)+22}" height="24" rx="3" class="conn"/>`;
+for(let p=1;p<=19;p++){s+=`<rect x="${PEDX(p)-3}" y="${cy-3}" width="6" height="6" fill="#555"/><text x="${PEDX(p)}" y="${cy+24}" class="lbl" text-anchor="middle">${p}</text>`}
+s+=`<text x="${PEDX(1)-14}" y="${cy+4}" class="lbl" text-anchor="end">pedal 1051</text><text x="${(PEDX(9)+PEDX(15))/2}" y="${cy-18}" class="lbl" text-anchor="middle">9–15 empty</text>`;
+// wires
+const pt=e=>e.ped?{x:PEDX(e.ped),y:cy}:hole(e.r,e.c);
+let ws='';
+for(const w of W){
+  const a=pt(w.a),b=pt(w.b);
+  let d;
+  if(w.a.ped){d=`M${a.x} ${a.y} C${a.x} ${a.y-60} ${b.x} ${b.y+70} ${b.x} ${b.y}`}
+  else{const top=a.y<200&&b.y<200, bot=a.y>200&&b.y>200, dist=Math.abs(b.x-a.x);
+    const bow=Math.min(70,14+dist*.09);
+    if(top)d=`M${a.x} ${a.y} C${a.x} ${a.y-bow} ${b.x} ${b.y-bow} ${b.x} ${b.y}`;
+    else if(bot)d=`M${a.x} ${a.y} C${a.x} ${a.y+bow} ${b.x} ${b.y+bow} ${b.x} ${b.y}`;
+    else{const[L,R]=a.x<b.x?[a,b]:[b,a];  // stay on the near side until past the Teensy, then cross
+      d=`M${L.x} ${L.y} C${Math.max(L.x+(R.x-L.x)*.8,X(26))} ${L.y} ${R.x-(R.x-L.x)*.08} ${R.y} ${R.x} ${R.y}`;}}
+  ws+=`<g class="wire" data-g="${w.g}"><title>${w.sig}: ${w.a.txt} → ${w.b.txt}</title><path class="c" d="${d}"/><path class="w" d="${d}" style="stroke:${w.col}"/><circle cx="${a.x}" cy="${a.y}" r="2.6" style="fill:${w.col}"/><circle cx="${b.x}" cy="${b.y}" r="2.6" style="fill:${w.col}"/></g>`;
+}
+svg.insertAdjacentHTML('beforeend',s+`<g id="wires">${ws}</g>`);
+
+// filter chips
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  for(const x of document.querySelectorAll('#chips button'))x.setAttribute('aria-pressed',x===b);
+  const g=b.dataset.g;svg.classList.toggle('dim',g!=='all');
+  for(const w of svg.querySelectorAll('.wire'))w.classList.toggle('off',g!=='all'&&w.dataset.g!==g);});
+
+// wire list with saved ticks
+const KEY='ld34-bb-ticks';let ticks={};try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const tb=document.querySelector('#wl tbody');
+// order: T bus per strobe, then BR, then pedal
+tb.innerHTML=W.map((w,i)=>`<tr data-id="${w.id}" class="${ticks[w.id]?'done':''}"><td><input type="checkbox" aria-label="Done: ${w.sig}" ${ticks[w.id]?'checked':''}></td><td class="mono"><span class="sw" style="background:${w.col}"></span>${i+1}</td><td>${w.sig}</td><td class="mono">${w.a.txt}</td><td class="mono">${w.b.txt}</td></tr>`).join('');
+tb.addEventListener('change',e=>{const tr=e.target.closest('tr');ticks[tr.dataset.id]=e.target.checked;tr.classList.toggle('done',e.target.checked);save()});
+document.getElementById('clr').onclick=()=>{ticks={};save();for(const tr of tb.rows){tr.classList.remove('done');tr.querySelector('input').checked=false}};
+
+// pin table
+const used=[...Array.from({length:8},(_,k)=>[k,`T${k} strobe (both manuals, pedal row R${k+1})`]),
+  ...BRP[0].map((p,g)=>[p,`Man I (Great) BR${g}`]),...BRP[1].map((p,g)=>[p,`Man II (Swell) BR${g}`]),
+  ...PED_COL.map((p,c)=>[p,`Pedal column C${c+1}`])].sort((a,b)=>a[0]-b[0]);
+document.querySelector('#pt tbody').innerHTML=used.map(([p,sg])=>{const t=tpin(p);return`<tr><td class="mono">${p}</td><td class="mono">${t.r} (${t.edge})</td><td class="mono">row ${t.r} ${t.c}</td><td>${sg}</td></tr>`}).join('');
+</script>
+</body></html>
