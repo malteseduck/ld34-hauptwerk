@@ -119,7 +119,7 @@ svg text{fill:var(--ink)}
 
 <section id="drawing">
   <h2>The breadboard, hole by hole</h2>
-  <p>Seen from above with row 1 on the left. Hover a wire for its two ends; use the buttons to show one group at a time. Every Teensy wire goes into column <code>b</code> (left edge) or <code>h</code> (right edge); every socket wire goes into column <code>a</code> (BR) or <code>i</code>/<code>j</code> (strobes). Those holes are clear of the Teensy and the sockets.</p>
+  <p>Seen from above with row 1 on the left and column a along the bottom edge, as printed on the breadboard. Hover a wire for its two ends; use the buttons to show one group at a time. Every Teensy wire goes into column <code>b</code> (beside the 0–12 edge) or <code>h</code> (beside the 23–13 edge); every socket wire goes into column <code>a</code> (BR) or <code>i</code>/<code>j</code> (strobes). Those holes are clear of the Teensy and the sockets.</p>
   <div class="chips" id="chips" role="group" aria-label="Show wires">
     <button aria-pressed="true" data-g="all"><i style="background:var(--ink)"></i>All</button>
     <button aria-pressed="false" data-g="T"><i style="background:var(--w-blue)"></i>Strobe bus T0–T7</button>
@@ -135,7 +135,7 @@ svg text{fill:var(--ink)}
   <h2>Setting it up</h2>
   <ol class="steps">
     <li><span><strong>Mark the board.</strong> Put a dot of marker or a bit of tape at row 1 and at columns <code>c</code> and <code>g</code>. That is where the Teensy goes back every time.</span></li>
-    <li><span><strong>Teensy in.</strong> USB end off the row-1 end of the board, the GND/0–12 edge in column <code>c</code> rows 1–24, the VIN/23–14 edge in column <code>g</code>. Press it down evenly. Left free: columns a–b beside the left pins, h–j beside the right pins.</span></li>
+    <li><span><strong>Teensy in.</strong> Component side up, USB end off the row-1 end of the board. The GND/0–12 edge goes in column <code>c</code> (the a–e half), the VIN/23–14 edge in column <code>g</code> (the f–j half), rows 1–24. With row 1 on your left and column a nearest you, pin 0 is nearest you. Press it down evenly. Left free: columns a–b beside the left pins, h–j beside the right pins.</span></li>
     <li><span><strong>Sockets in.</strong> Four 2104s across the centre gap, legs in e and f, pin-1 triangle toward row 1: first leg row 26, 36, 46 and 56. The two empty rows between sockets leave room for the cable plugs' ends.</span></li>
     <li><span><strong>Strobe bus</strong> (40 jumpers, table below). T0 first: Teensy row 2 b → row 33 i; row 33 j → row 43 i; row 43 j → row 53 i; row 53 j → row 63 i; pedal wire into row 63 j. Then T1 to T7 the same way, one row further toward row 1 each time on the sockets. Tick each off.</span></li>
     <li><span><strong>BR lines</strong> (16 jumpers): from column <code>a</code> beside socket pins 1, 5, 9, 13 to the Teensy pins in the table. Socket pins 3, 7, 11, 15 (the MK contacts) stay empty.</span></li>
@@ -181,7 +181,9 @@ arduino-cli upload  --fqbn teensy:avr:teensy41:usb=serialmidi -p &lt;port&gt; br
 <script>
 // ---------- geometry ----------
 const P=18, X0=76, COLS='abcdefghij';
-const COLY={a:96,b:114,c:132,d:150,e:168,f:222,g:240,h:258,i:276,j:294};
+// Column j at the top, a at the bottom, as printed on the breadboard (and as in the build guide).
+const O=110, COLY={j:96+O,i:114+O,h:132+O,g:150+O,f:168+O,e:222+O,d:240+O,c:258+O,b:276+O,a:294+O};
+const MID=(COLY.e+COLY.f)/2;
 const X=r=>X0+(r-1)*P;
 const hole=(r,c)=>({x:X(r),y:COLY[c]});
 
@@ -218,44 +220,44 @@ for(let c=0;c<4;c++)W.push({id:'PC'+c,g:'ped',col:col.pc,sig:`Pedal column C${c+
 
 // ---------- draw ----------
 const svg=document.getElementById('bbsvg');
-const Wd=X(63)+60, Hd=480; svg.setAttribute('viewBox',`0 0 ${Wd} ${Hd}`);svg.setAttribute('width',Wd);svg.setAttribute('height',Hd);
+const Wd=X(63)+60, Hd=500; svg.setAttribute('viewBox',`0 0 ${Wd} ${Hd}`);svg.setAttribute('width',Wd);svg.setAttribute('height',Hd);
 let s='';
-s+=`<rect x="${X(1)-34}" y="28" width="${X(63)-X(1)+60}" height="300" rx="8" class="bb"/>`;
+s+=`<rect x="${X(1)-34}" y="${28+O}" width="${X(63)-X(1)+60}" height="300" rx="8" class="bb"/>`;
 // rails (unused)
-for(const[y,c]of[[44,'railp'],[60,'railn'],[312,'railp'],[328,'railn']])s+=`<line x1="${X(1)-20}" y1="${y}" x2="${X(63)+12}" y2="${y}" class="${c}"/>`;
-s+=`<text x="${X(63)+16}" y="56" class="lbl">rails</text><text x="${X(63)+16}" y="70" class="lbl">unused</text>`;
+for(const[y,c]of[[44+O,'railp'],[60+O,'railn'],[312+O,'railp'],[328+O,'railn']])s+=`<line x1="${X(1)-20}" y1="${y}" x2="${X(63)+12}" y2="${y}" class="${c}"/>`;
+s+=`<text x="${X(63)+16}" y="${56+O}" class="lbl">rails</text><text x="${X(63)+16}" y="${70+O}" class="lbl">unused</text>`;
 // strips and holes
 for(let r=1;r<=63;r++){
   s+=`<line x1="${X(r)}" y1="${COLY.a}" x2="${X(r)}" y2="${COLY.e}" class="stripl"/><line x1="${X(r)}" y1="${COLY.f}" x2="${X(r)}" y2="${COLY.j}" class="stripl"/>`;
   for(const c of COLS)s+=`<rect x="${X(r)-2.5}" y="${COLY[c]-2.5}" width="5" height="5" rx="1" class="hl"/>`;
-  if(r==1||r%5==0)s+=`<text x="${X(r)}" y="${COLY.a-10}" class="lbl" text-anchor="middle">${r}</text><text x="${X(r)}" y="${COLY.j+16}" class="lbl" text-anchor="middle">${r}</text>`;
+  if(r==1||r%5==0)s+=`<text x="${X(r)}" y="${COLY.j-10}" class="lbl" text-anchor="middle">${r}</text><text x="${X(r)}" y="${COLY.a+16}" class="lbl" text-anchor="middle">${r}</text>`;
 }
 for(const c of COLS)s+=`<text x="${X(1)-22}" y="${COLY[c]+3}" class="lblb" text-anchor="middle">${c}</text>`;
 // Teensy body
-const ty0=COLY.c-9, ty1=COLY.g+9;
+const ty0=COLY.g-9, ty1=COLY.c+9;
 s+=`<rect x="${X(1)-40}" y="${(ty0+ty1)/2-16}" width="34" height="32" rx="3" fill="#9aa4ad"/><text x="${X(1)-38}" y="${(ty0+ty1)/2+30}" class="lbl">USB</text>`;
 s+=`<rect x="${X(1)-11}" y="${ty0}" width="${X(24)-X(1)+22}" height="${ty1-ty0}" rx="5" class="body"/>`;
 s+=`<text x="${(X(1)+X(24))/2}" y="${(COLY.e+COLY.f)/2-2}" class="bodyn" text-anchor="middle">Teensy 4.1</text><text x="${(X(1)+X(24))/2}" y="${(COLY.e+COLY.f)/2+12}" class="bodyt" text-anchor="middle">top view · USB off row 1 · pins in c and g</text>`;
 for(let r=1;r<=24;r++){
   s+=`<circle cx="${X(r)}" cy="${COLY.c}" r="3.2" class="legc"/><circle cx="${X(r)}" cy="${COLY.g}" r="3.2" class="legc"/>`;
-  s+=`<text x="${X(r)}" y="${COLY.c+15}" class="bodyt" text-anchor="middle">${LEFT[r-1]}</text><text x="${X(r)}" y="${COLY.g-9}" class="bodyt" text-anchor="middle">${RIGHT[r-1]}</text>`;
+  s+=`<text x="${X(r)}" y="${COLY.c-9}" class="bodyt" text-anchor="middle">${LEFT[r-1]}</text><text x="${X(r)}" y="${COLY.g+15}" class="bodyt" text-anchor="middle">${RIGHT[r-1]}</text>`;
 }
 // sockets
 for(const so of SOCK){
   const x0=X(so.r)-10,x1=X(so.r+7)+10;
-  s+=`<rect x="${x0}" y="${COLY.e-9}" width="${x1-x0}" height="${COLY.f-COLY.e+18}" rx="3" class="sock"/>`;
-  s+=`<path d="M${X(so.r)-8} ${COLY.e-7} l6 0 l-6 6z" fill="#e5c07b"/>`;
+  s+=`<rect x="${x0}" y="${COLY.f-9}" width="${x1-x0}" height="${COLY.e-COLY.f+18}" rx="3" class="sock"/>`;
+  s+=`<path d="M${X(so.r)-8} ${COLY.e+7} l6 0 l-6 -6z" fill="#e5c07b"/>`;
   for(let k=1;k<=8;k++){const r=so.r+k-1;
     s+=`<circle cx="${X(r)}" cy="${COLY.e}" r="3" class="legc"/><circle cx="${X(r)}" cy="${COLY.f}" r="3" class="legc"/>`;
     const odd=2*k-1, ev=2*k, q=(13-odd)/4;
     const ol=Number.isInteger(q)&&q>=0?'BR'+(so.h*4+q):'MK';
-    s+=`<text x="${X(r)}" y="${COLY.e+14}" class="bodyt" text-anchor="middle">${odd}</text><text x="${X(r)}" y="${COLY.f-8}" class="bodyt" text-anchor="middle">${ev}</text>`;
-    s+=`<text x="${X(r)}" y="${COLY.e-13}" class="lbl" text-anchor="middle" style="font-size:7.5px">${ol}</text><text x="${X(r)}" y="${COLY.f+19}" class="lbl" text-anchor="middle" style="font-size:7.5px">T${8-k}</text>`;
+    s+=`<text x="${X(r)}" y="${COLY.e-8}" class="bodyt" text-anchor="middle">${odd}</text><text x="${X(r)}" y="${COLY.f+14}" class="bodyt" text-anchor="middle">${ev}</text>`;
+    s+=`<text x="${X(r)}" y="${COLY.e+19}" class="lbl" text-anchor="middle" style="font-size:7.5px">${ol}</text><text x="${X(r)}" y="${COLY.f-13}" class="lbl" text-anchor="middle" style="font-size:7.5px">T${8-k}</text>`;
   }
-  s+=`<text x="${(x0+x1)/2}" y="346" class="lblb" text-anchor="middle">${so.n}</text><text x="${(x0+x1)/2}" y="360" class="lbl" text-anchor="middle">${so.s} · rows ${so.r}–${so.r+7}</text>`;
+  s+=`<text x="${(x0+x1)/2}" y="${346+O+8}" class="lblb" text-anchor="middle">${so.n}</text><text x="${(x0+x1)/2}" y="${360+O+8}" class="lbl" text-anchor="middle">${so.s} · rows ${so.r}–${so.r+7}</text>`;
 }
 // pedal connector
-const cy=420;
+const cy=46;
 s+=`<rect x="${PEDX(1)-11}" y="${cy-12}" width="${PEDX(19)-PEDX(1)+22}" height="24" rx="3" class="conn"/>`;
 for(let p=1;p<=19;p++){s+=`<rect x="${PEDX(p)-3}" y="${cy-3}" width="6" height="6" fill="#555"/><text x="${PEDX(p)}" y="${cy+24}" class="lbl" text-anchor="middle">${p}</text>`}
 s+=`<text x="${PEDX(1)-14}" y="${cy+4}" class="lbl" text-anchor="end">pedal 1051</text><text x="${(PEDX(9)+PEDX(15))/2}" y="${cy-18}" class="lbl" text-anchor="middle">9–15 empty</text>`;
@@ -265,8 +267,8 @@ let ws='';
 for(const w of W){
   const a=pt(w.a),b=pt(w.b);
   let d;
-  if(w.a.ped){d=`M${a.x} ${a.y} C${a.x} ${a.y-60} ${b.x} ${b.y+70} ${b.x} ${b.y}`}
-  else{const top=a.y<200&&b.y<200, bot=a.y>200&&b.y>200, dist=Math.abs(b.x-a.x);
+  if(w.a.ped){d=`M${a.x} ${a.y} C${a.x} ${a.y+60} ${b.x} ${b.y-70} ${b.x} ${b.y}`}
+  else{const top=a.y<MID&&b.y<MID, bot=a.y>MID&&b.y>MID, dist=Math.abs(b.x-a.x);
     const bow=Math.min(70,14+dist*.09);
     if(top)d=`M${a.x} ${a.y} C${a.x} ${a.y-bow} ${b.x} ${b.y-bow} ${b.x} ${b.y}`;
     else if(bot)d=`M${a.x} ${a.y} C${a.x} ${a.y+bow} ${b.x} ${b.y+bow} ${b.x} ${b.y}`;
