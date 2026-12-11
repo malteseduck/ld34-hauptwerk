@@ -23,13 +23,14 @@ const uint8_t BR_PIN[3][8] = {{8, 9, 10, 11, 12, 17, 18, 19},
                               {28, 29, 30, 31, 32, 33, 34, 35}};
 const uint8_t PED_PIN[4] = {36, 39, 40, 41};
 
-// Pedal order: PED_KEY[column][row] = pedal 0..31 (0 = low C). Paste the table that
-// bench/pedal_order prints here. 255 = unknown: that pedal plays its raw matrix position.
+// Pedal order: PED_KEY[column][row] = pedal 0..31 (0 = low C), from bench/pedal_order,
+// run on the breadboard hookup 2026-12-10. Every column holds 8 pedals in a row, with
+// the rows reversed: pedal = column*8 + (7 - T). 255 would mean unknown (raw position).
 const uint8_t PED_KEY[4][8] = {
-  {255, 255, 255, 255, 255, 255, 255, 255},   // C1 (Teensy 36), rows T0..T7
-  {255, 255, 255, 255, 255, 255, 255, 255},   // C2 (Teensy 39)
-  {255, 255, 255, 255, 255, 255, 255, 255},   // C3 (Teensy 40)
-  {255, 255, 255, 255, 255, 255, 255, 255}    // C4 (Teensy 41)
+  {  7,   6,   5,   4,   3,   2,   1,   0},   // C1 (Teensy 36), rows T0..T7: C2..G2
+  { 15,  14,  13,  12,  11,  10,   9,   8},   // C2 (Teensy 39): G#2..D#3
+  { 23,  22,  21,  20,  19,  18,  17,  16},   // C3 (Teensy 40): E3..B3
+  { 31,  30,  29,  28,  27,  26,  25,  24}    // C4 (Teensy 41): C4..G4
 };
 const char* DIV[4] = {"Great  ", "Swell  ", "Man III", "Pedal  "};
 

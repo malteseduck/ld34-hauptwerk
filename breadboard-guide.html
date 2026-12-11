@@ -141,16 +141,18 @@ svg text{fill:var(--ink)}
     <li><span><strong>BR lines</strong> (16 jumpers): from column <code>a</code> beside socket pins 1, 5, 9, 13 to the Teensy pins in the table. Socket pins 3, 7, 11, 15 (the MK contacts) stay empty.</span></li>
     <li><span><strong>Pedalboard</strong> (12 jumpers): the left eight wires of connector 1051 (positions 1–8) to the row-63-end socket's strobe holes, the right four (positions 16–19) to Teensy pins 36, 39, 40, 41. Push the jumpers into the connector the same way as for the probe. If its contacts turn out to be pins, use female-to-male jumpers.</span></li>
     <li><span><strong>Keyboard cables:</strong> IDC sockets onto the 2104s, red stripe at the triangle (pin 1). Great bass → rows 26–33, Great treble → 36–43, Swell bass → 46–53, Swell treble → 56–63. Micro-MaTch ends onto the Fatar boards with the stripe at their pin 1.</span></li>
-    <li><span><strong>Pedal order (once):</strong> flash <code>bench/pedal_order</code> (USB type Serial), open the serial monitor and press each pedal once, lowest C first, up to the top G. <code>u</code> undoes a wrong press. After pedal 32 it prints a <code>PED_KEY</code> table: paste it into <code>breadboard_midi/breadboard_midi.ino</code> in place of the 255s.</span></li>
+    <li><span><strong>Pedal order:</strong> done on 10 December. <code>bench/pedal_order</code> found every pedal (each column holds 8 pedals in a row, rows reversed), and its table is in <code>breadboard_midi</code>. Run it again only if you move a pedal wire to a different T row or column: flash it, press each pedal once from low C to top G, and paste the <code>PED_KEY</code> table it prints into <code>breadboard_midi/breadboard_midi.ino</code>.</span></li>
     <li><span><strong>Firmware:</strong> flash <code>breadboard_midi</code> (USB type Serial + MIDI). Hauptwerk sees a MIDI input called "LD-34 Console": Great on channel 1, Swell on 2, pedals on 4. Each manual is C2 (note 36) to C7, the pedals C2 to G4.</span></li>
   </ol>
-<pre>arduino-cli compile --fqbn teensy:avr:teensy41:usb=serial bench/pedal_order
-arduino-cli upload  --fqbn teensy:avr:teensy41:usb=serial -p &lt;port&gt; bench/pedal_order
-arduino-cli monitor -p &lt;port&gt;
+<pre># build to a folder outside the sketch, then flash with PJRC's command-line loader
+# (brew install teensy_loader_cli; the Teensy Loader app crashes on this Mac)
+arduino-cli compile --fqbn teensy:avr:teensy41:usb=serialmidi --output-dir /tmp/bbmidi breadboard_midi
+teensy_loader_cli --mcu=TEENSY41 -w -v /tmp/bbmidi/breadboard_midi.ino.hex
+# press the Teensy's button if it says "Waiting for Teensy device"
 
-arduino-cli compile --fqbn teensy:avr:teensy41:usb=serialmidi breadboard_midi
-arduino-cli upload  --fqbn teensy:avr:teensy41:usb=serialmidi -p &lt;port&gt; breadboard_midi</pre>
-  <p class="hint">Until the table is pasted in, every pedal still sounds, but in matrix order rather than keyboard order. The table belongs to this pedalboard's wiring: if you move a pedal wire to a different T row or column, run <code>pedal_order</code> again.</p>
+# the pedal tester, the same way, with usb=serial:
+arduino-cli compile --fqbn teensy:avr:teensy41:usb=serial --output-dir /tmp/pedal bench/pedal_order
+teensy_loader_cli --mcu=TEENSY41 -w -v /tmp/pedal/pedal_order.ino.hex</pre>
   <div class="flag"><p style="margin:0"><strong>3.3 V only.</strong> Nothing in this setup needs power. Keep the breadboard rails empty and never let a 5 V wire near any Teensy pin. Leave Teensy pin 13 (the LED pin) unconnected.</p></div>
 </section>
 
