@@ -8,8 +8,7 @@
     <li><a href="#harness">Wires A ↔ B</a></li>
     <li><a href="#console">Connecting the console</a></li>
     <li><a href="#howto">How to lay the wires</a></li>
-    <li class="grp"><a href="#order">Build order</a></li>
-    <li><a href="#checks">Checks before power</a></li>
+    <li class="grp"><a href="#order">Build and test in steps</a></li>
     <li><a href="#firmware">Firmware</a></li>
     <li><a href="#parts">Parts</a></li>
     <li class="grp"><a href="#later">Adding the rest later</a></li>
@@ -99,42 +98,52 @@
 </section>
 
 <section id="order">
-  <h2>Build order</h2>
-  <ol class="steps">
-    <li><span><strong>Board A headers:</strong> solder the two 24-pin female headers into columns c and g, rows 1–24, with the Teensy plugged in so they end up straight. Take the Teensy out.</span></li>
-    <li><span><strong>Board A parts:</strong> the 100 nF capacitor at A-2i/A-3i, then the six screw terminals: four along the near edge (R1–R8, wire entries facing you) and two at the far edge, rows 47–53 (C1–C4, entries facing away). Leave far rows 27–45 empty.</span></li>
-    <li><span><strong>Board A wires:</strong> the 12 pedal wires in the list. Tick each off.</span></li>
-    <li><span><strong>Board B sockets:</strong> four 2104s at rows 2, 11, 22 and 31, legs in e and f, triangle toward row 1. The 2104s from the breadboard can be reused: they solder in like a chip.</span></li>
-    <li><span><strong>Board B strobe chain:</strong> 24 blue wires, one strobe at a time (T0 along all four sockets, then T1 …).</span></li>
-    <li><span><strong>Mount</strong> A and B on the base where the full build has them, with room for board C. Solder the 24 wires A ↔ B.</span></li>
-    <li><span>Do the checks below with the Teensy out. Then plug the Teensy in (USB end to the left) and flash the firmware.</span></li>
-  </ol>
-</section>
+  <h2>Build and test in three steps</h2>
+  <p>Build one division at a time and test it before you start the next: the Great, then the Swell, then the pedals. Each step only adds wires, so a fault can only be in what you just added. The wire lists below are sorted by step, and each wire says which step it belongs to.</p>
+  <p>Every step is tested twice. First with the <strong>meter on beep</strong>, Teensy out and nothing plugged in, to catch missing wires and shorts before anything gets power. Then by <strong>playing</strong>, with the firmware reporting every key it sees.</p>
+  <div class="flag"><strong>Unplug USB</strong> before you solder, plug in or unplug a keyboard cable, or put the Teensy in or out. Keyboard cables stay off during beep tests: the keyboards' diodes would give false readings.</div>
 
-<section id="checks">
-  <h2>Checks before power</h2>
-  <div class="two">
-    <div style="display:grid;gap:10px">
-      <h3>Multimeter on beep, Teensy out, nothing plugged in</h3>
-      <ul>
-        <li>A-3h (3.3V) to A-15h (GND): <strong>no beep</strong>.</li>
-        <li>Board A row 1, holes f–j (VIN): beeps to nothing else.</li>
-        <li>On board B, beep T0 on Man I J1 (pin 16) to T0 on Man II J2 (pin 16). Repeat for T1–T7 (pins 14 … 2).</li>
-        <li>T0 on board B to terminal R1 on board A: <strong>beep</strong>. Same for T1–T7 to R2–R8.</li>
-        <li>Neighbouring strobes (T0 to T1, and so on) on board B: <strong>no beep</strong>.</li>
-        <li>Pick five A ↔ B wires and beep end to end, header socket to 2104 leg.</li>
-      </ul>
-    </div>
-    <div style="display:grid;gap:10px">
-      <h3>First power-up</h3>
-      <ul>
-        <li>Teensy in, USB end to the left, every pin in its socket. Keyboard cables off.</li>
-        <li>Plug in USB. The LED should blink as before, and nothing should get warm.</li>
-        <li>Flash the firmware, unplug, connect the keyboard cables and the pedal wires, plug back in.</li>
-        <li>Press every key and pedal once. Send <code>s</code> in the serial monitor for a count, or watch Hauptwerk's MIDI monitor.</li>
-      </ul>
-    </div>
-  </div>
+  <h3>Before step 1: the base</h3>
+  <ol class="steps">
+    <li><span><strong>Board A:</strong> the two 24-pin female headers in columns c and g, rows 1–24, soldered with the Teensy plugged in so they end up straight. Then the 100 nF capacitor at A-2i/A-3i. Leave the screw terminals for step 3.</span></li>
+    <li><span><strong>Mount</strong> boards A and B on the base where the full build has them, with room for board C.</span></li>
+    <li><span><strong>Beep:</strong> A-3h (3.3V) to A-15h (GND), <strong>no beep</strong>. Board A row 1, holes f–j (VIN), beeps to nothing.</span></li>
+  </ol>
+
+  <h3>Step 1: the Great (Man I)</h3>
+  <ol class="steps">
+    <li><span><strong>Solder:</strong> the two Man I sockets (rows 2 and 11 on board B); the 8 blue Teensy → Man I J1 strobe wires and the 8 blue links between the two Man I sockets; the 8 yellow Man I BR wires.</span></li>
+    <li><span><strong>Beep, Teensy out:</strong> each strobe from the Teensy header socket (pin k at A-row k+2, column c) to pin 16 − 2k on both Man I sockets: <strong>beep</strong>. Each BR wire from its 2104 leg to its Teensy header socket: <strong>beep</strong>. Any two neighbouring legs on a socket: <strong>no beep</strong>. The 3.3V/GND check again.</span></li>
+    <li><span><strong>Power, no keyboards:</strong> Teensy in (USB end left), plug in USB. The LED blinks and nothing gets warm. Flash <code>breadboard_midi</code> (see <a href="#firmware">Firmware</a>). Unplug.</span></li>
+    <li><span><strong>Play:</strong> plug in the Great's two cables, then USB. Open the serial monitor and send <code>r</code> to clear the counts. Play every key once, bottom to top, then send <code>s</code>. You want <code>Great: 61 presses on 61 different keys, 0 short</code>.</span></li>
+    <li><span><strong>Chords:</strong> hold down 8–10 keys spread across the keyboard and send <code>h</code>. It must list exactly the keys you hold. An extra key means a short between two wires.</span></li>
+    <li><span><strong>In Hauptwerk</strong> (or any MIDI monitor): "LD-34 Console", channel 1, notes 36 (C2) to 96 (C7).</span></li>
+  </ol>
+
+  <h3>Step 2: the Swell (Man II)</h3>
+  <ol class="steps">
+    <li><span><strong>Solder:</strong> the two Man II sockets (rows 22 and 31); the 8 blue links from Man I J2 to Man II J1 and the 8 between the two Man II sockets; the 8 green Man II BR wires.</span></li>
+    <li><span><strong>Beep, Teensy out, keyboards off:</strong> each strobe from the Teensy header socket to pin 16 − 2k on both Man II sockets. Each green BR wire from its leg to its Teensy socket. Neighbouring legs on the new sockets: no beep.</span></li>
+    <li><span><strong>Play:</strong> plug in all four keyboard cables. <code>r</code>, play every Swell key, <code>s</code>: <code>Swell: 61 presses on 61 different keys</code>. Play a few Great keys to check they still work.</span></li>
+    <li><span><strong>Chords:</strong> hold keys on both manuals at once, <code>h</code>: exactly those keys, each on the right manual (<code>I:</code> or <code>II:</code>). Hauptwerk: channel 2.</span></li>
+  </ol>
+
+  <h3>Step 3: the pedals</h3>
+  <ol class="steps">
+    <li><span><strong>Solder:</strong> the four near-side screw terminals (R1–R8, rows 27–41, entries facing you) and the two far-side ones at rows 47–53 (C1–C4, entries facing away); the 8 blue T → R wires and the 4 orange column wires on board A. Leave far rows 27–45 empty.</span></li>
+    <li><span><strong>Beep, Teensy out:</strong> terminal R1 to the Teensy pin 0 header socket, R2 to pin 1 … R8 to pin 7. C1 to pin 36, C2 to 39, C3 to 40, C4 to 41. Neighbouring terminals: no beep.</span></li>
+    <li><span><strong>Connect</strong> connector 1051: positions 1–8 to R1–R8, positions 16–19 to C1–C4, in order.</span></li>
+    <li><span><strong>Play:</strong> <code>r</code>, press every pedal once from low C to top G, <code>s</code>: <code>Pedal: 32 presses on 32 different keys</code>. Send <code>v</code> and press a few pedals: the note names must climb with the pedals. If they do not, a pedal wire went to the wrong terminal; rerun <code>bench/pedal_order</code> as in the breadboard guide.</span></li>
+    <li><span><strong>Everything at once:</strong> hold a pedal and keys on both manuals, <code>h</code>. Hauptwerk: channel 4.</span></li>
+  </ol>
+
+  <h3>If a key is missing</h3>
+  <ul>
+    <li>Send <code>v</code> (verbose) and play the neighbours of the missing key. Each line names the BR pin driven and the T pin read.</li>
+    <li><strong>A whole run of 8 neighbouring keys missing:</strong> one BR wire (that group's yellow or green wire).</li>
+    <li><strong>Every 8th key missing:</strong> one strobe wire. The chain runs Teensy → Great bass → Great treble → Swell bass → Swell treble, so the break is in the blue wire into the first socket that is missing those keys; every socket after it loses them too.</li>
+    <li><strong>A press shows a second key too:</strong> a solder bridge between two neighbouring strips. Look under the board near both keys' wires.</li>
+  </ul>
 </section>
 
 <section id="firmware">

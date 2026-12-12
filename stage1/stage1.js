@@ -11,14 +11,17 @@ const B1={W:FB.W.filter(w=>!isM3(w)),
   C:[...FB.C.filter(c=>!/Man III/.test(c.name)),
      ...FB.C.filter(c=>/Man III/.test(c.name)).map(c=>({t:'ghost',r1:c.r,r2:c.r+7,y1:'f',y2:'e',name:c.name,sub:'stage 2 · leave empty'}))]};
 const AB1=FB.AB.filter(w=>w.g!=='m3');
+// step 1 = Great, 2 = Swell, 3 = pedals; tag each wire and sort the lists by step
+const stepOf=w=>w.g==='pedal'?3:(w.g==='m2'||/Man II J/.test(w.to))?2:1;
+const tagStep=list=>list.map(w=>({...w,sig:`Step ${stepOf(w)} · ${w.sig}`,st:stepOf(w)})).sort((x,y)=>x.st-y.st);
 
 const ext=(list,side,bd)=>list.map(w=>({...w,here:w[side],tagText:(side==='a'?'→ ':'← ')+refStr(bd,w[side==='a'?'b':'a'])}));
 document.getElementById('svgA').innerHTML=draw('A',{...A1,ext:ext(AB1,'a','B')});
 document.getElementById('svgB').innerHTML=draw('B',{...B1,ext:ext(AB1,'b','A')});
 chips('A',['strobe','m1','m2','pedal']);chips('B',['strobe','m1','m2']);
-wireTable(document.getElementById('wiresA'),A1.W,'A','A');
-wireTable(document.getElementById('wiresB'),B1.W,'B','B');
-wireTable(document.getElementById('wiresAB'),AB1,'A','B');
+wireTable(document.getElementById('wiresA'),tagStep(A1.W),'A','A');
+wireTable(document.getElementById('wiresB'),tagStep(B1.W),'B','B');
+wireTable(document.getElementById('wiresAB'),tagStep(AB1),'A','B');
 partsTable(document.getElementById('partsA1'),[
   ['Female header 1×24','A-1c to A-24c','Teensy pins GND, 0–12, 3.3V, 24–32'],
   ['Female header 1×24','A-1g to A-24g','Teensy pins VIN, GND, 3.3V, 23–14, 13, GND, 41–33'],
