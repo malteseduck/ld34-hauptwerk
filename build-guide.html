@@ -257,7 +257,8 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
       <p style="margin:0">Each board is an <strong>ElectroCookie full-size solderable breadboard</strong> (63 rows; only rows 1–60 are used, so an Adafruit Perma-Proto full-size also works). It is a breadboard you solder: the holes in each half-row (a–e, or f–j) are joined by a copper strip, exactly like a breadboard. The four long rails along the edges are joined end to end.</p>
       <p style="margin:0"><strong>Hold every board like the drawing:</strong> row 1 on your left, column <strong>a</strong> nearest you, column <strong>j</strong> on the far side. The rails nearest you are the <em>near</em> rails; the ones on the far edge are the <em>far</em> rails. Match the red (+) and blue (−) lines printed on your board.</p>
       <p style="margin:0">A hole is written <code>board-row column</code>. <code>A-14h</code> means board A, row 14, column h. <code>C-4 far+</code> means a hole in the far + rail at row 4.</p>
-      <p style="margin:0">Wires lie on top of the board. Push each stripped end down through its hole and solder it underneath. Wires may cross over each other and over holes; the insulation keeps them apart.</p>
+      <p style="margin:0">Wires lie on top of the board; none run underneath. Strip about 5 mm, push the end down through its hole, bend the tip over a little underneath so it stays put, solder, trim. Lay each wire flat against the board with a few millimetres of slack: not drum-tight, which pulls on the joints and makes a wire hard to lift if you need to fix it. Wires may cross over each other and over holes; the insulation keeps them apart, but avoid covering a hole that still needs a wire.</p>
+      <p style="margin:0">Keep wires off the socket rows between columns d and g: the keyboard cables' plugs and the chips sit there. Wire one group at a time (all of T0 along the sockets, then T1 …), keep each group's runs parallel so they are easy to trace, and beep each one as you finish it.</p>
     </div>
     <div style="display:grid;gap:12px;align-content:start">
       <h3>Wire colours</h3>
@@ -327,7 +328,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
 
 <section id="harness">
   <h2>Wires between boards</h2>
-  <p>Mount the boards on the base first, then cut each wire to reach with a little slack (about 3 cm extra). Solid-core 22 AWG is fine because the boards do not move. Bundle each group with cable ties and label both ends with tape.</p>
+  <p>Mount the boards on the base first, then cut each wire long enough that either board can be unscrewed and turned over without unsoldering anything: about 10–15 cm of slack, gathered into a loop. You need that to solder or repair underneath a mounted board. Solid-core 22 AWG is fine because the boards do not move once mounted. Bundle each group with cable ties every 5–10 cm and label both ends with tape.</p>
   <h3>Board A ↔ board B (32 wires)</h3>
   <div class="tw"><table id="wiresAB"></table></div>
   <h3>Board A → board C (5 wires)</h3>

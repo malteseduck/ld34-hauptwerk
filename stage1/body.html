@@ -1,0 +1,173 @@
+<div class="page">
+<nav class="toc" aria-label="Sections">
+  <p>On this page</p>
+  <ol>
+    <li><a href="#overview">What stage 1 is</a></li>
+    <li class="grp"><a href="#boardA">Board A · Teensy</a></li>
+    <li><a href="#boardB">Board B · manuals</a></li>
+    <li><a href="#harness">Wires A ↔ B</a></li>
+    <li><a href="#console">Connecting the console</a></li>
+    <li><a href="#howto">How to lay the wires</a></li>
+    <li class="grp"><a href="#order">Build order</a></li>
+    <li><a href="#checks">Checks before power</a></li>
+    <li><a href="#firmware">Firmware</a></li>
+    <li><a href="#parts">Parts</a></li>
+    <li class="grp"><a href="#later">Adding the rest later</a></li>
+  </ol>
+</nav>
+<main>
+<header>
+  <h1>LD-34 stage 1: solder the Great, the Swell and the pedals</h1>
+  <p>Rev C pin map, 11 December 2026. A soldered first stage that plays the two manuals and the pedalboard in Hauptwerk. It is the full build with some parts left out: every part and every wire here goes in the same hole as in the full build guide. Later stages only add parts. Nothing you solder now has to come out again.</p>
+</header>
+
+<section id="overview">
+  <h2>What stage 1 is</h2>
+  <ul>
+    <li><strong>Board A (Teensy board):</strong> the two Teensy headers, the decoupling capacitor, and the six screw terminals for the pedalboard (R1–R8 near side, C1–C4 far side). The expression terminals are left out, and so is their row of parts.</li>
+    <li><strong>Board B (manual board):</strong> four of the six 2104 sockets (Man I and Man II, bass and treble) and the strobe chain between them. The two Man III positions stay empty.</li>
+    <li><strong>Board C (stops board):</strong> not built yet. Leave room for it on the base.</li>
+    <li><strong>60 wires</strong> in all: 12 on board A, 24 on board B, 24 between them. That is the same count as the breadboard hookup, and the same signals on the same Teensy pins.</li>
+    <li>No power or ground wires at all in this stage: the manuals and pedals use the Teensy's own pull-ups, as on the breadboard.</li>
+  </ul>
+  <div class="note"><p style="margin:0"><strong>Why nothing has to be redone.</strong> The strobe chain on board B runs Man I bass → Man I treble → Man II bass → Man II treble → Man III. Stage 1 stops at Man II treble. Each strobe enters that socket's strip through hole g; the full build's next link leaves from hole h of the same strip, which stays free. Man III's eight BR wires go to Teensy pins 28–35, which nothing uses now. The expression and stops parts all go in holes that stage 1 leaves empty.</p></div>
+  <div class="tw"><table>
+    <thead><tr><th>Division</th><th>Console</th><th>Board B sockets</th><th>Teensy pins</th><th>MIDI channel</th></tr></thead>
+    <tbody>
+      <tr><td>Man I</td><td>Great (bottom manual)</td><td>J1 rows 2–9, J2 rows 11–18</td><td class="mono">BR 8–12, 17–19</td><td class="mono">1</td></tr>
+      <tr><td>Man II</td><td>Swell (top manual)</td><td>J1 rows 22–29, J2 rows 31–38</td><td class="mono">BR 20–27</td><td class="mono">2</td></tr>
+      <tr><td>Pedal</td><td>32-note pedalboard</td><td>board A terminals R1–R8, C1–C4</td><td class="mono">C 36, 39, 40, 41</td><td class="mono">4</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Strobes T0–T7 (Teensy 0–7) are shared by both manuals and the pedal rows. Board drawings follow the full build guide: row 1 on your left, column a nearest you. <code>A-14h</code> means board A, row 14, column h.</p>
+  <div><h3 style="margin-bottom:8px">Wire colours in this stage</h3><div class="legendgrid" id="colorLegend"></div></div>
+</section>
+
+<section id="boardA">
+  <h2>Board A · Teensy board</h2>
+  <p>The Teensy plugs into two 24-pin female headers so it can be removed, USB off the left end. The pedalboard lands on six screw terminals. The dashed outline marks where the expression terminals go in stage 3: leave those holes empty.</p>
+  <div class="flag"><strong>Row 1, far side (holes f–j) is the Teensy's VIN pin: 5 V.</strong> Solder nothing else into that strip, ever.</div>
+  <div class="chips" data-board="A"></div>
+  <div class="sheet" id="svgA"></div>
+  <h3>Parts on board A</h3>
+  <div class="tw"><table id="partsA1"></table></div>
+  <h3>Wires on board A</h3>
+  <div class="tw"><table id="wiresA"></table></div>
+</section>
+
+<section id="boardB">
+  <h2>Board B · manual board</h2>
+  <p>Four Adafruit 2104 sockets straddle the centre gap like chips. The eight strobe lines are daisy-chained: each blue wire runs from one socket's T pin to the same T pin on the next socket. Each BR pin gets one wire back to its own Teensy pin on board A. The two dashed outlines are the Man III sockets for stage 2.</p>
+  <div class="chips" data-board="B"></div>
+  <div class="sheet" id="svgB"></div>
+  <div class="note"><p style="margin:0"><strong>Socket legs</strong> (beep-checked 9 December): odd IDC pins in column e, even pins in column f, pins 1 and 2 at the lower row number, triangle toward row 1.</p></div>
+  <h3>Parts on board B</h3>
+  <div class="tw"><table id="partsB1"></table></div>
+  <h3>Wires on board B</h3>
+  <div class="tw"><table id="wiresB"></table></div>
+</section>
+
+<section id="harness">
+  <h2>Wires between boards A and B</h2>
+  <p>Mount both boards on the base first. Then cut each wire long enough that either board can be unscrewed and turned over without unsoldering anything: about 10–15 cm of slack, gathered into a loop. Later stages need that, because every one of them solders underneath a board that is already mounted. Solid-core 22 AWG. Bundle the wires with ties every 5–10 cm and label both ends.</p>
+  <div class="tw"><table id="wiresAB"></table></div>
+</section>
+
+<section id="console">
+  <h2>Connecting the console</h2>
+  <div class="two">
+    <div style="display:grid;gap:10px">
+      <h3>Manuals</h3>
+      <p class="prose">Use the four new cables from the breadboard hookup. Great bass into <em>Man I · J1</em>, Great treble into <em>Man I · J2</em>, Swell bass into <em>Man II · J1</em>, Swell treble into <em>Man II · J2</em>, red stripe at the triangle. Great = Man I and Swell = Man II is a choice: swap the cables and only the MIDI channels swap.</p>
+    </div>
+    <div style="display:grid;gap:10px">
+      <h3>Pedalboard</h3>
+      <p class="prose">Connector 1051: positions 1–8 (the left eight wires) to terminals R1–R8 in order, positions 16–19 (the right four) to C1–C4 in order. That is the same order as on the breadboard, so the pedal table already in <code>breadboard_midi</code> stays right. If you cut the connector off, label each wire with its position first.</p>
+    </div>
+  </div>
+</section>
+
+<section id="howto">
+  <h2>How to lay the wires</h2>
+  <ul>
+    <li><strong>All on top, soldered underneath.</strong> Strip about 5 mm, push the end down through its hole, bend the tip over a little underneath so it stays put, solder, trim. No wires run along the underside.</li>
+    <li><strong>Flat and neat, not tight.</strong> Bend each wire down at its holes and lay it against the board with a few millimetres of slack. Drum-tight wires pull on the joints and are hard to lift if you need to fix one.</li>
+    <li><strong>Off the sockets.</strong> The keyboard cables' plugs sit on top of the 2104s, so keep wires out of the socket rows between columns d and g. The planned holes (a/b beside the Teensy, g–j beside the sockets) already keep them clear.</li>
+    <li><strong>One group at a time.</strong> All of T0 along the four sockets, then T1, and so on, then the BR wires. Keep each strobe's links parallel so they are easy to trace, and beep each strobe as you finish it.</li>
+  </ul>
+  <div class="note"><p style="margin:0"><strong>Keep these clear for later stages.</strong> Wires may cross holes, but soldering a new wire under an old one is awkward. Route around: board B rows 42–58 (Man III sockets) and hole h on rows 31–38 (where the Man III strobe links start); board A far side rows 27–45 (expression terminals); the holes beside Teensy pins 28–35; and A-1a, A-14h, A-15a, A-19h, A-20h (board C feed).</p></div>
+</section>
+
+<section id="order">
+  <h2>Build order</h2>
+  <ol class="steps">
+    <li><span><strong>Board A headers:</strong> solder the two 24-pin female headers into columns c and g, rows 1–24, with the Teensy plugged in so they end up straight. Take the Teensy out.</span></li>
+    <li><span><strong>Board A parts:</strong> the 100 nF capacitor at A-2i/A-3i, then the six screw terminals: four along the near edge (R1–R8, wire entries facing you) and two at the far edge, rows 47–53 (C1–C4, entries facing away). Leave far rows 27–45 empty.</span></li>
+    <li><span><strong>Board A wires:</strong> the 12 pedal wires in the list. Tick each off.</span></li>
+    <li><span><strong>Board B sockets:</strong> four 2104s at rows 2, 11, 22 and 31, legs in e and f, triangle toward row 1. The 2104s from the breadboard can be reused: they solder in like a chip.</span></li>
+    <li><span><strong>Board B strobe chain:</strong> 24 blue wires, one strobe at a time (T0 along all four sockets, then T1 …).</span></li>
+    <li><span><strong>Mount</strong> A and B on the base where the full build has them, with room for board C. Solder the 24 wires A ↔ B.</span></li>
+    <li><span>Do the checks below with the Teensy out. Then plug the Teensy in (USB end to the left) and flash the firmware.</span></li>
+  </ol>
+</section>
+
+<section id="checks">
+  <h2>Checks before power</h2>
+  <div class="two">
+    <div style="display:grid;gap:10px">
+      <h3>Multimeter on beep, Teensy out, nothing plugged in</h3>
+      <ul>
+        <li>A-3h (3.3V) to A-15h (GND): <strong>no beep</strong>.</li>
+        <li>Board A row 1, holes f–j (VIN): beeps to nothing else.</li>
+        <li>On board B, beep T0 on Man I J1 (pin 16) to T0 on Man II J2 (pin 16). Repeat for T1–T7 (pins 14 … 2).</li>
+        <li>T0 on board B to terminal R1 on board A: <strong>beep</strong>. Same for T1–T7 to R2–R8.</li>
+        <li>Neighbouring strobes (T0 to T1, and so on) on board B: <strong>no beep</strong>.</li>
+        <li>Pick five A ↔ B wires and beep end to end, header socket to 2104 leg.</li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:10px">
+      <h3>First power-up</h3>
+      <ul>
+        <li>Teensy in, USB end to the left, every pin in its socket. Keyboard cables off.</li>
+        <li>Plug in USB. The LED should blink as before, and nothing should get warm.</li>
+        <li>Flash the firmware, unplug, connect the keyboard cables and the pedal wires, plug back in.</li>
+        <li>Press every key and pedal once. Send <code>s</code> in the serial monitor for a count, or watch Hauptwerk's MIDI monitor.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="firmware">
+  <h2>Firmware</h2>
+  <p><code>breadboard_midi</code> runs unchanged: stage 1 uses the same Teensy pins as the breadboard. Hauptwerk sees "LD-34 Console" with Great on channel 1, Swell on 2 and pedals on 4. Man III, pistons and expression come with later firmware.</p>
+<pre>arduino-cli compile --fqbn teensy:avr:teensy41:usb=serialmidi breadboard_midi
+arduino-cli upload  --fqbn teensy:avr:teensy41:usb=serialmidi -p &lt;port&gt; breadboard_midi
+# on the Mac: build with --output-dir and flash with teensy_loader_cli, as in the breadboard guide</pre>
+  <div class="flag"><strong>3.3 V only.</strong> Nothing in stage 1 needs power. Leave VIN, the 3.3V pins and pin 13 unconnected.</div>
+</section>
+
+<section id="parts">
+  <h2>Parts for stage 1</h2>
+  <p>Everything here is already on the full parts list; stage 1 just uses part of it.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Qty</th><th>Part</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">2</td><td>ElectroCookie full-size solderable breadboard (from the 3-pack)</td><td>boards A and B; the third is board C later</td></tr>
+      <tr><td class="mono">2</td><td>Female header 1×24, 2.54 mm</td><td>Teensy socket</td></tr>
+      <tr><td class="mono">4</td><td>Adafruit 2104 IDC breakout (the breadboard's four can be reused)</td><td>keyboard sockets</td></tr>
+      <tr><td class="mono">4</td><td>New keyboard cables (Micro-MaTch to IDC), already made</td><td>Great and Swell plugs</td></tr>
+      <tr><td class="mono">6</td><td>2-way screw terminal, 5.08 mm</td><td>pedal R1–R8, C1–C4</td></tr>
+      <tr><td class="mono">1</td><td>100 nF ceramic capacitor</td><td>Teensy 3.3V to GND at A-2i/3i</td></tr>
+      <tr><td class="mono">—</td><td>22 AWG solid-core wire: blue, yellow, green, orange</td><td>60 wires</td></tr>
+      <tr><td class="mono">8 + 8</td><td>M3 nylon standoffs and screws; plywood base</td><td>mounting A and B</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="later">
+  <h2>Adding the rest later</h2>
+  <p>Each later stage only adds parts and wires, in holes stage 1 left empty. To solder underneath a board you have already mounted, take it off its standoffs and turn it over on the slack loop left in the wires between boards. The full <a href="https://claude.ai/artifact/FnnrgRFZz116PMvS9NxHrP">build guide</a> has every drawing and list; ticks are kept separately on each page.</p>
+  <div class="tw"><table id="laterT"></table></div>
+</section>
+</main>
+</div>
