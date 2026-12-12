@@ -176,8 +176,8 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
   <div class="tw"><table>
     <thead><tr><th>Division</th><th>Console</th><th>Board B sockets</th><th>Teensy pins</th><th>MIDI channel</th></tr></thead>
     <tbody>
-      <tr><td>Man I</td><td>Great (bottom manual)</td><td>J1 rows 2–9, J2 rows 11–18</td><td class="mono">BR 8–12, 17–19</td><td class="mono">1</td></tr>
-      <tr><td>Man II</td><td>Swell (top manual)</td><td>J1 rows 22–29, J2 rows 31–38</td><td class="mono">BR 20–27</td><td class="mono">2</td></tr>
+      <tr><td>Man I</td><td>Great (bottom manual)</td><td>J1 rows 1–8, J2 rows 11–18</td><td class="mono">BR 8–12, 17–19</td><td class="mono">1</td></tr>
+      <tr><td>Man II</td><td>Swell (top manual)</td><td>J1 rows 21–28, J2 rows 31–38</td><td class="mono">BR 20–27</td><td class="mono">2</td></tr>
       <tr><td>Pedal</td><td>32-note pedalboard</td><td>board A terminals R1–R8, C1–C4</td><td class="mono">C 36, 39, 40, 41</td><td class="mono">4</td></tr>
     </tbody>
   </table></div>
@@ -199,7 +199,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
 
 <section id="boardB">
   <h2>Board B · manual board</h2>
-  <p>Four Adafruit 2104 sockets straddle the centre gap like chips. The eight strobe lines are daisy-chained: each blue wire runs from one socket's T pin to the same T pin on the next socket. Each BR pin gets one wire back to its own Teensy pin on board A. The two dashed outlines are the Man III sockets for stage 2.</p>
+  <p>Four Adafruit 2104 sockets straddle the centre gap like chips, with two empty rows between neighbours so the keyboard cables' plugs have room. The eight strobe lines are daisy-chained: each blue wire runs from one socket's T pin to the same T pin on the next socket. Each BR pin gets one wire back to its own Teensy pin on board A. The two dashed outlines are the Man III sockets for stage 2.</p>
   <div class="chips" data-board="B"></div>
   <div class="sheet" id="svgB"></div>
   <div class="note"><p style="margin:0"><strong>Socket legs</strong> (beep-checked 9 December): odd IDC pins in column e, even pins in column f, pins 1 and 2 at the lower row number, triangle toward row 1.</p></div>
@@ -237,7 +237,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
     <li><strong>Off the sockets.</strong> The keyboard cables' plugs sit on top of the 2104s, so keep wires out of the socket rows between columns d and g. The planned holes (a/b beside the Teensy, g–j beside the sockets) already keep them clear.</li>
     <li><strong>One group at a time.</strong> All of T0 along the four sockets, then T1, and so on, then the BR wires. Keep each strobe's links parallel so they are easy to trace, and beep each strobe as you finish it.</li>
   </ul>
-  <div class="note"><p style="margin:0"><strong>Keep these clear for later stages.</strong> Wires may cross holes, but soldering a new wire under an old one is awkward. Route around: board B rows 42–58 (Man III sockets) and hole h on rows 31–38 (where the Man III strobe links start); board A far side rows 27–45 (expression terminals); the holes beside Teensy pins 28–35; and A-1a, A-14h, A-15a, A-19h, A-20h (board C feed).</p></div>
+  <div class="note"><p style="margin:0"><strong>Keep these clear for later stages.</strong> Wires may cross holes, but soldering a new wire under an old one is awkward. Route around: board B rows 41–58 (Man III sockets) and hole h on rows 31–38 (where the Man III strobe links start); board A far side rows 27–45 (expression terminals); the holes beside Teensy pins 28–35; and A-1a, A-14h, A-15a, A-19h, A-20h (board C feed).</p></div>
 </section>
 
 <section id="order">
@@ -255,7 +255,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
 
   <h3>Step 1: the Great (Man I)</h3>
   <ol class="steps">
-    <li><span><strong>Solder:</strong> the two Man I sockets (rows 2 and 11 on board B); the 8 blue Teensy → Man I J1 strobe wires and the 8 blue links between the two Man I sockets; the 8 yellow Man I BR wires.</span></li>
+    <li><span><strong>Solder:</strong> the two Man I sockets (rows 1 and 11 on board B); the 8 blue Teensy → Man I J1 strobe wires and the 8 blue links between the two Man I sockets; the 8 yellow Man I BR wires.</span></li>
     <li><span><strong>Beep, Teensy out:</strong> each strobe from the Teensy header socket (pin k at A-row k+2, column c) to pin 16 − 2k on both Man I sockets: <strong>beep</strong>. Each BR wire from its 2104 leg to its Teensy header socket: <strong>beep</strong>. Any two neighbouring legs on a socket: <strong>no beep</strong>. The 3.3V/GND check again.</span></li>
     <li><span><strong>Power, no keyboards:</strong> Teensy in (USB end left), plug in USB. The LED blinks and nothing gets warm. Flash <code>breadboard_midi</code> (see <a href="#firmware">Firmware</a>). Unplug.</span></li>
     <li><span><strong>Play:</strong> plug in the Great's two cables, then USB. Open the serial monitor and send <code>r</code> to clear the counts. Play every key once, bottom to top, then send <code>s</code>. You want <code>Great: 61 presses on 61 different keys, 0 short</code>.</span></li>
@@ -265,7 +265,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
 
   <h3>Step 2: the Swell (Man II)</h3>
   <ol class="steps">
-    <li><span><strong>Solder:</strong> the two Man II sockets (rows 22 and 31); the 8 blue links from Man I J2 to Man II J1 and the 8 between the two Man II sockets; the 8 green Man II BR wires.</span></li>
+    <li><span><strong>Solder:</strong> the two Man II sockets (rows 21 and 31); the 8 blue links from Man I J2 to Man II J1 and the 8 between the two Man II sockets; the 8 green Man II BR wires.</span></li>
     <li><span><strong>Beep, Teensy out, keyboards off:</strong> each strobe from the Teensy header socket to pin 16 − 2k on both Man II sockets. Each green BR wire from its leg to its Teensy socket. Neighbouring legs on the new sockets: no beep.</span></li>
     <li><span><strong>Play:</strong> plug in all four keyboard cables. <code>r</code>, play every Swell key, <code>s</code>: <code>Swell: 61 presses on 61 different keys</code>. Play a few Great keys to check they still work.</span></li>
     <li><span><strong>Chords:</strong> hold keys on both manuals at once, <code>h</code>: exactly those keys, each on the right manual (<code>I:</code> or <code>II:</code>). Hauptwerk: channel 2.</span></li>
@@ -350,7 +350,7 @@ const TR=['VIN','GND','3.3V',23,22,21,20,19,18,17,16,15,14,13,'GND',41,40,39,38,
 function tloc(pin){let i=TL.indexOf(pin);if(i>=0)return{r:i+1,side:'near'};i=TR.indexOf(pin);return{r:i+1,side:'far'}}
 const SENSE=[[8,9,10,11,12,17,18,19],[20,21,22,23,24,25,26,27],[28,29,30,31,32,33,34,35]];
 const MAN=['Man I','Man II','Man III'], MG=['m1','m2','m3'], MCOL=['yellow','green','white'];
-const BROWS=[2,11,22,31,42,51];
+const BROWS=[1,11,21,31,41,51];  // two empty rows between sockets, for the cable plugs
 
 // ---------- pin map ----------
 // Discovered map (fatar_discovery, 6 Dec 2026): both plugs share one layout.
@@ -633,7 +633,7 @@ document.getElementById('colorLegend').innerHTML=Object.entries(COLORS).filter((
 const m3W=FB.W.filter(isM3).length, m3AB=FB.AB.filter(w=>w.g==='m3').length;
 const exW=FA.W.filter(w=>w.g!=='pedal').length;
 const L=[
-  ['2 · Man III','Board B: two 2104 sockets at rows 42 and 51; two more keyboard cables',`${m3W} blue strobe links on board B (each starts at hole h of the Man II treble strip), ${m3AB} white BR wires A ↔ B to Teensy 28–35`,'Board A: only the 8 wire ends, into the free holes beside Teensy 28–35'],
+  ['2 · Man III','Board B: two 2104 sockets at rows 41 and 51; two more keyboard cables',`${m3W} blue strobe links on board B (each starts at hole h of the Man II treble strip), ${m3AB} white BR wires A ↔ B to Teensy 28–35`,'Board A: only the 8 wire ends, into the free holes beside Teensy 28–35'],
   ['3 · Expression','Board A: five 2-way terminals at far rows 27–45 (E1–E3, spare), three 100 nF capacitors',`${exW} wires on board A: 3 purple wipers, 3 red and 3 black for 3.3V and GND`,'Board B untouched'],
   ['4 · Pistons and toe studs','Board C, complete: six 74HC165 in sockets, 48 resistors, headers, capacitors',`${FC.W.length} wires on board C, ${FC.AC.length} wires A → C (3.3V, GND, LOAD pin 13, CLK 37, DATA 38) into free holes A-15a, A-1a, A-14h, A-20h, A-19h`,'Boards A and B untouched apart from those 5 holes'],
 ];

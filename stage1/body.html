@@ -33,8 +33,8 @@
   <div class="tw"><table>
     <thead><tr><th>Division</th><th>Console</th><th>Board B sockets</th><th>Teensy pins</th><th>MIDI channel</th></tr></thead>
     <tbody>
-      <tr><td>Man I</td><td>Great (bottom manual)</td><td>J1 rows 2–9, J2 rows 11–18</td><td class="mono">BR 8–12, 17–19</td><td class="mono">1</td></tr>
-      <tr><td>Man II</td><td>Swell (top manual)</td><td>J1 rows 22–29, J2 rows 31–38</td><td class="mono">BR 20–27</td><td class="mono">2</td></tr>
+      <tr><td>Man I</td><td>Great (bottom manual)</td><td>J1 rows 1–8, J2 rows 11–18</td><td class="mono">BR 8–12, 17–19</td><td class="mono">1</td></tr>
+      <tr><td>Man II</td><td>Swell (top manual)</td><td>J1 rows 21–28, J2 rows 31–38</td><td class="mono">BR 20–27</td><td class="mono">2</td></tr>
       <tr><td>Pedal</td><td>32-note pedalboard</td><td>board A terminals R1–R8, C1–C4</td><td class="mono">C 36, 39, 40, 41</td><td class="mono">4</td></tr>
     </tbody>
   </table></div>
@@ -56,7 +56,7 @@
 
 <section id="boardB">
   <h2>Board B · manual board</h2>
-  <p>Four Adafruit 2104 sockets straddle the centre gap like chips. The eight strobe lines are daisy-chained: each blue wire runs from one socket's T pin to the same T pin on the next socket. Each BR pin gets one wire back to its own Teensy pin on board A. The two dashed outlines are the Man III sockets for stage 2.</p>
+  <p>Four Adafruit 2104 sockets straddle the centre gap like chips, with two empty rows between neighbours so the keyboard cables' plugs have room. The eight strobe lines are daisy-chained: each blue wire runs from one socket's T pin to the same T pin on the next socket. Each BR pin gets one wire back to its own Teensy pin on board A. The two dashed outlines are the Man III sockets for stage 2.</p>
   <div class="chips" data-board="B"></div>
   <div class="sheet" id="svgB"></div>
   <div class="note"><p style="margin:0"><strong>Socket legs</strong> (beep-checked 9 December): odd IDC pins in column e, even pins in column f, pins 1 and 2 at the lower row number, triangle toward row 1.</p></div>
@@ -94,7 +94,7 @@
     <li><strong>Off the sockets.</strong> The keyboard cables' plugs sit on top of the 2104s, so keep wires out of the socket rows between columns d and g. The planned holes (a/b beside the Teensy, g–j beside the sockets) already keep them clear.</li>
     <li><strong>One group at a time.</strong> All of T0 along the four sockets, then T1, and so on, then the BR wires. Keep each strobe's links parallel so they are easy to trace, and beep each strobe as you finish it.</li>
   </ul>
-  <div class="note"><p style="margin:0"><strong>Keep these clear for later stages.</strong> Wires may cross holes, but soldering a new wire under an old one is awkward. Route around: board B rows 42–58 (Man III sockets) and hole h on rows 31–38 (where the Man III strobe links start); board A far side rows 27–45 (expression terminals); the holes beside Teensy pins 28–35; and A-1a, A-14h, A-15a, A-19h, A-20h (board C feed).</p></div>
+  <div class="note"><p style="margin:0"><strong>Keep these clear for later stages.</strong> Wires may cross holes, but soldering a new wire under an old one is awkward. Route around: board B rows 41–58 (Man III sockets) and hole h on rows 31–38 (where the Man III strobe links start); board A far side rows 27–45 (expression terminals); the holes beside Teensy pins 28–35; and A-1a, A-14h, A-15a, A-19h, A-20h (board C feed).</p></div>
 </section>
 
 <section id="order">
@@ -112,7 +112,7 @@
 
   <h3>Step 1: the Great (Man I)</h3>
   <ol class="steps">
-    <li><span><strong>Solder:</strong> the two Man I sockets (rows 2 and 11 on board B); the 8 blue Teensy → Man I J1 strobe wires and the 8 blue links between the two Man I sockets; the 8 yellow Man I BR wires.</span></li>
+    <li><span><strong>Solder:</strong> the two Man I sockets (rows 1 and 11 on board B); the 8 blue Teensy → Man I J1 strobe wires and the 8 blue links between the two Man I sockets; the 8 yellow Man I BR wires.</span></li>
     <li><span><strong>Beep, Teensy out:</strong> each strobe from the Teensy header socket (pin k at A-row k+2, column c) to pin 16 − 2k on both Man I sockets: <strong>beep</strong>. Each BR wire from its 2104 leg to its Teensy header socket: <strong>beep</strong>. Any two neighbouring legs on a socket: <strong>no beep</strong>. The 3.3V/GND check again.</span></li>
     <li><span><strong>Power, no keyboards:</strong> Teensy in (USB end left), plug in USB. The LED blinks and nothing gets warm. Flash <code>breadboard_midi</code> (see <a href="#firmware">Firmware</a>). Unplug.</span></li>
     <li><span><strong>Play:</strong> plug in the Great's two cables, then USB. Open the serial monitor and send <code>r</code> to clear the counts. Play every key once, bottom to top, then send <code>s</code>. You want <code>Great: 61 presses on 61 different keys, 0 short</code>.</span></li>
@@ -122,7 +122,7 @@
 
   <h3>Step 2: the Swell (Man II)</h3>
   <ol class="steps">
-    <li><span><strong>Solder:</strong> the two Man II sockets (rows 22 and 31); the 8 blue links from Man I J2 to Man II J1 and the 8 between the two Man II sockets; the 8 green Man II BR wires.</span></li>
+    <li><span><strong>Solder:</strong> the two Man II sockets (rows 21 and 31); the 8 blue links from Man I J2 to Man II J1 and the 8 between the two Man II sockets; the 8 green Man II BR wires.</span></li>
     <li><span><strong>Beep, Teensy out, keyboards off:</strong> each strobe from the Teensy header socket to pin 16 − 2k on both Man II sockets. Each green BR wire from its leg to its Teensy socket. Neighbouring legs on the new sockets: no beep.</span></li>
     <li><span><strong>Play:</strong> plug in all four keyboard cables. <code>r</code>, play every Swell key, <code>s</code>: <code>Swell: 61 presses on 61 different keys</code>. Play a few Great keys to check they still work.</span></li>
     <li><span><strong>Chords:</strong> hold keys on both manuals at once, <code>h</code>: exactly those keys, each on the right manual (<code>I:</code> or <code>II:</code>). Hauptwerk: channel 2.</span></li>
