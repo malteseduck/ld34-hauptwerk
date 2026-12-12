@@ -98,6 +98,7 @@ svg .dim{opacity:.4}
 <section id="probe" class="card">
   <p class="tag">Test 2 · bench/probe</p>
   <h2>Pedalboard and piston harness</h2>
+  <p>A <em>harness</em> here is the bundle of wires, ending in a plug, that runs from the pedalboard (or from the pistons and stops) to the old Hardware Tutti in the console. There are two: the pedalboard cable and the 10-pin piston cable. You unplug each from the Tutti and test it on its own.</p>
   <p>The probe finds which wire pairs close when you press a pedal or piston and which way any diode points. The pedalboard decides how board A is wired: the encoder shares the 8 pedal <em>row</em> wires with the manuals' T lines (Teensy 0–7, read with pull-ups) and drives the 4 <em>columns</em> low, so it needs every pedal diode's <strong>anode on its row wire</strong>.</p>
   <div class="seg" role="group" aria-label="Drawing style"><button data-v="d" aria-pressed="true">Diagram</button><button data-v="b" aria-pressed="false">Breadboard</button></div>
   <figure class="v-b"><div class="sheet" id="bbProbe"></div>
