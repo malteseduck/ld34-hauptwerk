@@ -18,6 +18,7 @@ DIY Teensy 4.1 USB-MIDI encoder for an LD-34 organ console (three Fatar manuals,
 - `breadboard-guide.html` — temporary no-solder hookup of Great (Man I), Swell (Man II) and the pedalboard on one 830-hole breadboard, on the final pin map, running `bench/matrix_test`. Teensy in rows 1–24 (columns c/g, USB off row 1), 2104 sockets at rows 26/36/46/56; every jumper goes into a breadboard hole, none onto the Teensy, so it lifts out. Strobes daisy-chain Teensy → socket i/j holes → pedal rows. Published at https://claude.ai/artifact/FENQobnQvbwRAR9dryABcD (republish after edits so the iPad copy stays current).
 - `bench/pedal_order/` — pedal order finder (usb=serial): press the 32 pedals low C to top G, prints `PED_KEY[4][8]` (pedal 0–31 per column/row).
 - `breadboard_midi/` — MIDI firmware for the breadboard hookup (usb=serialmidi, USB name "LD-34 Console" via `name.c`): matrix_test's scan + `PED_KEY` table from `pedal_order`. Great ch 1, Swell ch 2, Pedal ch 4. Pedal order found 2026-12-10: pedal = column×8 + (7 − T), i.e. C1 (pin 36) = C2–G2 … C4 (pin 41) = C4–G4. Flashed and running on the breadboard 2026-12-10.
+- `bench/usb_watch.py` — plays a trumpet when a Teensy connects over USB, a beep when it drops, a buzz when Windows sees it but cannot identify it (loose plug / bad cable). `python bench/usb_watch.py`; standard library only, Windows and macOS (macOS untested).
 - `bench/shiftreg-explained.html` — illustrated explainer of the 74HC165 piston/stop chain (local only).
 
 ## Key facts and decisions
