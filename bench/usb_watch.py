@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Hear a Teensy's USB connection: useful for finding a loose plug or bad cable.
 
-  trumpet fanfare = Teensy connected
+  soft chime      = Teensy connected (two quick rising notes)
   low beep        = disconnected
   buzz            = something is plugged in but cannot identify itself (Windows only)
 
-Usage:  python bench/usb_watch.py [--minutes N] [--demo]     Ctrl+C stops it.
+Usage:  uv run bench/usb_watch.py [--minutes N] [--demo]     Ctrl+C stops it.
 
 Standard library only. Windows and macOS. Any PJRC device (USB vendor 16C0) counts,
 whatever sketch it runs. It only looks at the device list and never opens the port.
@@ -27,16 +27,17 @@ RATE = 22050
 WINDOWS = sys.platform == "win32"
 MAC = sys.platform == "darwin"
 
-# name: (brass timbre?, [(frequency in Hz, seconds), ...])
+# name: (timbre, [(frequency in Hz, seconds), ...])
 SOUNDS = {
-    "connected": (True, [(392, .13), (523.25, .13), (659.25, .13), (783.99, .28),
-                         (659.25, .13), (783.99, .6)]),
-    "disconnected": (False, [(330, .3)]),
-    "unidentified": (True, [(110, .12), (0, .06), (110, .12), (0, .06), (110, .12)]),
+    "connected": ("chime", [(659.25, .11), (880, .4)]),
+    "disconnected": ("beep", [(330, .3)]),
+    "unidentified": ("brass", [(110, .12), (0, .06), (110, .12), (0, .06), (110, .12)]),
 }
 
 
-def make_wav(brass, notes):
+def make_wav(timbre, notes):
+    brass = timbre == "brass"
+    peak = {"brass": 6500, "beep": 14000, "chime": 6000}[timbre]
     samples = []
     harmonics = 10 if brass else 2
     for freq, secs in notes:
@@ -44,13 +45,15 @@ def make_wav(brass, notes):
         for k in range(count):
             t = k / RATE
             env = min(1, t / .03) * min(1, (count - k) / RATE / .04)
+            if timbre == "chime":
+                env *= math.exp(-7 * t)  # dies away like a struck bell
             vibrato = .04 * math.sin(2 * math.pi * 5.5 * t) if brass else 0
             v = 0
             for h in range(1, harmonics + 1):
                 # brass: the upper harmonics swell in after the lower ones
                 amp = env ** (1 + h * .3) / h ** .8 if brass else env / h ** 2
                 v += amp * math.sin(h * (2 * math.pi * freq * t + vibrato))
-            v *= 6500 if brass else 14000
+            v *= peak
             samples.append(max(-32767, min(32767, int(v))))
     out = io.BytesIO()
     with wave.open(out, "wb") as w:
@@ -65,10 +68,10 @@ class Player:
     def __init__(self, folder):
         self.paths = {}
         self.proc = None
-        for name, (brass, notes) in SOUNDS.items():
+        for name, (timbre, notes) in SOUNDS.items():
             path = os.path.join(folder, name + ".wav")
             with open(path, "wb") as f:
-                f.write(make_wav(brass, notes))
+                f.write(make_wav(timbre, notes))
             self.paths[name] = path
 
     def play(self, name, wait=False):

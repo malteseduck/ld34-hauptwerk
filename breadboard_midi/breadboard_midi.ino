@@ -13,6 +13,7 @@
 // BUILD:  arduino-cli compile --fqbn teensy:avr:teensy41:usb=serialmidi breadboard_midi
 //
 // Serial commands as in matrix_test (h held, s stats, v verbose, m MIDI on/off, ? help).
+// b = short test (keys and pedals UP): every pin against every other, GND and 3V3.
 // Verbose starts OFF here; send v to see each key in words.
 
 #include <Arduino.h>
@@ -134,12 +135,68 @@ void stats() {
   Serial.println("appears when pressed means a missing BR or T wire (see drive/read pins).\n");
 }
 
+// ---------- short test ----------
+// Every Teensy pin except 13 (LED), whether wired or not, so a jumper in the wrong row shows too.
+// Keys must be UP: a held key joins its BR and T lines through its diode and looks like a short.
+String pinLabel(uint8_t p) {
+  String s = "pin " + String(p);
+  if (p < 8) return s + " (T" + String(p) + ")";
+  for (uint8_t i = 0; i < NDRV; i++) if (drv[i].pin == p) {
+    String d = DIV[drv[i].div]; d.trim();
+    return s + " (" + d + (drv[i].div < 3 ? " BR" + String(drv[i].grp) : " C" + String(drv[i].grp + 1)) + ")";
+  }
+  return s + " (not used here)";
+}
+
+void shortTest() {
+  constexpr uint8_t NP = 42;
+  bool bad[NP] = {false};
+  int found = 0;
+  Serial.println("Short test: keep all keys and pedals UP...");
+  // Rails first. A pin tied to a rail is never driven in the pair test below.
+  for (uint8_t p = 0; p < NP; p++) if (p != 13) pinMode(p, INPUT_PULLUP);
+  delay(5);
+  for (uint8_t p = 0; p < NP; p++) if (p != 13 && !digitalRead(p)) {
+    bad[p] = true; found++;
+    Serial.printf("  SHORT: %s to GND\n", pinLabel(p).c_str());
+  }
+  for (uint8_t p = 0; p < NP; p++) if (p != 13) pinMode(p, INPUT_PULLDOWN);
+  delay(5);
+  for (uint8_t p = 0; p < NP; p++) if (p != 13 && !bad[p] && digitalRead(p)) {
+    bad[p] = true; found++;
+    Serial.printf("  SHORT: %s to 3V3\n", pinLabel(p).c_str());
+  }
+  // Pairs: pull one pin LOW, see which others follow. Both directions, so a one-way
+  // (diode) path is told apart from a plain short.
+  static bool low[NP][NP];
+  memset(low, 0, sizeof low);
+  for (uint8_t p = 0; p < NP; p++) if (p != 13) pinMode(p, INPUT_PULLUP);
+  delay(5);
+  for (uint8_t a = 0; a < NP; a++) {
+    if (a == 13 || bad[a]) continue;
+    pinMode(a, OUTPUT); digitalWrite(a, LOW);
+    delay(1);
+    for (uint8_t b = 0; b < NP; b++) if (b != a && b != 13 && !bad[b]) low[a][b] = !digitalRead(b);
+    pinMode(a, INPUT_PULLUP);
+    delay(1);
+  }
+  for (uint8_t a = 0; a < NP; a++) for (uint8_t b = a + 1; b < NP; b++) {
+    if (!low[a][b] && !low[b][a]) continue;
+    found++;
+    Serial.printf("  %s: %s to %s\n", low[a][b] && low[b][a] ? "SHORT" : "ONE-WAY (diode: key held or stuck contact?)",
+                  pinLabel(a).c_str(), pinLabel(b).c_str());
+  }
+  if (found) Serial.printf("Short test: %d problem(s) found.\n", found);
+  else Serial.println("Short test: no shorts found (pins 0-41 except 13, against each other, GND and 3V3).");
+}
+
 void handle(String l) {
   l.trim();
   if (!l.length()) return;
   long v = l.substring(1).toInt();
   switch (l[0]) {
     case 'h': listHeld(); break;
+    case 'b': shortTest(); break;
     case 's': stats(); break;
     case 'v': verbose = !verbose; Serial.printf("verbose %s\n", verbose ? "on" : "off"); break;
     case 'm': midiOn = !midiOn; Serial.printf("MIDI %s\n", midiOn ? "on" : "off"); break;
@@ -148,7 +205,7 @@ void handle(String l) {
     case 'd': if (v >= 1 && v <= 500) settleUs = v; Serial.printf("settle %lu us\n", settleUs); break;
     case 'k': if (v >= 1 && v <= 50) debMs = v; Serial.printf("debounce %lu ms\n", debMs); break;
     case 'n': if (v >= 0 && v <= 67) baseNote = v; Serial.printf("lowest manual note %d (%s)\n", baseNote, noteName(baseNote)); break;
-    default: Serial.println("h=held s=stats v=verbose m=midi r=reset d<us>=settle k<ms>=debounce n<note>=lowest note");
+    default: Serial.println("b=short test h=held s=stats v=verbose m=midi r=reset d<us>=settle k<ms>=debounce n<note>=lowest note");
   }
 }
 
