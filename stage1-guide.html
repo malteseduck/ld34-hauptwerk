@@ -138,6 +138,8 @@ section,header{scroll-margin-top:64px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
 tr.have td{color:var(--muted)} tr.have td:nth-child(5){text-decoration:line-through} tr.have td.pic svg{opacity:.45}
 td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;background:#f6f7f5;border-radius:6px;box-shadow:0 0 0 1px var(--rule)}
+.photo{margin:0;max-width:520px} .photo img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule)}
+.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body>
@@ -148,6 +150,7 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
     <li><a href="#overview">What stage 1 is</a></li>
     <li class="grp"><a href="#boardA">Board A · Teensy</a></li>
     <li><a href="#boardB">Board B · manuals</a></li>
+    <li><a href="#boardD">Board D · pedal end</a></li>
     <li><a href="#harness">Wires A ↔ B</a></li>
     <li><a href="#console">Connecting the console</a></li>
     <li><a href="#howto">How to lay the wires</a></li>
@@ -169,7 +172,8 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
     <li><strong>Board A (Teensy board):</strong> the two Teensy headers, the decoupling capacitor, and the six screw terminals for the pedalboard (R1–R8 near side, C1–C4 far side). The expression terminals are left out, and so is their row of parts.</li>
     <li><strong>Board B (manual board):</strong> four of the six 2104 sockets (Man I and Man II, bass and treble) and the strobe chain between them. The two Man III positions stay empty.</li>
     <li><strong>Board C (stops board):</strong> not built yet. Leave room for it on the base.</li>
-    <li><strong>60 wires</strong> in all: 12 on board A, 24 on board B, 24 between them. That is the same count as the breadboard hookup, and the same signals on the same Teensy pins.</li>
+    <li><strong>Board D (pedal-end breakout):</strong> the pedal section only. The organ's 1051 plug pushes onto it, and a long cable runs from its screw terminals to board A. The expression section comes in stage 3 and the toe studs in stage 4; both stay empty for now.</li>
+    <li><strong>60 wires</strong> on and between boards A and B: 12 on A, 24 on B, 24 between them, plus 12 short links on board D. The 60 are the same count as the breadboard hookup, and the same signals on the same Teensy pins.</li>
     <li>No power or ground wires at all in this stage: the manuals and pedals use the Teensy's own pull-ups, as on the breadboard.</li>
   </ul>
   <div class="note"><p style="margin:0"><strong>Why nothing has to be redone.</strong> The strobe chain on board B runs Man I bass → Man I treble → Man II bass → Man II treble → Man III. Stage 1 stops at Man II treble. Each strobe enters that socket's strip through hole g; the full build's next link leaves from hole h of the same strip, which stays free. Man III's eight BR wires go to Teensy pins 28–35, which nothing uses now. The expression and stops parts all go in holes that stage 1 leaves empty.</p></div>
@@ -209,6 +213,21 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
   <div class="tw"><table id="wiresB"></table></div>
 </section>
 
+<section id="boardD">
+  <h2>Board D · pedal-end breakout, pedal section</h2>
+  <p>Board D sits down by the pedalboard. The organ's 1051 plug pushes onto its header, uncut; 12 short links lead to 12 screw terminals; two CAT5 cables run from there to the pedal terminals on board A. No chips, no power, no ground. The faded areas are for the expression plugs (stage 3) and the toe studs (stage 4): leave them empty.</p>
+  <div class="sheet" id="svgD"></div>
+  <p class="hint">The dashed box around the header is the space the plug covers. Small numbers: 1051 positions. Labels along the top: board D terminal → board A terminal.</p>
+  <div class="note"><p style="margin:0"><strong>Which way round the plug goes.</strong> The white, grey and purple wires at row 5, the brown/white group at row 23. A plain header lets the plug go on backwards, so mark row 5 with paint. Backwards does no damage; the pedals just play wrong notes or nothing.</p></div>
+  <h3>Parts on board D</h3>
+  <div class="tw"><table id="partsD1"></table></div>
+  <h3>Wires on board D</h3>
+  <div class="tw"><table id="wiresD"></table></div>
+  <h3>Long cable: board D → board A</h3>
+  <p class="prose">Two CAT5 cables, 12 cores used and 4 spare. Cut the spares short and leave them unconnected. Tie the cable down beside the terminals at both ends so a tug never reaches the screws. The colours are only a suggestion; the terminal names are what matters.</p>
+  <div class="tw"><table id="cableD"></table></div>
+</section>
+
 <section id="harness">
   <h2>Wires between boards A and B</h2>
   <p>Mount both boards on the base first. Then cut each wire long enough that either board can be unscrewed and turned over without unsoldering anything: about 10–15 cm of slack, gathered into a loop. Later stages need that, because every one of them solders underneath a board that is already mounted. Solid-core 22 AWG. Bundle the wires with ties every 5–10 cm and label both ends.</p>
@@ -224,12 +243,12 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
     </div>
     <div style="display:grid;gap:10px">
       <h3>Pedalboard</h3>
-      <p class="prose">Connector 1051: positions 1–8 (the left eight wires) to terminals R1–R8 in order, positions 16–19 (the right four) to C1–C4 in order. That is the same order as on the breadboard, so the pedal table already in <code>breadboard_midi</code> stays right. Never cut the organ's connector: it plugs onto the pedal-end breakout from the build guide, whose screw terminals carry the long cable to board A. Stage 1 needs only its 1051 half; the toe-stud half comes with board C.</p>
+      <p class="prose">Connector 1051: push it onto board D. From there, positions 1–8 (the left eight wires) go to terminals R1–R8 in order, and positions 16–19 (the right four) to C1–C4 in order. That is the same order as on the breadboard, so the pedal table already in <code>breadboard_midi</code> stays right. Never cut the organ's connector: it plugs onto <a href="#boardD">board D</a>, whose screw terminals carry the long cable to board A.</p>
     </div>
   </div>
   <h3>Pedalboard: connector 1051 position → terminal</h3>
   <div class="tw"><table><thead><tr><th>1051 position</th><th>Wire</th><th>Matrix line</th><th>Terminal</th><th>Board A hole</th><th>Teensy pin</th></tr></thead><tbody><tr><td class="mono">1</td><td>white</td><td>row 1</td><td class="mono">R1</td><td class="mono">A-27a</td><td class="mono">0 (T0)</td></tr><tr><td class="mono">2</td><td>grey</td><td>row 2</td><td class="mono">R2</td><td class="mono">A-29a</td><td class="mono">1 (T1)</td></tr><tr><td class="mono">3</td><td>purple</td><td>row 3</td><td class="mono">R3</td><td class="mono">A-31a</td><td class="mono">2 (T2)</td></tr><tr><td class="mono">4</td><td>blue</td><td>row 4</td><td class="mono">R4</td><td class="mono">A-33a</td><td class="mono">3 (T3)</td></tr><tr><td class="mono">5</td><td>green</td><td>row 5</td><td class="mono">R5</td><td class="mono">A-35a</td><td class="mono">4 (T4)</td></tr><tr><td class="mono">6</td><td>yellow</td><td>row 6</td><td class="mono">R6</td><td class="mono">A-37a</td><td class="mono">5 (T5)</td></tr><tr><td class="mono">7</td><td>orange</td><td>row 7</td><td class="mono">R7</td><td class="mono">A-39a</td><td class="mono">6 (T6)</td></tr><tr><td class="mono">8</td><td>red</td><td>row 8</td><td class="mono">R8</td><td class="mono">A-41a</td><td class="mono">7 (T7)</td></tr><tr><td class="mono">9–15</td><td colspan="5">empty</td></tr><tr><td class="mono">16</td><td>white or brown</td><td>column 1</td><td class="mono">C1</td><td class="mono">A-47j</td><td class="mono">36</td></tr><tr><td class="mono">17</td><td>white or brown</td><td>column 2</td><td class="mono">C2</td><td class="mono">A-49j</td><td class="mono">39</td></tr><tr><td class="mono">18</td><td>white or brown</td><td>column 3</td><td class="mono">C3</td><td class="mono">A-51j</td><td class="mono">40</td></tr><tr><td class="mono">19</td><td>white or brown</td><td>column 4</td><td class="mono">C4</td><td class="mono">A-53j</td><td class="mono">41</td></tr></tbody></table></div>
-  <p class="hint">Positions count from the left, as in the bench probe: the left eight wires are 1–8. The four column wires are three white and one brown; their order was not recorded. Never cut the organ's connector: it plugs onto the pedal-end breakout from the build guide, whose screw terminals carry the long cable to board A. Stage 1 needs only its 1051 half; the toe-stud half comes with board C. Keep this exact order: the <code>PED_KEY</code> table in <code>breadboard_midi</code> (found 10 December) assumes it.</p>
+  <p class="hint">Positions count from the left, as in the bench probe: the left eight wires are 1–8. The four column wires are three white and one brown; their order was not recorded. Never cut the organ's connector: it plugs onto <a href="#boardD">board D</a>, whose screw terminals carry the long cable to board A. Keep this exact order: the <code>PED_KEY</code> table in <code>breadboard_midi</code> (found 10 December) assumes it.</p>
 </section>
 
 <section id="howto">
@@ -278,8 +297,10 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
   <ol class="steps">
     <li><span><strong>Solder:</strong> the four near-side screw terminals (R1–R8, rows 27–41, entries facing you) and the two far-side ones at rows 47–53 (C1–C4, entries facing away); the 8 blue T → R wires and the 4 orange column wires on board A. Leave far rows 27–45 empty.</span></li>
     <li><span><strong>Beep, Teensy out:</strong> terminal R1 to the Teensy pin 0 header socket, R2 to pin 1 … R8 to pin 7. C1 to pin 36, C2 to 39, C3 to 40, C4 to 41. Neighbouring terminals: no beep.</span></li>
-    <li><span><strong>Connect</strong> connector 1051: positions 1–8 to R1–R8, positions 16–19 to C1–C4, in order.</span></li>
-    <li><span><strong>Play:</strong> <code>r</code>, press every pedal once from low C to top G, <code>s</code>: <code>Pedal: 32 presses on 32 different keys</code>. Send <code>v</code> and press a few pedals: the note names must climb with the pedals. If they do not, a pedal wire went to the wrong terminal; rerun <code>bench/pedal_order</code> as in the breadboard guide.</span></li>
+    <li><span><strong>Board D:</strong> solder the 1×19 header in column c, rows 5–23 (long pins up), the six screw terminals at far rows 3–25 (entries facing away) and the 12 links. Beep each header pin to its terminal; neighbouring pins: no beep.</span></li>
+    <li><span><strong>Cable:</strong> connect the 12 cores from board D to board A, following the cable list. Teensy still out, 1051 still off, beep the whole way: D-5c to A-2c, D-6c to A-3c … D-12c to A-9c; D-20c to A-21g; D-21c to A-18g; D-22c to A-17g; D-23c to A-16g. Neighbouring pins: no beep.</span></li>
+    <li><span><strong>Connect</strong> the 1051 plug to board D, white/grey/purple end at row 5. Put the Teensy back in, then plug in USB.</span></li>
+    <li><span><strong>Play:</strong> <code>r</code>, press every pedal once from low C to top G, <code>s</code>: <code>Pedal: 32 presses on 32 different keys</code>. Send <code>v</code> and press a few pedals: the note names must climb with the pedals. If they do not, a pedal wire went to the wrong terminal; rerun <code>bench/pedal_order</code> as in the breadboard guide. If extra pedals show up only with the long cable, send <code>d30</code> to give the lines longer to settle (30 µs instead of 10).</span></li>
     <li><span><strong>Everything at once:</strong> hold a pedal and keys on both manuals, <code>h</code>. Hauptwerk: channel 4.</span></li>
   </ol>
 
@@ -307,15 +328,16 @@ arduino-cli upload  --fqbn teensy:avr:teensy41:usb=serialmidi -p &lt;port&gt; br
   <div class="tw"><table>
     <thead><tr><th>Qty</th><th>Part</th><th>Used for</th></tr></thead>
     <tbody>
-      <tr><td class="mono">2</td><td>ElectroCookie full-size solderable breadboard (from the 3-pack)</td><td>boards A and B; the third is board C later</td></tr>
+      <tr><td class="mono">3</td><td>ElectroCookie full-size solderable breadboard (the 3-pack; board D needs a 63-row board later)</td><td>boards A, B and D; buy one more for board C later</td></tr>
       <tr><td class="mono">2</td><td>Female header 1×24, 2.54 mm</td><td>Teensy socket</td></tr>
       <tr><td class="mono">4</td><td>Adafruit 2104 IDC breakout (the breadboard's four can be reused)</td><td>keyboard sockets</td></tr>
       <tr><td class="mono">4</td><td>New keyboard cables (Micro-MaTch to IDC), already made</td><td>Great and Swell plugs</td></tr>
-      <tr><td class="mono">6</td><td>2-way screw terminal, 5.08 mm</td><td>pedal R1–R8, C1–C4</td></tr>
-      <tr><td class="mono">1</td><td>Pedal-end breakout, 1051 half: stripboard piece, male header to suit 1051, 12 screw terminals, 12-core cable (two CAT5)</td><td>connector 1051 to R1–R8, C1–C4, uncut</td></tr>
+      <tr><td class="mono">12</td><td>2-way screw terminal, 5.08 mm</td><td>board A: R1–R8, C1–C4 (6); board D: P1–P8, P16–P19 (6)</td></tr>
+      <tr><td class="mono">1</td><td>Male header 1×19, 2.54 mm (cut from a 1×40)</td><td>1051 plug, board D</td></tr>
+      <tr><td class="mono">2 runs</td><td>CAT5 or CAT5e cable, solid core; measure the run first</td><td>board D to board A, 12 cores</td></tr>
       <tr><td class="mono">1</td><td>100 nF ceramic capacitor</td><td>Teensy 3.3V to GND at A-2i/3i</td></tr>
-      <tr><td class="mono">—</td><td>22 AWG solid-core wire: blue, yellow, green, orange</td><td>60 wires</td></tr>
-      <tr><td class="mono">8 + 8</td><td>M3 nylon standoffs and screws; plywood base</td><td>mounting A and B</td></tr>
+      <tr><td class="mono">—</td><td>22 AWG solid-core wire: blue, yellow, green, orange</td><td>60 wires, plus 12 links on board D (blue, orange)</td></tr>
+      <tr><td class="mono">12 + 12</td><td>M3 nylon standoffs and screws; plywood base</td><td>mounting A, B and D</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -335,11 +357,11 @@ const COLORS={
   red:['var(--w-red)','Red','3.3 V'], black:['var(--w-black)','Black','GND'],
   blue:['var(--w-blue)','Blue','T0–T7, read by the Teensy (manuals and pedal rows)'],
   yellow:['var(--w-yellow)','Yellow','Manual I BR drive'], green:['var(--w-green)','Green','Manual II BR drive'],
-  white:['var(--w-white)','White','Manual III BR drive'], orange:['var(--w-orange)','Orange','pedal columns; shift DATA'],
-  purple:['var(--w-purple)','Purple','expression wipers'], brown:['var(--w-brown)','Brown','shift LOAD'],
-  grey:['var(--w-grey)','Grey','shift CLK']};
-const GROUPS={power:'3.3 V / GND',strobe:'Strobes',m1:'Manual I',m2:'Manual II',m3:'Manual III',pedal:'Pedal',expr:'Expression',sr:'Shift chain',cap:'Capacitors'};
-const GCOL={power:'red',strobe:'blue',m1:'yellow',m2:'green',m3:'white',pedal:'orange',expr:'purple',sr:'grey',cap:'black'};
+  white:['var(--w-white)','White','Manual III BR drive'], orange:['var(--w-orange)','Orange','pedal columns (boards A and D); shift DATA'],
+  purple:['var(--w-purple)','Purple','expression wipers (boards A and D)'], brown:['var(--w-brown)','Brown','shift LOAD'],
+  grey:['var(--w-grey)','Grey','shift CLK; toe studs on board D']};
+const GROUPS={power:'3.3 V / GND',strobe:'Strobes',m1:'Manual I',m2:'Manual II',m3:'Manual III',pedal:'Pedal',expr:'Expression',sr:'Shift chain',toe:'Toe studs',cap:'Capacitors'};
+const GCOL={power:'red',strobe:'blue',m1:'yellow',m2:'green',m3:'white',pedal:'orange',expr:'purple',sr:'grey',toe:'grey',cap:'black'};
 void Object.values(COLORS).map(([v,n,u])=>`<div><span class="sw" style="background:${v}"></span><span><strong>${n}</strong> · ${u}</span></div>`).join('');
 
 // ---------- geometry ----------
@@ -479,6 +501,45 @@ function buildC(){
   return{W,C,AC};
 }
 
+// Board D, pedal-end breakout: organ plugs on near column c, screw terminals on far column j, one short link per signal.
+// Plug position n sits at row D1051+n / DTOE+n. The expression and toe-stud plugs are read from photos and still have to be metered.
+// Terminals run to row 63: board D needs the 63-row board.
+const D1051=4, DTOE=39, DSHOE=[[25,'1040','red'],[30,'1041','orange'],[35,'1042','blue']];  // shoe plugs: black at the first row
+const CORES=['white/orange','orange','white/green','green','white/blue','blue','white/brown','brown'];
+function buildD(){
+  const W=[],C=[],cab=[];let n=0;const labP={},labS={};
+  const link=(row,trow,color,g,sig,from,to)=>W.push({id:'D'+(++n),a:{r:row,c:'e'},b:{r:trow,c:'f'},straight:true,color,g,sig,from,to});
+  const core=(g,i,term,trow,to,what)=>cab.push({g,id:`${{pedal:'P',expr:'E',toe:'S'}[g]}-${i}`,cable:{pedal:1,expr:3,toe:4}[g]+(i>>3),core:CORES[i&7],term,hole:`D-${trow}j`,to,what});
+  const ped=[...Array.from({length:8},(_,k)=>[k+1,'R'+(k+1),`A-${27+2*k}a`,'blue',`Teensy pin ${k} (T${k})`]),
+    ...[[36,47],[39,49],[40,51],[41,53]].map(([pin,row],k)=>[16+k,'C'+(k+1),`A-${row}j`,'orange',`Teensy pin ${pin}`])];
+  ped.forEach(([pos,t,hole,color,pin],i)=>{const tr=3+2*i;labP[tr]=`P${pos} → ${t}`;
+    link(D1051+pos,tr,color,'pedal',`P${pos} · pedal ${t[0]==='R'?'row':'column'} ${t}`,`1051 position ${pos}`,`terminal P${pos}`);
+    core('pedal',i,'P'+pos,tr,`terminal ${t} (${hole})`,pin)});
+  // expression: the three pots share + and - on the near rails; each wiper has its own terminal
+  const labE={};
+  const ex=[['−','−','black',25,'E1 − (A-31j)','GND'],['W1','W1','purple',27,'E1 W (A-29j)','Teensy pin 14 (A0)'],['W2','W2','purple',32,'E2 W (A-35j)','Teensy pin 15 (A1)'],['W3','W3','purple',37,'E3 W (A-41j)','Teensy pin 16 (A2)'],['+','+','red',38,'E1 + (A-27j)','3.3V']];
+  ex.forEach(([t,,color,row,to,what],i)=>{const tr=27+2*i,name=t.length>1?t:'E '+t;labE[tr]=`${name} → ${to.split(' (')[0]}`;
+    link(row,tr,color,'expr',t==='+'?'E + · 3.3 V for the shoes':t==='−'?'E − · GND for the shoes':`${t} · wiper of ${DSHOE[i-1][1]}`,`header row ${row}`,`terminal ${name}`);
+    core('expr',i,name,tr,'terminal '+to,what)});
+  for(const[r,nm]of DSHOE)for(const[row,rail,color]of [[r,'N-','black'],[r+3,'N+','red']])
+    W.push({id:'D'+(++n),a:{r:row,c:'a'},b:{r:row,c:rail},color,g:'expr',sig:`${nm} ${color==='red'?'+ (green wire) → near + rail':'− (black wire) → near − rail'}`,from:`header row ${row}`,to:color==='red'?'near + rail':'near − rail'});
+  const inputs=[];for(const[u,r]of [[5,39],[6,48]]){['A','B','C','D'].forEach((x,k)=>inputs.push([`U${u}·${x}`,`C-${r+5-k}h`]));['E','F','G','H'].forEach((x,k)=>inputs.push([`U${u}·${x}`,`C-${r+2+k}c`]))}
+  for(let i=0;i<14;i++){const com=i===13,pos=com?18:i+1,t=com?'COM':'S'+pos,tr=37+2*i,[inp,hole]=com?['GND','C-57b']:inputs[i];
+    labS[tr]=`${t} → ${inp}`;
+    link(DTOE+pos,tr,com?'black':'grey','toe',com?'COM · toe-stud common':`${t} · toe stud`,`red plug position ${pos}`,`terminal ${t}`);
+    core('toe',i,t,tr,`${com?'GND pin':'input '+inp} (${hole})`,com?'GND':'74HC165 input')}
+  const hdr=(r0,g,used)=>C.push({t:'hdr',g,centred:true,holes:Array.from({length:19},(_,i)=>({r:r0+i+1,c:'c'})),labels:Array.from({length:19},(_,i)=>String(i+1)),side:'near'});
+  hdr(D1051,'pedal');hdr(DTOE,'toe');
+  for(const[r,nm,col]of DSHOE){C.push({t:'hdr',g:'expr',centred:true,holes:[0,1,2,3].map(i=>({r:r+i,c:'c'})),labels:['−','','W','+'],side:'near'});
+    C.push({t:'plug',g:'expr',r1:r,r2:r+3,name:nm,sub:`black: row ${r}`})}
+  C.push({t:'term',g:'expr',side:'far',labels:labE,blocks:[[27,29],[31,33,35]]});
+  C.push({t:'plug',g:'pedal',r1:D1051+1,r2:D1051+19,name:'1051 · pedalboard plug',sub:'white, grey, purple end at row 5'});
+  C.push({t:'plug',g:'toe',r1:DTOE+1,r2:DTOE+19,name:'red 19-way · toe studs (meter first)',sub:'five grey wires at row 40'});
+  C.push({t:'term',g:'pedal',side:'far',labels:labP,blocks:[3,7,11,15,19,23].map(r=>[r,r+2])});
+  C.push({t:'term',g:'toe',side:'far',labels:labS,blocks:[37,41,45,49,53,57,61].map(r=>[r,r+2])});
+  return{W,C,cab};
+}
+
 // ---------- renderer ----------
 function draw(bd,parts,opt={}){
   const P=opt.P||20,from=opt.from||1,to=opt.to||60,ML=48,MR=24,MT=opt.mt??96,MB=opt.mb??96;
@@ -531,17 +592,20 @@ function draw(bd,parts,opt={}){
       }
     }
     if(c.t==='term'){
-      for(const[r1,r2]of c.blocks){if(!inR(r1))continue;
+      for(const bl of c.blocks){const r1=bl[0],r2=bl[bl.length-1];if(!inR(r1))continue;
         const far=c.side==='far';const xa=X(r1)-P*.95,xb=X(r2)+P*.95;
         const ya=far?YY('F-')-P*.55:YY('b')-P*.2, yb=far?YY('i')+P*.2:YY('N-')+P*.55;
         s+=`<rect x="${xa}" y="${ya}" width="${xb-xa}" height="${yb-ya}" rx="2" class="term"/>`;
-        for(const r of [r1,r2]){const pinY=YY(far?'j':'a');const sy=far?YY('F+')-P*.1:YY('N+')+P*.1;
+        for(const r of bl){const pinY=YY(far?'j':'a');const sy=far?YY('F+')-P*.1:YY('N+')+P*.1;
           s+=`<circle cx="${X(r)}" cy="${sy}" r="${P*.34}" class="screw"/><line x1="${X(r)-P*.22}" x2="${X(r)+P*.22}" y1="${sy}" y2="${sy}" stroke="#59636c" stroke-width="1.5"/>`;
           s+=`<circle cx="${X(r)}" cy="${pinY}" r="${P*.16}" fill="#cfd6dc"/>`;
           const lab=c.labels[r]||'';
           s+=`<text x="${X(r)}" y="${far?top-8:bot+8}" class="tag" text-anchor="${far?'start':'end'}" transform="rotate(-90 ${X(r)} ${far?top-8:bot+8})" style="font-weight:600">${lab}</text>`;
         }}
     }
+    if(c.t==='plug'){if(!inR(c.r1))continue;const xa=X(c.r1)-P*.6,xb=X(c.r2)+P*.6,xm=(xa+xb)/2;
+      s+=`<rect x="${xa}" y="${YY('d')-P*.35}" width="${xb-xa}" height="${YY('b')-YY('d')+P*.7}" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+      s+=`<path d="M${xa} ${bot+8} V${bot+16} H${xb} V${bot+8}" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="${xm}" y="${bot+34}" class="ttl" text-anchor="middle">${c.name}</text><text x="${xm}" y="${bot+52}" class="sub" text-anchor="middle">${c.sub}</text>`}
     if(c.t==='ghost'){if(!inR(c.r1))continue;const xa=X(c.r1)-P*.55,xb=X(c.r2)+P*.55,ya=YY(c.y1)-P*.45,yb=YY(c.y2)+P*.45;
       s+=`<rect x="${xa}" y="${ya}" width="${xb-xa}" height="${yb-ya}" rx="4" fill="var(--sheet)" fill-opacity=".55" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="5 4"/><text x="${(xa+xb)/2}" y="${(ya+yb)/2-6}" class="silkb" text-anchor="middle" dominant-baseline="central">${c.name}</text><text x="${(xa+xb)/2}" y="${(ya+yb)/2+9}" class="silk" text-anchor="middle" dominant-baseline="central">${c.sub}</text>`}
     if(c.t==='cap'){if(!inR(c.a.r))continue;const ax=X(c.a.r),ay=YY(c.a.c),bx=X(c.b.r),by=YY(c.b.c);
@@ -554,6 +618,7 @@ function draw(bd,parts,opt={}){
       s+=`<rect x="${x-P*.42}" y="${y-P*.42}" width="${P*.84}" height="${P*.84}" class="hdr"/><rect x="${x-P*.13}" y="${y-P*.13}" width="${P*.26}" height="${P*.26}" class="hdrpin"/>`;
       if(c.labels[i]){const far=c.side==='far';
         if(c.gnd)s+=`<text x="${x-P*.55}" y="${y}" class="silkb" text-anchor="end" dominant-baseline="central" style="font-size:${fs*.85}px">GND</text>`;
+        else if(c.centred)s+=`<text x="${x}" y="${y+P*.72}" class="silk" text-anchor="middle" dominant-baseline="central" style="font-weight:600">${c.labels[i]}</text>`;
         else s+=`<text x="${x+P*.5}" y="${y+(far?-P*.55:P*.55)}" class="silk" text-anchor="start" dominant-baseline="central" style="font-size:${Math.max(7.5,P*.32)}px;font-weight:600">${c.labels[i]}</text>`}
     })}
   }
@@ -566,7 +631,7 @@ function draw(bd,parts,opt={}){
     if(!inR(a.r)&&!(b&&inR(b.r)))continue;
     const ax=X(a.r),ay=YY(a.c);let d,tag='';
     if(b){const bx=X(b.r),by=YY(b.c);const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy);
-      if(Math.abs(dx)<1)d=`M${ax} ${ay} L${bx} ${by}`;
+      if(Math.abs(dx)<1||w.straight)d=`M${ax} ${ay} L${bx} ${by}`;
       else{const bulge=Math.min(P*2.6,L*.22)*((isFar(a.c)&&isFar(b.c))?-1:(!isFar(a.c)&&!isFar(b.c))?1:(dx>0?-1:1));
         const mx=(ax+bx)/2,my=(ay+by)/2+bulge;d=`M${ax} ${ay} Q${mx} ${my} ${bx} ${by}`}
       ends.push([ax,ay],[bx,by]);
@@ -585,6 +650,7 @@ function wireTable(el,list,bdA,bdB){
   list.map(w=>{const k=w.id+'|'+refStr(bdA,w.a)+'|'+refStr(bdB,w.b);return `<tr class="${done[k]?'done':''}"><td><input type="checkbox" id="d-${w.id}" data-k="${k}" ${done[k]?'checked':''} aria-label="${w.id} done"></td><td class="mono">${w.id}</td><td class="mono"><span class="sw" style="background:${COLORS[w.color][0]}"></span>${COLORS[w.color][1]}</td><td class="sig">${w.sig}</td><td class="mono"><strong>${refStr(bdA,w.a)}</strong></td><td class="mono"><strong>${refStr(bdB,w.b)}</strong></td><td style="color:var(--muted)">${w.from} → ${w.to}</td></tr>`}).join('')+'</tbody>';
 }
 function partsTable(el,rows){el.innerHTML=`<thead><tr><th>Done</th><th>Part</th><th>Where</th><th>Notes</th></tr></thead><tbody>`+rows.map((r,i)=>{const k='p|'+el.id+'|'+i;return `<tr class="${done[k]?'done':''}"><td><input type="checkbox" id="d-${el.id}-${i}" data-k="${k}" ${done[k]?'checked':''} aria-label="part done"></td><td class="sig">${r[0]}</td><td class="mono">${r[1]}</td><td style="color:var(--muted)">${r[2]}</td></tr>`}).join('')+'</tbody>'}
+function cableTable(el,list){el.innerHTML=`<thead><tr><th>Done</th><th>Cable</th><th>Core</th><th>Board D terminal</th><th>Goes to</th><th>Ends at</th></tr></thead><tbody>`+list.map(w=>{const k='cable|'+w.id;return `<tr class="${done[k]?'done':''}"><td><input type="checkbox" id="d-cable-${w.id}" data-k="${k}" ${done[k]?'checked':''} aria-label="${w.term} core done"></td><td class="mono">${w.cable}</td><td>${w.core}</td><td class="sig"><strong>${w.term}</strong> (${w.hole})</td><td>${w.to}</td><td style="color:var(--muted)">${w.what}</td></tr>`}).join('')+'</tbody>'}
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;done[k]=e.target.checked;if(!e.target.checked)delete done[k];saveDone();e.target.closest('tr').classList.toggle('done',e.target.checked)});
 
 // ---------- chips (filters) ----------
@@ -629,6 +695,19 @@ partsTable(document.getElementById('partsA1'),[
 ]);
 partsTable(document.getElementById('partsB1'),BROWS.slice(0,4).map((r,i)=>[`Adafruit 2104 socket: ${MAN[i>>1]} · ${i%2?'J2 treble':'J1 bass'}`,`rows ${r}–${r+7}, legs in e and f`,`IDC pin 1 at B-${r}e; triangle toward row 1`]));
 
+// board D: pedal section only
+const FD=buildD();
+const D1={W:FD.W.filter(w=>w.g==='pedal'),C:[...FD.C.filter(c=>c.g==='pedal'),
+  {t:'ghost',r1:27,r2:35,y1:'F-',y2:'f',name:'expression terminals',sub:'stage 3 · leave empty'},{t:'ghost',r1:25,r2:38,y1:'e',y2:'a',name:'three expression plugs',sub:'stage 3 · leave empty'},
+  {t:'ghost',r1:37,r2:63,y1:'F-',y2:'f',name:'toe-stud terminals',sub:'stage 4 · leave empty'},{t:'ghost',r1:40,r2:58,y1:'e',y2:'a',name:'toe-stud plug',sub:'stage 4 · leave empty'}]};
+document.getElementById('svgD').innerHTML=draw('D',D1,{to:63});
+wireTable(document.getElementById('wiresD'),D1.W,'D','D');
+cableTable(document.getElementById('cableD'),FD.cab.filter(w=>w.g==='pedal'));
+partsTable(document.getElementById('partsD1'),[
+  ['Male header 1×19','column c, rows 5–23','1051 position n at row n + 4; long pins up. Positions 9–15 connect to nothing'],
+  ['Screw terminals 2-way ×6 (P1–P8, P16–P19)','D-3j to D-25j, odd rows','wire entries face away'],
+]);
+
 // colour legend: only the colours used here
 const used=new Set([...A1.W,...B1.W,...AB1].map(w=>w.color));
 document.getElementById('colorLegend').innerHTML=Object.entries(COLORS).filter(([k])=>used.has(k)).map(([,[v,n,u]])=>`<div><span class="sw" style="background:${v}"></span><span><strong>${n}</strong> · ${u}</span></div>`).join('');
@@ -638,8 +717,8 @@ const m3W=FB.W.filter(isM3).length, m3AB=FB.AB.filter(w=>w.g==='m3').length;
 const exW=FA.W.filter(w=>w.g!=='pedal').length;
 const L=[
   ['2 · Man III','Board B: two 2104 sockets at rows 41 and 51; two more keyboard cables',`${m3W} blue strobe links on board B (each starts at hole h of the Man II treble strip), ${m3AB} white BR wires A ↔ B to Teensy 28–35`,'Board A: only the 8 wire ends, into the free holes beside Teensy 28–35'],
-  ['3 · Expression','Board A: five 2-way terminals at far rows 27–45 (E1–E3, spare), three 100 nF capacitors',`${exW} wires on board A: 3 purple wipers, 3 red and 3 black for 3.3V and GND`,'Board B untouched'],
-  ['4 · Pistons and toe studs','Board C, complete: six 74HC165 in sockets, 48 resistors, headers, capacitors',`${FC.W.length} wires on board C, ${FC.AC.length} wires A → C (3.3V, GND, LOAD pin 13, CLK 37, DATA 38) into free holes A-15a, A-1a, A-14h, A-20h, A-19h`,'Boards A and B untouched apart from those 5 holes'],
+  ['3 · Expression','Board A: five 2-way terminals at far rows 27–45 (E1–E3, spare), three 100 nF capacitors. Board D: three 4-pin headers, one 2-way and one 3-way terminal',`${exW} wires on board A: 3 purple wipers, 3 red and 3 black for 3.3V and GND; ${FD.W.filter(w=>w.g==='expr').length} on board D; one CAT5 cable D → A`,'Board B untouched'],
+  ['4 · Pistons and toe studs','Board C, complete: six 74HC165 in sockets, 48 resistors, headers, capacitors. Board D: the toe-stud header and seven 2-way terminals',`${FD.W.filter(w=>w.g==='toe').length} links on board D and two more CAT5 cables D → C, ${FC.W.length} wires on board C, ${FC.AC.length} wires A → C (3.3V, GND, LOAD pin 13, CLK 37, DATA 38) into free holes A-15a, A-1a, A-14h, A-20h, A-19h`,'Boards A and B untouched apart from those 5 holes'],
 ];
 document.getElementById('laterT').innerHTML=`<thead><tr><th>Stage</th><th>Parts added</th><th>Wires added</th><th>Notes</th></tr></thead><tbody>`+L.map(r=>`<tr><td class="sig">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="color:var(--muted)">${r[3]}</td></tr>`).join('')+'</tbody>';
 })();

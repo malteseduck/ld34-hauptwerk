@@ -5,6 +5,7 @@
     <li><a href="#overview">What stage 1 is</a></li>
     <li class="grp"><a href="#boardA">Board A · Teensy</a></li>
     <li><a href="#boardB">Board B · manuals</a></li>
+    <li><a href="#boardD">Board D · pedal end</a></li>
     <li><a href="#harness">Wires A ↔ B</a></li>
     <li><a href="#console">Connecting the console</a></li>
     <li><a href="#howto">How to lay the wires</a></li>
@@ -26,7 +27,8 @@
     <li><strong>Board A (Teensy board):</strong> the two Teensy headers, the decoupling capacitor, and the six screw terminals for the pedalboard (R1–R8 near side, C1–C4 far side). The expression terminals are left out, and so is their row of parts.</li>
     <li><strong>Board B (manual board):</strong> four of the six 2104 sockets (Man I and Man II, bass and treble) and the strobe chain between them. The two Man III positions stay empty.</li>
     <li><strong>Board C (stops board):</strong> not built yet. Leave room for it on the base.</li>
-    <li><strong>60 wires</strong> in all: 12 on board A, 24 on board B, 24 between them. That is the same count as the breadboard hookup, and the same signals on the same Teensy pins.</li>
+    <li><strong>Board D (pedal-end breakout):</strong> the pedal section only. The organ's 1051 plug pushes onto it, and a long cable runs from its screw terminals to board A. The expression section comes in stage 3 and the toe studs in stage 4; both stay empty for now.</li>
+    <li><strong>60 wires</strong> on and between boards A and B: 12 on A, 24 on B, 24 between them, plus 12 short links on board D. The 60 are the same count as the breadboard hookup, and the same signals on the same Teensy pins.</li>
     <li>No power or ground wires at all in this stage: the manuals and pedals use the Teensy's own pull-ups, as on the breadboard.</li>
   </ul>
   <div class="note"><p style="margin:0"><strong>Why nothing has to be redone.</strong> The strobe chain on board B runs Man I bass → Man I treble → Man II bass → Man II treble → Man III. Stage 1 stops at Man II treble. Each strobe enters that socket's strip through hole g; the full build's next link leaves from hole h of the same strip, which stays free. Man III's eight BR wires go to Teensy pins 28–35, which nothing uses now. The expression and stops parts all go in holes that stage 1 leaves empty.</p></div>
@@ -66,6 +68,21 @@
   <div class="tw"><table id="wiresB"></table></div>
 </section>
 
+<section id="boardD">
+  <h2>Board D · pedal-end breakout, pedal section</h2>
+  <p>Board D sits down by the pedalboard. The organ's 1051 plug pushes onto its header, uncut; 12 short links lead to 12 screw terminals; two CAT5 cables run from there to the pedal terminals on board A. No chips, no power, no ground. The faded areas are for the expression plugs (stage 3) and the toe studs (stage 4): leave them empty.</p>
+  <div class="sheet" id="svgD"></div>
+  <p class="hint">The dashed box around the header is the space the plug covers. Small numbers: 1051 positions. Labels along the top: board D terminal → board A terminal.</p>
+  <div class="note"><p style="margin:0"><strong>Which way round the plug goes.</strong> The white, grey and purple wires at row 5, the brown/white group at row 23. A plain header lets the plug go on backwards, so mark row 5 with paint. Backwards does no damage; the pedals just play wrong notes or nothing.</p></div>
+  <h3>Parts on board D</h3>
+  <div class="tw"><table id="partsD1"></table></div>
+  <h3>Wires on board D</h3>
+  <div class="tw"><table id="wiresD"></table></div>
+  <h3>Long cable: board D → board A</h3>
+  <p class="prose">Two CAT5 cables, 12 cores used and 4 spare. Cut the spares short and leave them unconnected. Tie the cable down beside the terminals at both ends so a tug never reaches the screws. The colours are only a suggestion; the terminal names are what matters.</p>
+  <div class="tw"><table id="cableD"></table></div>
+</section>
+
 <section id="harness">
   <h2>Wires between boards A and B</h2>
   <p>Mount both boards on the base first. Then cut each wire long enough that either board can be unscrewed and turned over without unsoldering anything: about 10–15 cm of slack, gathered into a loop. Later stages need that, because every one of them solders underneath a board that is already mounted. Solid-core 22 AWG. Bundle the wires with ties every 5–10 cm and label both ends.</p>
@@ -81,12 +98,12 @@
     </div>
     <div style="display:grid;gap:10px">
       <h3>Pedalboard</h3>
-      <p class="prose">Connector 1051: positions 1–8 (the left eight wires) to terminals R1–R8 in order, positions 16–19 (the right four) to C1–C4 in order. That is the same order as on the breadboard, so the pedal table already in <code>breadboard_midi</code> stays right. Never cut the organ's connector: it plugs onto the pedal-end breakout from the build guide, whose screw terminals carry the long cable to board A. Stage 1 needs only its 1051 half; the toe-stud half comes with board C.</p>
+      <p class="prose">Connector 1051: push it onto board D. From there, positions 1–8 (the left eight wires) go to terminals R1–R8 in order, and positions 16–19 (the right four) to C1–C4 in order. That is the same order as on the breadboard, so the pedal table already in <code>breadboard_midi</code> stays right. Never cut the organ's connector: it plugs onto <a href="#boardD">board D</a>, whose screw terminals carry the long cable to board A.</p>
     </div>
   </div>
   <h3>Pedalboard: connector 1051 position → terminal</h3>
   <div class="tw"><table><thead><tr><th>1051 position</th><th>Wire</th><th>Matrix line</th><th>Terminal</th><th>Board A hole</th><th>Teensy pin</th></tr></thead><tbody><tr><td class="mono">1</td><td>white</td><td>row 1</td><td class="mono">R1</td><td class="mono">A-27a</td><td class="mono">0 (T0)</td></tr><tr><td class="mono">2</td><td>grey</td><td>row 2</td><td class="mono">R2</td><td class="mono">A-29a</td><td class="mono">1 (T1)</td></tr><tr><td class="mono">3</td><td>purple</td><td>row 3</td><td class="mono">R3</td><td class="mono">A-31a</td><td class="mono">2 (T2)</td></tr><tr><td class="mono">4</td><td>blue</td><td>row 4</td><td class="mono">R4</td><td class="mono">A-33a</td><td class="mono">3 (T3)</td></tr><tr><td class="mono">5</td><td>green</td><td>row 5</td><td class="mono">R5</td><td class="mono">A-35a</td><td class="mono">4 (T4)</td></tr><tr><td class="mono">6</td><td>yellow</td><td>row 6</td><td class="mono">R6</td><td class="mono">A-37a</td><td class="mono">5 (T5)</td></tr><tr><td class="mono">7</td><td>orange</td><td>row 7</td><td class="mono">R7</td><td class="mono">A-39a</td><td class="mono">6 (T6)</td></tr><tr><td class="mono">8</td><td>red</td><td>row 8</td><td class="mono">R8</td><td class="mono">A-41a</td><td class="mono">7 (T7)</td></tr><tr><td class="mono">9–15</td><td colspan="5">empty</td></tr><tr><td class="mono">16</td><td>white or brown</td><td>column 1</td><td class="mono">C1</td><td class="mono">A-47j</td><td class="mono">36</td></tr><tr><td class="mono">17</td><td>white or brown</td><td>column 2</td><td class="mono">C2</td><td class="mono">A-49j</td><td class="mono">39</td></tr><tr><td class="mono">18</td><td>white or brown</td><td>column 3</td><td class="mono">C3</td><td class="mono">A-51j</td><td class="mono">40</td></tr><tr><td class="mono">19</td><td>white or brown</td><td>column 4</td><td class="mono">C4</td><td class="mono">A-53j</td><td class="mono">41</td></tr></tbody></table></div>
-  <p class="hint">Positions count from the left, as in the bench probe: the left eight wires are 1–8. The four column wires are three white and one brown; their order was not recorded. Never cut the organ's connector: it plugs onto the pedal-end breakout from the build guide, whose screw terminals carry the long cable to board A. Stage 1 needs only its 1051 half; the toe-stud half comes with board C. Keep this exact order: the <code>PED_KEY</code> table in <code>breadboard_midi</code> (found 10 December) assumes it.</p>
+  <p class="hint">Positions count from the left, as in the bench probe: the left eight wires are 1–8. The four column wires are three white and one brown; their order was not recorded. Never cut the organ's connector: it plugs onto <a href="#boardD">board D</a>, whose screw terminals carry the long cable to board A. Keep this exact order: the <code>PED_KEY</code> table in <code>breadboard_midi</code> (found 10 December) assumes it.</p>
 </section>
 
 <section id="howto">
@@ -135,8 +152,10 @@
   <ol class="steps">
     <li><span><strong>Solder:</strong> the four near-side screw terminals (R1–R8, rows 27–41, entries facing you) and the two far-side ones at rows 47–53 (C1–C4, entries facing away); the 8 blue T → R wires and the 4 orange column wires on board A. Leave far rows 27–45 empty.</span></li>
     <li><span><strong>Beep, Teensy out:</strong> terminal R1 to the Teensy pin 0 header socket, R2 to pin 1 … R8 to pin 7. C1 to pin 36, C2 to 39, C3 to 40, C4 to 41. Neighbouring terminals: no beep.</span></li>
-    <li><span><strong>Connect</strong> connector 1051: positions 1–8 to R1–R8, positions 16–19 to C1–C4, in order.</span></li>
-    <li><span><strong>Play:</strong> <code>r</code>, press every pedal once from low C to top G, <code>s</code>: <code>Pedal: 32 presses on 32 different keys</code>. Send <code>v</code> and press a few pedals: the note names must climb with the pedals. If they do not, a pedal wire went to the wrong terminal; rerun <code>bench/pedal_order</code> as in the breadboard guide.</span></li>
+    <li><span><strong>Board D:</strong> solder the 1×19 header in column c, rows 5–23 (long pins up), the six screw terminals at far rows 3–25 (entries facing away) and the 12 links. Beep each header pin to its terminal; neighbouring pins: no beep.</span></li>
+    <li><span><strong>Cable:</strong> connect the 12 cores from board D to board A, following the cable list. Teensy still out, 1051 still off, beep the whole way: D-5c to A-2c, D-6c to A-3c … D-12c to A-9c; D-20c to A-21g; D-21c to A-18g; D-22c to A-17g; D-23c to A-16g. Neighbouring pins: no beep.</span></li>
+    <li><span><strong>Connect</strong> the 1051 plug to board D, white/grey/purple end at row 5. Put the Teensy back in, then plug in USB.</span></li>
+    <li><span><strong>Play:</strong> <code>r</code>, press every pedal once from low C to top G, <code>s</code>: <code>Pedal: 32 presses on 32 different keys</code>. Send <code>v</code> and press a few pedals: the note names must climb with the pedals. If they do not, a pedal wire went to the wrong terminal; rerun <code>bench/pedal_order</code> as in the breadboard guide. If extra pedals show up only with the long cable, send <code>d30</code> to give the lines longer to settle (30 µs instead of 10).</span></li>
     <li><span><strong>Everything at once:</strong> hold a pedal and keys on both manuals, <code>h</code>. Hauptwerk: channel 4.</span></li>
   </ol>
 
@@ -164,15 +183,16 @@ arduino-cli upload  --fqbn teensy:avr:teensy41:usb=serialmidi -p &lt;port&gt; br
   <div class="tw"><table>
     <thead><tr><th>Qty</th><th>Part</th><th>Used for</th></tr></thead>
     <tbody>
-      <tr><td class="mono">2</td><td>ElectroCookie full-size solderable breadboard (from the 3-pack)</td><td>boards A and B; the third is board C later</td></tr>
+      <tr><td class="mono">3</td><td>ElectroCookie full-size solderable breadboard (the 3-pack; board D needs a 63-row board later)</td><td>boards A, B and D; buy one more for board C later</td></tr>
       <tr><td class="mono">2</td><td>Female header 1×24, 2.54 mm</td><td>Teensy socket</td></tr>
       <tr><td class="mono">4</td><td>Adafruit 2104 IDC breakout (the breadboard's four can be reused)</td><td>keyboard sockets</td></tr>
       <tr><td class="mono">4</td><td>New keyboard cables (Micro-MaTch to IDC), already made</td><td>Great and Swell plugs</td></tr>
-      <tr><td class="mono">6</td><td>2-way screw terminal, 5.08 mm</td><td>pedal R1–R8, C1–C4</td></tr>
-      <tr><td class="mono">1</td><td>Pedal-end breakout, 1051 half: stripboard piece, male header to suit 1051, 12 screw terminals, 12-core cable (two CAT5)</td><td>connector 1051 to R1–R8, C1–C4, uncut</td></tr>
+      <tr><td class="mono">12</td><td>2-way screw terminal, 5.08 mm</td><td>board A: R1–R8, C1–C4 (6); board D: P1–P8, P16–P19 (6)</td></tr>
+      <tr><td class="mono">1</td><td>Male header 1×19, 2.54 mm (cut from a 1×40)</td><td>1051 plug, board D</td></tr>
+      <tr><td class="mono">2 runs</td><td>CAT5 or CAT5e cable, solid core; measure the run first</td><td>board D to board A, 12 cores</td></tr>
       <tr><td class="mono">1</td><td>100 nF ceramic capacitor</td><td>Teensy 3.3V to GND at A-2i/3i</td></tr>
-      <tr><td class="mono">—</td><td>22 AWG solid-core wire: blue, yellow, green, orange</td><td>60 wires</td></tr>
-      <tr><td class="mono">8 + 8</td><td>M3 nylon standoffs and screws; plywood base</td><td>mounting A and B</td></tr>
+      <tr><td class="mono">—</td><td>22 AWG solid-core wire: blue, yellow, green, orange</td><td>60 wires, plus 12 links on board D (blue, orange)</td></tr>
+      <tr><td class="mono">12 + 12</td><td>M3 nylon standoffs and screws; plywood base</td><td>mounting A, B and D</td></tr>
     </tbody>
   </table></div>
 </section>
