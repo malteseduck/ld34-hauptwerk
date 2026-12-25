@@ -4,7 +4,9 @@ Written 2026-12-24. Status: **proposal**. Built so far: `diagnose.py`, its two t
 
 **Goal:** convert any organ to MIDI with scripts and one local app, with no agent needed. An agent is an optional helper in a side drawer.
 
-**Read for this:** condensed versions of the 8 organ transcripts on the MacBook (10 Nov to 24 Dec) and this repo. The Windows PC's transcripts (Rodgers 770, some December work) were not available, so those parts come from the repo and git history. "At least" counts come from the condensed transcripts.
+**Read for this:** condensed versions of the 8 organ transcripts on the MacBook (10 Nov to 24 Dec), the 8 on the Windows PC (10 Nov to 24 Dec; added 24 Dec), and this repo. "At least" counts come from the condensed transcripts, which cut long lines, so they are lower bounds. Counts say which computer they come from; with no label they are the Mac's.
+
+**The two computers did different jobs.** Every hardware test (discovery, pedal order, MIDI, short test, the 14 December pedal runs) ran on the Mac. The PC sessions were design and guides: build guide, stage 1 guide, bench tests page, 74HC165 explainer, Rodgers 770 guide, harness tables. On the PC: at least 6 sketch compiles (the discovery sketch twice, the four bench sketches), 1 upload (discovery, 12 Nov, keyboard not connected), 1 upload that never ran (5 Dec, no Teensy on USB).
 
 ## 1. What we kept doing
 
@@ -17,8 +19,10 @@ Written 2026-12-24. Status: **proposal**. Built so far: `diagnose.py`, its two t
 | Work out which wire is bad | Done by reasoning over the log each time | Script: fault rules (`diagnose.py`) |
 | Find an unknown harness's wiring | `fatar_discovery`, `probe`, Rodgers survey | Guided process plus one bench firmware |
 | Put keys in order | `pedal_order`, Rodgers key walk, 61-key report | Guided process; saved to the profile |
-| Copy maps into sketches, guides and notes | By hand. One count change touched up to 6 files, and published guides fell behind | Generated from one profile |
-| Draw boards and wire lists | Layout data lives inside each HTML guide. One drawing was mirrored | Generated from the profile; one drawing library |
+| Copy maps into sketches, guides and notes | By hand. One count change touched up to 6 files, and published guides fell behind. PC: discovery results copied into project notes by hand; harness tables written twice, into the build guide and the stage 1 text, over about 4 rounds | Generated from one profile |
+| Draw boards and wire lists | Layout data lives inside each HTML guide. One drawing was mirrored. PC: build guide hand-patched and republished at least 9 times in November and early December; stage 1 guide regenerated about 8 times in one evening; its assembler broke on a one-line edit (fixed line numbers) | Generated from the profile; one drawing library |
+| Keep guide sources safe | PC: the build guide's source lived in a scratchpad and was gone by 20 November; rebuilt from the published copy. A second session's newer version had to be merged by hand once | Sources in the repo only (done since 8 December); the app publishes from them |
+| Check a layout before soldering | PC: the "check" was a computed hole-by-hole pass in the browser (60 then 48 wires OK). It did not check room for the cable plugs | Layout rules in the drawing library: clearance per connector, from the profile |
 | Follow wire lists at the bench | iPad beside the console, no saved link between list and test | UI: one wire at a time |
 | Name the MIDI device, check the channel | Two devices both called "Teensy MIDI" hid the pedals from GrandOrgue | Script check after `flash` |
 
@@ -37,6 +41,9 @@ On 10 December one evening needed four uploads (order finder, MIDI, probe, MIDI 
 | Commands "work half the time" | Two programs reading one port | Check who has the port open first | Sure |
 | Port vanishes and returns | Loose cable or hub | Log connects and drops (`usb_watch.py`) | Sure it dropped, not why |
 | On USB, no answer | Frozen sketch, wrong sketch | No reply to "who are you" | Ask for a replug |
+| No Teensy at all, not even the bootloader (PC, 5 December) | Never confirmed; cable or port suspected | No USB device with the Teensy's ID | Sure it's absent, not why. Checklist: data cable, other port, press the button |
+| Board B sockets one row apart (PC, 11 December) | Layout left one empty row; the cable plugs need two. A soldered socket had to come off | Clearance rule at drawing time, before any wire list | Sure, if the connector size is in the profile |
+| Plug type recorded wrong (PC, 11â€“12 November) | "About an inch wide" taken as 2.54 mm IDC; it is Micro-MaTch | A fact with no proof is shown as unproven and blocks a parts order | Sure that it's unproven |
 
 **Proof it works without an agent:** `diagnose.py` reads both real pedal logs from 14 December and names both faults, the same answer reached in the session. Its self-test covers 6 made-up cases. It has not been tried on a live port or on manuals.
 
@@ -46,6 +53,12 @@ Four mistakes were the agent's, and the tool must make them impossible:
 2. It read "no presses" as "test 2 failed" when test 2 had not been done. **The app asks "did you press these?" before blaming a wire.**
 3. It handed over an empty firmware file. **`flash` refuses a file with no program in it.**
 4. It assumed a rewire that had not happened. **Two identical runs say "nothing changed since last time".**
+
+Three more from the PC sessions, all in guides rather than tests:
+
+5. It recorded the Fatar plug as 2.54 mm IDC from a guess and changed the plan, wiring, parts and schematic to match. **Each profile fact carries its proof; a guess stays marked as one.**
+6. The guides told you to cut the pedal connector off. **A connector marked `neverCut` can't appear in a step that cuts it.**
+7. Replacing a parts row cleared your Ordered and Have ticks. **Ticks are stored apart from the list they tick.**
 
 ## 3. What stays a human job
 
@@ -103,7 +116,7 @@ What varies: scanner type, pins, divisions, connectors, key order. What doesn't:
 
 | Option | For | Against |
 |---|---|---|
-| **Node server and page** | The shared drawer's server half is already TypeScript; one process owns the port; the iPad can open it | Needs current Node (this Mac has 14.16.1). Serial needs a package, not yet tried on either machine |
+| **Node server and page** | The shared drawer's server half is already TypeScript; one process owns the port; the iPad can open it | Needs current Node (this Mac has 14.16.1; the PC has 24.18.1). Serial needs a package, not yet tried on either machine |
 | Python server and page | Matches today's scripts; Lone Wolf's older drawer ran this way | Means keeping a second copy of the drawer's server |
 | Browser only | Nothing to install | Can't compile or upload; I don't expect direct serial access on the iPad |
 | Desktop app | Feels native | Most to build and package, for no bench benefit |
@@ -154,7 +167,7 @@ Phase 1 comes first because your next job, testing Great, Swell and pedals on th
 
 ## 8. Add the Windows PC's transcripts
 
-On the PC, in this repo: `git pull`, then `python toolkit/digest.py --list` to see which sessions it finds, then the same without `--list`. That writes `toolkit/digest/`, which stays on that computer: git ignores it, because transcripts can hold private details and this repo is public. Then ask Claude Code there:
+Done 24 December: sections 1, 2 and 9 now include the PC's sessions. To repeat it later, on the PC, in this repo: `git pull`, then `python toolkit/digest.py --list` to see which sessions it finds, then the same without `--list`. That writes `toolkit/digest/`, which stays on that computer: git ignores it, because transcripts can hold private details and this repo is public. Then ask Claude Code there:
 
 > Read toolkit/plan.md and every file in toolkit/digest. Update sections 1, 2 and 9 of the plan with what these sessions add, especially the Rodgers 770 and the 6 December key discovery. Say which computer each count comes from. Leave out personal details.
 
@@ -162,6 +175,9 @@ Commit the updated plan, not the digests.
 
 ## 9. Not verified
 
-- Whether the Rodgers design has been built or played.
-- Whether pins 39, 40 and 41 have been fixed since 14 December.
-- Direct serial packages for Node on either computer.
+- The Rodgers 770 design: not built or played as of 10 December, and its two sketches have never been compiled (you asked for no compiling). Nothing later on either computer says otherwise.
+- Whether pins 39, 40 and 41 have been fixed since 14 December. Neither computer's sessions record a fix.
+- The four bench sketches (`probe`, `matrix_test`, `shiftreg_test`, `expression_test`) compile on the PC; none has a recorded run. The Mac ran `pedal_order` and `breadboard_midi` instead.
+- Great and Swell keys on the breadboard: the pedal test is confirmed; playing every manual key there was not seen in either computer's sessions.
+- Direct serial packages for Node on either computer. The PC read serial with PowerShell's built-in serial class on 12 November; no package has been tried.
+- `diagnose.py` on the PC: self-test passes and both 14 December logs give the same two faults (checked 24 December). Not tried on a live port.
