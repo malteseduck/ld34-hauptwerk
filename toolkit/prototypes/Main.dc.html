@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Console bench screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<style>
+body{margin:0;background:#3b1714}
+a{color:#7a1d18}a:hover{color:#3b1714}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid #8fc1f0;outline-offset:3px}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; background: #3b1714; color: #f6efe3; font: 16px/1.45 'Instrument Sans', system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding: 16px 28px; background: #2a0f0d">
+    <h1 style="margin: 0; font: 400 28px/1.1 'Libre Caslon Text', Georgia, serif">LD-34</h1>
+    <div style="flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; color: #e6d5c5">
+      <span>Teensy 4.1 connected</span><span>Running breadboard_midi</span><span>Serial port is ours</span>
+    </div>
+    <button type="button" onClick="{{ toggleSound }}" style="min-height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid #a98274; background: transparent; color: #f6efe3">{{ soundLabel }}</button>
+    <button type="button" onClick="{{ toggleAgent }}" style="min-height: 44px; padding: 0 20px; border-radius: 6px; border: 0; background: #f6efe3; color: #2a0f0d; font-weight: 600">{{ agentLabel }}</button>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-wrap: wrap">
+    <nav aria-label="Steps" style="flex: 1 1 220px; box-sizing: border-box; padding: 24px 20px; background: #4d1f1a">
+      <h2 style="margin: 0 0 14px; font: 400 19px/1.2 'Libre Caslon Text', Georgia, serif; text-align: center">Steps</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 16px 12px; justify-items: center">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="8">
+          <button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="width: 84px; height: 84px; border-radius: 50%; border: 0; padding: 6px; background: {{ s.face }}; color: {{ s.ink }}; box-shadow: {{ s.shadow }}; font: 400 14px/1.2 'Libre Caslon Text', Georgia, serif">{{ s.name }}</button>
+        </sc-for>
+      </div>
+      <p style="margin: 20px 0 0; font-size: 14px; color: #ecd9ca">Pull a stop to open that step. Red lettering means it needs you.</p>
+    </nav>
+
+    <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 26px 32px 32px; background: #f3f1ec; color: #241311">
+      <sc-if value="{{ isWalk }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end">
+            <div style="flex: 1 1 340px">
+              <h2 style="margin: 0; font: 400 36px/1.1 'Libre Caslon Text', Georgia, serif">{{ walkTitle }}</h2>
+              <p style="margin: 8px 0 0; font-size: 17px">{{ walkSub }}</p>
+            </div>
+            <button type="button" onClick="{{ replay }}" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 6px; background: #7a1d18; color: #fff; font-weight: 600">{{ replayLabel }}</button>
+          </div>
+          <svg viewBox="0 0 836 268" role="img" aria-label="{{ pedalAlt }}" style="width: 100%; height: auto; display: block">
+            <rect x="0" y="0" width="836" height="26" rx="3" fill="#6d3126"></rect>
+            <sc-for list="{{ keys }}" as="k" hint-placeholder-count="32">
+              <g>
+                <rect x="{{ k.x }}" y="26" width="{{ k.w }}" height="{{ k.h }}" rx="4" fill="{{ k.fill }}" stroke="{{ k.stroke }}" stroke-width="2" stroke-dasharray="{{ k.dash }}"></rect>
+                <text x="{{ k.cx }}" y="{{ k.ty }}" text-anchor="middle" font-size="14" font-weight="700" fill="{{ k.ink }}">{{ k.mark }}</text>
+              </g>
+            </sc-for>
+            <sc-for list="{{ pins }}" as="p" hint-placeholder-count="4">
+              <g>
+                <path d="{{ p.d }}" fill="none" stroke="{{ p.color }}" stroke-width="3"></path>
+                <text x="{{ p.cx }}" y="260" text-anchor="middle" font-size="16" font-weight="600" fill="{{ p.color }}">{{ p.label }}</text>
+              </g>
+            </sc-for>
+          </svg>
+          <div aria-live="polite" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px">
+            <sc-for list="{{ findings }}" as="f" hint-placeholder-count="2">
+              <section style="background: {{ f.bg }}; color: {{ f.ink }}; border-radius: 8px; padding: 18px 20px">
+                <h3 style="margin: 0; font: 400 23px/1.2 'Libre Caslon Text', Georgia, serif">{{ f.title }}</h3>
+                <p style="margin: 8px 0 0">{{ f.why }}</p>
+                <p style="margin: 8px 0 0; font-weight: 600">{{ f.fix }}</p>
+              </section>
+            </sc-for>
+          </div>
+          <p style="margin: 0; font-size: 14px; color: #5b4540">Prototype. It replays your real pedal log from 14 December, 24 presses giving 40 notes. Nothing here talks to the Teensy.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isFlash }}" hint-placeholder-val="{{ false }}">
+        <h2 style="margin: 0; font: 400 36px/1.1 'Libre Caslon Text', Georgia, serif">Load the firmware</h2>
+        <p style="margin: 8px 0 20px; font-size: 17px">One button. Each check is something that stopped a past upload.</p>
+        <ol style="margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 2px">
+          <sc-for list="{{ checks }}" as="c" hint-placeholder-count="6">
+            <li style="display: flex; flex-wrap: wrap; gap: 4px 20px; background: #fff; padding: 13px 18px"><strong style="flex: 0 0 210px">{{ c.name }}</strong><span style="flex: 1 1 260px">{{ c.text }}</span><span style="font-weight: 600; color: {{ c.color }}">{{ c.state }}</span></li>
+          </sc-for>
+        </ol>
+        <button type="button" onClick="{{ flash }}" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 6px; background: #7a1d18; color: #fff; font-size: 18px; font-weight: 600">{{ flashLabel }}</button>
+        <p style="margin: 14px 0 0; font-size: 14px; color: #5b4540">Prototype: the checks and the upload are simulated.</p>
+      </sc-if>
+
+      <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
+        <h2 style="margin: 0; font: 400 36px/1.1 'Libre Caslon Text', Georgia, serif">{{ other.title }}</h2>
+        <p style="margin: 10px 0 18px; font-size: 18px; max-width: 60ch">{{ other.job }}</p>
+        <ul style="margin: 0; padding-left: 22px; max-width: 64ch; display: grid; gap: 8px">
+          <sc-for list="{{ other.points }}" as="p" hint-placeholder-count="3"><li>{{ p.t }}</li></sc-for>
+        </ul>
+        <p style="margin: 22px 0 0; font-size: 14px; color: #5b4540">Not drawn as a working screen yet. Key walk and Flash are.</p>
+      </sc-if>
+    </main>
+
+    <sc-if value="{{ agentOpen }}" hint-placeholder-val="{{ false }}">
+      <aside aria-label="Agent" style="flex: 1 1 300px; max-width: 100%; box-sizing: border-box; padding: 22px; background: #e2ddd3; color: #241311; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font: 400 23px/1.2 'Libre Caslon Text', Georgia, serif">Agent</h2>
+        <p style="margin: 0; font-size: 15px">{{ agentText }}</p>
+        <sc-if value="{{ hasAgent }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <p style="margin: 0; padding: 12px 14px; background: #fff; border-radius: 8px; font-size: 15px">It can see: LD-34, Key walk, Pedal, two findings, this log.</p>
+            <label for="ask" style="font-weight: 600; font-size: 15px">Message</label>
+            <textarea id="ask" rows="5" style="width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border: 1px solid #8a746b; border-radius: 6px; background: #fff; color: #241311">Pins 39 and 40 are joined. Where on the breadboard should I look first?</textarea>
+            <button type="button" style="min-height: 44px; border: 0; border-radius: 6px; background: #7a1d18; color: #fff; font-weight: 600">Send</button>
+          </div>
+        </sc-if>
+        <button type="button" onClick="{{ toggleHas }}" style="min-height: 44px; border: 1px solid #8a746b; border-radius: 6px; background: transparent; color: #241311">{{ hasLabel }}</button>
+      </aside>
+    </sc-if>
+  </div>
+
+  <footer aria-label="Divisions" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: #2a0f0d">
+    <sc-for list="{{ divisions }}" as="d" hint-placeholder-count="6">
+      <div style="flex: 1 1 170px; box-sizing: border-box; padding: 12px 16px; border-radius: 4px; background: {{ d.bg }}; color: {{ d.ink }}"><div style="font: 400 18px/1.2 'Libre Caslon Text', Georgia, serif">{{ d.name }}</div><div style="font-size: 14px; margin-top: 3px">{{ d.state }}</div></div>
+    </sc-for>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'walk', n: 24, playing: false, agent: false, has: true, sound: false, flash: 0 };
+  }
+  componentWillUnmount() { clearInterval(this.t); if (this.ac) this.ac.close(); }
+  // What each recorded press switched on. 0-7 clean, then every press gives two notes.
+  hits(i) { return i < 8 ? [i] : i < 16 ? [i, i + 8] : [i - 8, i]; }
+  beep(notes) {
+    if (!this.state.sound) return;
+    try {
+      this.ac = this.ac || new AudioContext();
+      notes.forEach((n) => {
+        const o = this.ac.createOscillator(), g = this.ac.createGain(), t = this.ac.currentTime;
+        o.type = 'triangle'; o.frequency.value = 65.4 * Math.pow(2, n / 12) * 2;
+        g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+        o.connect(g); g.connect(this.ac.destination); o.start(t); o.stop(t + 0.32);
+      });
+    } catch (e) { /* no sound here */ }
+  }
+  replay() {
+    clearInterval(this.t);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ n: 24, playing: false }); return; }
+    this.setState({ n: 0, playing: true });
+    this.t = setInterval(() => {
+      const n = this.state.n;
+      if (n >= 24) { clearInterval(this.t); this.setState({ playing: false }); return; }
+      this.beep(this.hits(n)); this.setState({ n: n + 1 });
+    }, 330);
+  }
+  flash() {
+    clearInterval(this.f); this.setState({ flash: 1 });
+    this.f = setInterval(() => {
+      const f = this.state.flash;
+      if (f >= 7) { clearInterval(this.f); return; }
+      this.setState({ flash: f + 1 });
+    }, 500);
+  }
+  renderVals() {
+    const S = this.state, RED = '#a3211a', done = !S.playing && S.n >= 24;
+    const seen = {}, twin = {};
+    for (let i = 0; i < S.n; i++) { const h = this.hits(i); h.forEach((k) => { seen[k] = 1; if (h.length > 1) twin[k] = 1; }); }
+    const now = S.playing && S.n ? this.hits(S.n - 1) : [];
+    const SH = [1, 3, 6, 8, 10], W = 44; let nat = 0;
+    const all = Array.from({ length: 32 }, (_, i) => {
+      const sharp = SH.includes(i % 12), x = sharp ? nat * W - 13 : nat * W + 3; if (!sharp) nat++;
+      const w = sharp ? 26 : W - 6, h = sharp ? 104 : 186, st = twin[i] ? 'two' : seen[i] ? 'ok' : done ? 'none' : 'wait';
+      const lit = now.includes(i);
+      const look = { two: [sharp ? '#6b0f0b' : '#b3261e', '#f3f1ec', '#fff', '2'], ok: [sharp ? '#3a201b' : '#c98f5a', '#3a201b', sharp ? '#fff' : '#241311', '1'], none: ['#f3f1ec', '#5b4540', '#5b4540', '–'], wait: [sharp ? '#b9ada3' : '#ddd5ca', '#9a8b81', '#5b4540', ''] }[st];
+      return { sharp, i, x, w, h, cx: x + w / 2, ty: 26 + h - 14, fill: lit ? '#2f6db3' : look[0], stroke: look[1], ink: lit ? '#fff' : look[2], mark: look[3], dash: st === 'none' ? '5 4' : '0' };
+    });
+    const keys = all.filter((k) => !k.sharp).concat(all.filter((k) => k.sharp));
+    const joined = S.n >= 11;
+    const pins = [36, 39, 40, 41].map((p, g) => {
+      const a = all[g * 8], b = all[g * 8 + 7], x1 = a.x + 2, x2 = b.x + b.w - 2, bad = (joined && (g === 1 || g === 2)) || (done && g === 3);
+      return { d: `M${x1} 226V236H${x2}V226`, cx: (x1 + x2) / 2, color: bad ? RED : '#4a322c', label: 'pin ' + p };
+    });
+    const findings = [];
+    if (joined) findings.push({ bg: RED, ink: '#fff', title: 'Pins 39 and 40 are joined', why: 'One pedal sounds two notes, and both let go within 2 milliseconds. Playing slower won’t change it.', fix: 'Look for wires touching at breadboard rows 17 and 18.' });
+    if (done) findings.push({ bg: '#fff', ink: '#241311', title: 'Pin 41 is silent', why: 'The top 8 pedals never sounded. If you pressed them, this one wire isn’t connected.', fix: 'Check the wire and jumper at breadboard row 16.' });
+    if (!findings.length) findings.push({ bg: '#fff', ink: '#241311', title: 'No faults so far', why: 'Findings appear here as soon as a rule is sure.', fix: 'Keep going up, one pedal at a time.' });
+    const names = [['wire', 'Wiring'], ['probe', 'Probe'], ['map', 'Map'], ['flash', 'Flash'], ['short', 'Short test'], ['walk', 'Key walk'], ['play', 'Play'], ['profile', 'Profile']];
+    const steps = names.map(([id, name]) => {
+      const on = S.view === id;
+      return { name, on: on ? 'true' : 'false', pick: () => this.setState({ view: id }), face: on ? '#ffffff' : '#ded3c3', ink: id === 'walk' ? RED : '#241311', shadow: on ? '0 0 0 5px #8fc1f0, 0 10px 0 2px #2a0f0d' : '0 4px 0 1px #2a0f0d' };
+    });
+    const info = {
+      wire: ['Wire it up', 'One wire at a time, big enough to read from across the console. See the Music desk screen.', ['Wire lists come from the organ’s profile, so the drawing, the list and the firmware always agree.', 'Ticks are saved, so you can stop halfway.']],
+      probe: ['Find out how a harness is wired', 'Press things and see which wires meet, and which way the diodes point.', ['Works for keyboards, pedals, pistons and toe studs.', 'Warns first if metal plugs are touching each other.', 'A run you’ve finished is saved before anything can clear it.']],
+      map: ['Name every key', 'Press every key once, from the bottom up. The map is saved into the profile.', ['Undo a wrong press.', 'No copying tables into sketches or guides by hand.']],
+      short: ['Check for shorts', 'Hands off the keys. Every pin is tested against every other pin, ground and 3.3 V.', ['Your firmware already has this test, added on 21 December.', 'Runs by itself after each upload.']],
+      play: ['Play it', 'See every note as the computer hears it.', ['Shows the device name and channel that GrandOrgue will see.', 'Warns if two devices share a name.']],
+      profile: ['One file describes the organ', 'Divisions, connectors, pins and key maps live in one place.', ['Everything else is made from it: firmware settings, wire lists, parts list, tests.', 'A new organ starts as a copy of the nearest one: Fatar matrix or Rodgers shift registers.']],
+    };
+    const o = info[S.view] || info.probe;
+    const checks = [['Board', 'Teensy 4.1, asked by its own tool, not the mislabelled one'], ['Serial port', 'Nothing else has it open'], ['Firmware file', '161 KB, not empty'], ['Upload', 'Restart into the loader, or press the white button once'], ['Back on USB', 'Shows up as “LD-34 Console”'], ['Short test', 'Runs by itself, keys up']].map(([name, text], i) => {
+      const ok = S.flash > i + 1; return { name, text, state: ok ? 'Passed' : S.flash === i + 1 ? 'Checking' : 'Waiting', color: ok ? '#1d5a94' : '#5b4540' };
+    });
+    const D = [['Great', 'Mapped, not playing yet'], ['Swell', 'Mapped, not playing yet'], ['Choir', 'Not wired'], ['Pedal', '2 wiring faults'], ['Pistons', 'Swell rail probed'], ['Expression', 'Not metered']];
+    return {
+      steps, keys, pins, findings, checks,
+      divisions: D.map(([name, state]) => ({ name, state, bg: name === 'Pedal' ? '#f6efe3' : '#4d1f1a', ink: name === 'Pedal' ? RED : '#f6efe3' })),
+      isWalk: S.view === 'walk', isFlash: S.view === 'flash', isOther: S.view !== 'walk' && S.view !== 'flash',
+      other: { title: o[0], job: o[1], points: o[2].map((t) => ({ t })) },
+      walkTitle: S.playing ? 'Listening to the pedals' : 'Pedals: two wiring faults',
+      walkSub: S.playing ? `Press ${S.n} of 24 in the log` : '8 of 32 pedals are right, 16 sound double and 8 are silent.',
+      replayLabel: S.playing ? 'Start again' : 'Replay the test', replay: () => this.replay(),
+      pedalAlt: 'Pedalboard: pedals 1 to 8 work, 9 to 24 sound two notes, 25 to 32 are silent',
+      flash: () => this.flash(), flashLabel: S.flash === 0 ? 'Flash' : S.flash >= 7 ? 'Done. Flash again' : 'Working…',
+      toggleSound: () => this.setState({ sound: !S.sound }), soundLabel: S.sound ? 'Sound on' : 'Sound off',
+      agentOpen: S.agent, toggleAgent: () => this.setState({ agent: !S.agent }), agentLabel: S.agent ? 'Hide agent' : 'Ask the agent',
+      hasAgent: S.has, toggleHas: () => this.setState({ has: !S.has }), hasLabel: S.has ? 'Preview without an agent' : 'Preview with an agent',
+      agentText: S.has ? 'Optional. The findings on the left came from rules, not from the agent.' : 'No agent on this computer. Every step, test and finding still works. You can save a report to send to someone instead.',
+    };
+  }
+}
+</script>
+</body>
+</html>

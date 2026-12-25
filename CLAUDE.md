@@ -20,6 +20,7 @@ DIY Teensy 4.1 USB-MIDI encoder for an LD-34 organ console (three Fatar manuals,
 - `bench/pedal_order/` — pedal order finder (usb=serial): press the 32 pedals low C to top G, prints `PED_KEY[4][8]` (pedal 0–31 per column/row).
 - `breadboard_midi/` — MIDI firmware for the breadboard hookup (usb=serialmidi, USB name "LD-34 Console" via `name.c`): matrix_test's scan + `PED_KEY` table from `pedal_order`. Great ch 1, Swell ch 2, Pedal ch 4. Pedal order found 2026-12-10: pedal = column×8 + (7 − T), i.e. C1 (pin 36) = C2–G2 … C4 (pin 41) = C4–G4. Flashed and running on the breadboard 2026-12-10. Serial `b` = short test (keys and pedals up): pins 0–41 except 13 against each other, GND and 3V3.
 - `bench/usb_watch.py` — plays a soft two-note chime when a Teensy connects over USB, a beep when it drops, a buzz when Windows sees it but cannot identify it (loose plug / bad cable). `uv run bench/usb_watch.py`; standard library only, Windows and macOS (macOS untested).
+- `toolkit/` — proposal for a reusable, agent-optional organ conversion workbench: `plan.md` (start here), `diagnose.py` (names wiring faults from a key-walk log; `--self-test`), `logs/` (real pedal logs it is checked against), `digest.py` (condenses local Claude Code transcripts into git-ignored `toolkit/digest/`), `prototypes/` (screen sources; viewable at https://claude.ai/artifact/QQm2yeuCBgQYmLB2TRbKfE).
 - `bench/shiftreg-explained.html` — illustrated explainer of the 74HC165 piston/stop chain (local only).
 
 ## Key facts and decisions
@@ -44,7 +45,7 @@ DIY Teensy 4.1 USB-MIDI encoder for an LD-34 organ console (three Fatar manuals,
 
 ## Tooling
 
-- Git repo: https://github.com/malteseduck/ld34-hauptwerk (private, branch `main`). Worked on from this Windows PC and the user's MacBook: pull before editing, push after.
+- Git repo: https://github.com/malteseduck/ld34-hauptwerk (public, branch `main`: commit no personal details or transcripts). Worked on from this Windows PC and the user's MacBook: pull before editing, push after.
 
 - arduino-cli 1.6.0 is installed at `C:\Program Files\Arduino CLI\arduino-cli.exe` (installed by winget; not on PATH in already-open shells) with the PJRC Teensy core `teensy:avr` 1.62.0.
 - Compile: `arduino-cli compile --fqbn teensy:avr:teensy41:usb=serial discovery`

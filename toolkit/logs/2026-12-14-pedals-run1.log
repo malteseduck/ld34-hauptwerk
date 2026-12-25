@@ -1,0 +1,83 @@
+verbose on
+Pedal   C2   ( 36) ON   group 0 T7  [drive 36, read 7]  held 1
+Pedal   C#2  ( 37) ON   group 0 T6  [drive 36, read 6]  held 2
+Pedal   C2   ( 36) off  1434 ms
+Pedal   D2   ( 38) ON   group 0 T5  [drive 36, read 5]  held 2
+Pedal   C#2  ( 37) off  1238 ms
+Pedal   D#2  ( 39) ON   group 0 T4  [drive 36, read 4]  held 2
+Pedal   D2   ( 38) off  1046 ms
+Pedal   E2   ( 40) ON   group 0 T3  [drive 36, read 3]  held 2
+Pedal   D#2  ( 39) off  1108 ms
+Pedal   E2   ( 40) off  2036 ms
+Pedal   F2   ( 41) ON   group 0 T2  [drive 36, read 2]  held 1
+Pedal   F#2  ( 42) ON   group 0 T1  [drive 36, read 1]  held 2
+Pedal   F2   ( 41) off  614 ms
+Pedal   G2   ( 43) ON   group 0 T0  [drive 36, read 0]  held 2
+Pedal   F#2  ( 42) off  744 ms
+Pedal   G#2  ( 44) ON   group 1 T7  [drive 39, read 7]  held 2
+Pedal   E3   ( 52) ON   group 2 T7  [drive 40, read 7]  held 3
+Pedal   G2   ( 43) off  865 ms
+Pedal   A2   ( 45) ON   group 1 T6  [drive 39, read 6]  held 3
+Pedal   F3   ( 53) ON   group 2 T6  [drive 40, read 6]  held 4
+Pedal   G#2  ( 44) off  595 ms
+Pedal   E3   ( 52) off  595 ms
+Pedal   A#2  ( 46) ON   group 1 T5  [drive 39, read 5]  held 3
+Pedal   F#3  ( 54) ON   group 2 T5  [drive 40, read 5]  held 4
+Pedal   A2   ( 45) off  840 ms
+Pedal   F3   ( 53) off  840 ms
+Pedal   B2   ( 47) ON   group 1 T4  [drive 39, read 4]  held 3
+Pedal   G3   ( 55) ON   group 2 T4  [drive 40, read 4]  held 4
+Pedal   A#2  ( 46) off  654 ms
+Pedal   F#3  ( 54) off  654 ms
+Pedal   B2   ( 47) off  692 ms
+Pedal   G3   ( 55) off  692 ms
+Pedal   C3   ( 48) ON   group 1 T3  [drive 39, read 3]  held 1
+Pedal   G#3  ( 56) ON   group 2 T3  [drive 40, read 3]  held 2
+Pedal   C#3  ( 49) ON   group 1 T2  [drive 39, read 2]  held 3
+Pedal   A3   ( 57) ON   group 2 T2  [drive 40, read 2]  held 4
+Pedal   C3   ( 48) off  466 ms
+Pedal   G#3  ( 56) off  466 ms
+Pedal   D3   ( 50) ON   group 1 T1  [drive 39, read 1]  held 3
+Pedal   A#3  ( 58) ON   group 2 T1  [drive 40, read 1]  held 4
+Pedal   C#3  ( 49) off  488 ms
+Pedal   A3   ( 57) off  488 ms
+Pedal   D#3  ( 51) ON   group 1 T0  [drive 39, read 0]  held 3
+Pedal   B3   ( 59) ON   group 2 T0  [drive 40, read 0]  held 4
+Pedal   D3   ( 50) off  480 ms
+Pedal   A#3  ( 58) off  480 ms
+Pedal   G#2  ( 44) ON   group 1 T7  [drive 39, read 7]  held 3
+Pedal   E3   ( 52) ON   group 2 T7  [drive 40, read 7]  held 4
+Pedal   D#3  ( 51) off  547 ms
+Pedal   B3   ( 59) off  546 ms
+Pedal   G#2  ( 44) off  648 ms
+Pedal   E3   ( 52) off  648 ms
+Pedal   A2   ( 45) ON   group 1 T6  [drive 39, read 6]  held 1
+Pedal   F3   ( 53) ON   group 2 T6  [drive 40, read 6]  held 2
+Pedal   A#2  ( 46) ON   group 1 T5  [drive 39, read 5]  held 3
+Pedal   F#3  ( 54) ON   group 2 T5  [drive 40, read 5]  held 4
+Pedal   A2   ( 45) off  537 ms
+Pedal   F3   ( 53) off  537 ms
+Pedal   B2   ( 47) ON   group 1 T4  [drive 39, read 4]  held 3
+Pedal   G3   ( 55) ON   group 2 T4  [drive 40, read 4]  held 4
+Pedal   A#2  ( 46) off  628 ms
+Pedal   F#3  ( 54) off  628 ms
+Pedal   C3   ( 48) ON   group 1 T3  [drive 39, read 3]  held 3
+Pedal   G#3  ( 56) ON   group 2 T3  [drive 40, read 3]  held 4
+Pedal   B2   ( 47) off  710 ms
+Pedal   G3   ( 55) off  710 ms
+Pedal   C#3  ( 49) ON   group 1 T2  [drive 39, read 2]  held 3
+Pedal   A3   ( 57) ON   group 2 T2  [drive 40, read 2]  held 4
+Pedal   C3   ( 48) off  444 ms
+Pedal   G#3  ( 56) off  444 ms
+Pedal   C#3  ( 49) off  370 ms
+Pedal   A3   ( 57) off  370 ms
+Pedal   D3   ( 50) ON   group 1 T1  [drive 39, read 1]  held 1
+Pedal   A#3  ( 58) ON   group 2 T1  [drive 40, read 1]  held 2
+Pedal   D3   ( 50) off  192 ms
+Pedal   A#3  ( 58) off  192 ms
+Pedal   D#3  ( 51) ON   group 1 T0  [drive 39, read 0]  held 1
+Pedal   B3   ( 59) ON   group 2 T0  [drive 40, read 0]  held 2
+Pedal   D#3  ( 51) off  272 ms
+Pedal   B3   ( 59) off  272 ms
+stats reset
+Held (0):

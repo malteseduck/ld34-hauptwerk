@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Music desk wiring</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#7a1d18}a:hover{color:#3b1714}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid #2f6db3;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 1024px; height: 768px; box-sizing: border-box; padding: 36px 48px 40px; background: #fbfbf8; color: #241311; font: 18px/1.4 'Instrument Sans', system-ui, sans-serif; display: flex; flex-direction: column; justify-content: space-between">
+  <header style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px">
+    <h1 style="margin: 0; font: 400 30px/1.15 'Libre Caslon Text', Georgia, serif">Pedal cable, board D to board A</h1>
+    <span style="font-size: 20px; font-weight: 600; white-space: nowrap">{{ count }}</span>
+  </header>
+  <svg viewBox="0 0 928 176" role="img" aria-label="{{ staffAlt }}" style="width: 928px; height: 176px; display: block">
+    <sc-for list="{{ lines }}" as="l" hint-placeholder-count="5"><line x1="0" x2="928" y1="{{ l.y }}" y2="{{ l.y }}" stroke="#241311" stroke-width="1.5"></line></sc-for>
+    <line x1="1" x2="1" y1="48" y2="128" stroke="#241311" stroke-width="2"></line>
+    <line x1="614" x2="614" y1="48" y2="128" stroke="#241311" stroke-width="2"></line>
+    <line x1="920" x2="920" y1="48" y2="128" stroke="#241311" stroke-width="2"></line>
+    <line x1="926" x2="926" y1="48" y2="128" stroke="#241311" stroke-width="5"></line>
+    <sc-for list="{{ notes }}" as="n" hint-placeholder-count="12">
+      <g>
+        <line x1="{{ n.sx }}" x2="{{ n.sx }}" y1="{{ n.y }}" y2="{{ n.sy }}" stroke="{{ n.ink }}" stroke-width="3"></line>
+        <ellipse cx="{{ n.x }}" cy="{{ n.y }}" rx="{{ n.rx }}" ry="{{ n.ry }}" fill="{{ n.fill }}" stroke="{{ n.ink }}" stroke-width="3" transform="{{ n.tilt }}"></ellipse>
+        <text x="{{ n.x }}" y="170" text-anchor="middle" font-size="17" font-weight="{{ n.weight }}" fill="{{ n.ink }}">{{ n.name }}</text>
+      </g>
+    </sc-for>
+  </svg>
+  <section aria-live="polite" style="display: flex; align-items: center; gap: 36px; min-height: 300px">
+    <svg viewBox="0 0 90 250" width="90" height="250" aria-hidden="true">
+      <rect x="22" y="0" width="46" height="188" fill="{{ cur.color }}" stroke="#241311" stroke-width="2"></rect>
+      <path d="M36 188V246M45 188V250M54 188V246" stroke="#b0632b" stroke-width="6" stroke-linecap="round"></path>
+    </svg>
+    <div style="flex: 1; min-width: 0">
+      <h2 style="margin: 0; font: 400 40px/1.1 'Libre Caslon Text', Georgia, serif">{{ cur.title }}</h2>
+      <p style="margin: 14px 0 0; font-size: 80px; line-height: 1; font-weight: 700; letter-spacing: -1px; white-space: nowrap">{{ cur.route }}</p>
+      <p style="margin: 18px 0 0; font-size: 22px">{{ cur.note }}</p>
+    </div>
+  </section>
+  <footer style="display: flex; gap: 16px">
+    <button type="button" onClick="{{ back }}" style="flex: 0 0 180px; height: 92px; border: 2px solid #241311; border-radius: 8px; background: transparent; color: #241311; font-size: 24px; font-weight: 600">Back</button>
+    <button type="button" onClick="{{ next }}" style="flex: 1; height: 92px; border: 0; border-radius: 8px; background: #7a1d18; color: #fff; font-size: 28px; font-weight: 700">{{ nextLabel }}</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1024,"height":768}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 3 }; }
+  renderVals() {
+    // Board D row, board A hole, Teensy pin: from the stage 1 guide.
+    const W = [['R1', 'white', '#ffffff', 5, '2c', 0], ['R2', 'grey', '#9a9a9a', 6, '3c', 1], ['R3', 'purple', '#7b4aa0', 7, '4c', 2], ['R4', 'blue', '#2f6db3', 8, '5c', 3], ['R5', 'green', '#3b8a4a', 9, '6c', 4], ['R6', 'yellow', '#f0d043', 10, '7c', 5], ['R7', 'orange', '#e07b28', 11, '8c', 6], ['R8', 'red', '#c0322a', 12, '9c', 7], ['C1', '', '#e9e4da', 20, '21g', 36], ['C2', '', '#e9e4da', 21, '18g', 39], ['C3', '', '#e9e4da', 22, '17g', 40], ['C4', '', '#e9e4da', 23, '16g', 41]];
+    const i = this.state.i, end = i >= 12, c = W[Math.min(i, 11)];
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    return {
+      lines: [48, 68, 88, 108, 128].map((y) => ({ y })),
+      notes: W.map((w, k) => {
+        const x = k < 8 ? 44 + k * 74 : 654 + (k - 8) * 74, y = k < 8 ? 128 - k * 10 : 108 - (k - 8) * 10, on = k === i, ink = on ? '#7a1d18' : '#241311', r = on ? 17 : 13;
+        return { x, y, name: w[0], ink, fill: k < i ? '#241311' : on ? '#7a1d18' : '#fbfbf8', rx: r, ry: r * 0.74, sx: x + r - 1, sy: y - 58 < 6 ? 6 : y - 58, tilt: `rotate(-18 ${x} ${y})`, weight: on ? 700 : 500 };
+      }),
+      count: end ? 'All 12 done' : `Wire ${i + 1} of 12`,
+      staffAlt: end ? 'All 12 wires done' : `Wire ${i + 1} of 12, ${c[0]}`,
+      cur: end ? { color: '#fbfbf8', title: 'That’s the whole cable', route: 'Beep it once more', note: 'Neighbouring pins should not beep. Then put the Teensy back and run Short test.' }
+        : { color: c[2], title: c[1] ? `${c[0]}, ${c[1]} on the organ’s plug` : `${c[0]}, a column wire`, route: `D-${c[3]}c to A-${c[4]}`, note: `Teensy pin ${c[5]}. Beep it with the meter, Teensy out, then tap.` },
+      next: () => this.setState({ i: end ? 0 : i + 1 }), back: () => this.setState({ i: Math.max(0, i - 1) }),
+      nextLabel: end ? 'Start over' : 'It beeps. Next wire',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pipe facade progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#cfe3f5}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 1120px; height: 768px; box-sizing: border-box; background: #274b6d; color: #fff; font: 17px/1.4 'Instrument Sans', system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="padding: 32px 44px 0">
+    <h1 style="margin: 0; font: 400 38px/1.1 'Libre Caslon Text', Georgia, serif">Nine of 28 wires are proven</h1>
+    <p style="margin: 10px 0 0; font-size: 18px">Each pipe is one wire on the breadboard hookup, as December’s bench tests left it. A pipe turns to bright tin once a key press proves it.</p>
+  </header>
+  <svg viewBox="0 0 1120 480" role="img" aria-label="Organ pipes for 28 wires: 9 proven, 2 joined, 17 silent" style="width: 1120px; height: 480px; display: block; margin-top: auto">
+    <defs>
+      <linearGradient id="tin" x1="0" x2="1"><stop offset="0" stop-color="#8d99a3"></stop><stop offset=".35" stop-color="#ffffff"></stop><stop offset="1" stop-color="#8a96a0"></stop></linearGradient>
+      <linearGradient id="red" x1="0" x2="1"><stop offset="0" stop-color="#8c1c16"></stop><stop offset=".35" stop-color="#ef7a6d"></stop><stop offset="1" stop-color="#8c1c16"></stop></linearGradient>
+    </defs>
+    <sc-for list="{{ pipes }}" as="p" hint-placeholder-count="28">
+      <g>
+        <path d="{{ p.body }}" fill="{{ p.fill }}" stroke="{{ p.line }}" stroke-width="2" stroke-dasharray="{{ p.dash }}"></path>
+        <path d="{{ p.mouth }}" fill="{{ p.lip }}"></path>
+        <text x="{{ p.cx }}" y="450" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">{{ p.pin }}</text>
+      </g>
+    </sc-for>
+    <rect x="0" y="456" width="1120" height="24" fill="#4d1f1a"></rect>
+  </svg>
+  <footer style="background: #3b1714; padding: 18px 44px 26px; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px">
+    <div><h2 style="margin: 0; font: 400 21px/1.2 'Libre Caslon Text', Georgia, serif">Great</h2><p style="margin: 6px 0 0">8 wires, all silent on the breadboard. Likely cause: loose sockets.</p></div>
+    <div><h2 style="margin: 0; font: 400 21px/1.2 'Libre Caslon Text', Georgia, serif">Shared lines</h2><p style="margin: 6px 0 0">8 wires, all proven by the pedals.</p></div>
+    <div><h2 style="margin: 0; font: 400 21px/1.2 'Libre Caslon Text', Georgia, serif">Pedal</h2><p style="margin: 6px 0 0">Pin 36 is proven, 39 and 40 are joined, 41 is silent.</p></div>
+    <div><h2 style="margin: 0; font: 400 21px/1.2 'Libre Caslon Text', Georgia, serif">Swell</h2><p style="margin: 6px 0 0">8 wires, all silent on the breadboard, for the same reason.</p></div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":768}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const G = [[[8, 9, 10, 11, 12, 17, 18, 19], 44, 25, 0], [[0, 1, 2, 3, 4, 5, 6, 7], 319, 25, 1], [[36, 39, 40, 41], 594, 48, 2], [[20, 21, 22, 23, 24, 25, 26, 27], 841, 25, 0]];
+    const pipes = [];
+    G.forEach(([pins, x0, w, kind]) => pins.forEach((pin, i) => {
+      const mid = (pins.length - 1) / 2, x = x0 + i * (w + 5), top = (kind === 2 ? 24 : 96) + Math.abs(i - mid) * (kind === 2 ? 26 : 27), cx = x + w / 2;
+      const st = pin === 39 || pin === 40 ? 'joined' : kind === 1 || pin === 36 ? 'ok' : 'silent';
+      const m = 330;
+      pipes.push({
+        pin, cx, body: `M${x} ${top}H${x + w}V${m + 24}L${cx + 5} 430H${cx - 5}L${x} ${m + 24}Z`,
+        mouth: `M${x + w * 0.2} ${m}L${cx} ${m - w * 0.7}L${x + w * 0.8} ${m}V${m + 9}H${x + w * 0.2}Z`,
+        fill: st === 'ok' ? 'url(#tin)' : st === 'joined' ? 'url(#red)' : '#1f3d5a', line: st === 'ok' ? '#e9f0f5' : st === 'joined' ? '#ffc4bc' : '#8fb0cc', lip: st === 'silent' ? '#8fb0cc' : '#241311', dash: st === 'silent' ? '6 5' : '0',
+      });
+    }));
+    return { pipes };
+  }
+}
+</script>
+</body>
+</html>

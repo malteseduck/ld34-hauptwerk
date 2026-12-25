@@ -1,0 +1,45 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T06:11:35Z"
+ },
+ "title": "Organ conversion workbench",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Console: bench screen (recommended)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MusicDesk.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1024,
+   "h": 768,
+   "title": "Music desk: iPad at the bench",
+   "is_interactive": true
+  },
+  "Facade.dc.html": {
+   "x": 2464,
+   "y": 0,
+   "w": 1120,
+   "h": 768,
+   "title": "Pipe facade: every pipe is a wire"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "MusicDesk.dc.html",
+  "Facade.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
