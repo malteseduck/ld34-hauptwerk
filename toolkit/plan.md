@@ -2,6 +2,8 @@
 
 Written 2026-12-24. Status: **proposal**. Built so far: `diagnose.py`, its two test logs, `digest.py` (condenses transcripts), and screen prototypes (sources in `prototypes/`, viewable at https://claude.ai/artifact/QQm2yeuCBgQYmLB2TRbKfE). Everything else below is a design.
 
+**Start the next conversion from [`lessons.md`](lessons.md):** the gates to pass before soldering.
+
 **Goal:** convert any organ to MIDI with scripts and one local app, with no agent needed. An agent is an optional helper in a side drawer.
 
 **Read for this:** condensed versions of the 8 organ transcripts on the MacBook (10 Nov to 24 Dec), the 8 on the Windows PC (10 Nov to 24 Dec; added 24 Dec), and this repo. "At least" counts come from the condensed transcripts, which cut long lines, so they are lower bounds. Counts say which computer they come from; with no label they are the Mac's.
@@ -44,6 +46,9 @@ On 10 December one evening needed four uploads (order finder, MIDI, probe, MIDI 
 | No Teensy at all, not even the bootloader (PC, 5 December) | Never confirmed; cable or port suspected | No USB device with the Teensy's ID | Sure it's absent, not why. Checklist: data cable, other port, press the button |
 | Board B sockets one row apart (PC, 11 December) | Layout left one empty row; the cable plugs need two. A soldered socket had to come off | Clearance rule at drawing time, before any wire list | Sure, if the connector size is in the profile |
 | Plug type recorded wrong (PC, 11â€“12 November) | "About an inch wide" taken as 2.54 mm IDC; it is Micro-MaTch | A fact with no proof is shown as unproven and blocks a parts order | Sure that it's unproven |
+| Every wire beeps, no key plays; a held key joins two T pins to one BR pin, on all four sockets (PC, 27–28 December) | The pin map had every pair swapped, and board B was soldered from it | Current runs from a BR pin to a T pin (`bench/hold_test.py`) | Sure with firmware that prints the direction |
+| 3.3V and GND beep only with the Teensy in (PC, 27 December) | Never confirmed; gone after reseating and cleaning | Six-pair check in `lessons.md` | Sure it's there, not why |
+| Teensy drops off USB dozens of times (PC, 27–28 December) | Its own USB socket is loose | `usb_watch.py` | Sure it dropped, not why |
 
 **Proof it works without an agent:** `diagnose.py` reads both real pedal logs from 14 December and names both faults, the same answer reached in the session. Its self-test covers 6 made-up cases. It has not been tried on a live port or on manuals.
 
@@ -59,6 +64,11 @@ Three more from the PC sessions, all in guides rather than tests:
 5. It recorded the Fatar plug as 2.54 mm IDC from a guess and changed the plan, wiring, parts and schematic to match. **Each profile fact carries its proof; a guess stays marked as one.**
 6. The guides told you to cut the pedal connector off. **A connector marked `neverCut` can't appear in a step that cuts it.**
 7. Replacing a parts row cleared your Ordered and Have ticks. **Ticks are stored apart from the list they tick.**
+
+Two from the soldered build, 27–28 December:
+
+8. Two plugs disagreed and it changed one map to match the other, with no test. The wrong one was changed, and four sockets were soldered from it. **Readings that disagree block the drawing until a test settles them.**
+9. It blamed cables, plugs and soldering before its own map, though all four sockets had the same fault. **The same fault everywhere points to what they share: the map or the firmware.**
 
 ## 3. What stays a human job
 
@@ -178,6 +188,6 @@ Commit the updated plan, not the digests.
 - The Rodgers 770 design: not built or played as of 10 December, and its two sketches have never been compiled (you asked for no compiling). Nothing later on either computer says otherwise.
 - Whether pins 39, 40 and 41 have been fixed since 14 December. Neither computer's sessions record a fix.
 - The four bench sketches (`probe`, `matrix_test`, `shiftreg_test`, `expression_test`) compile on the PC; none has a recorded run. The Mac ran `pedal_order` and `breadboard_midi` instead.
-- Great and Swell keys on the breadboard: the pedal test is confirmed; playing every manual key there was not seen in either computer's sessions.
+- Great and Swell keys on the breadboard: the pedal test is confirmed; playing every manual key there was not seen in either computer's sessions. The map in that guide was wrong (found 28 December), so they most likely never did.
 - Direct serial packages for Node on either computer. The PC read serial with PowerShell's built-in serial class on 12 November; no package has been tried.
 - `diagnose.py` on the PC: self-test passes and both 14 December logs give the same two faults (checked 24 December). Not tried on a live port.

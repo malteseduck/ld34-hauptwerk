@@ -52,7 +52,7 @@ document.getElementById('colorLegend').innerHTML=Object.entries(COLORS).filter((
 const m3W=FB.W.filter(isM3).length, m3AB=FB.AB.filter(w=>w.g==='m3').length;
 const exW=FA.W.filter(w=>w.g!=='pedal').length;
 const L=[
-  ['2 · Man III','Board B: two 2104 sockets at rows 41 and 51; two more keyboard cables',`${m3W} blue strobe links on board B (each starts at hole h of the Man II treble strip), ${m3AB} white BR wires A ↔ B to Teensy 28–35`,'Board A: only the 8 wire ends, into the free holes beside Teensy 28–35'],
+  ['2 · Man III','Board B: two 2104 sockets at rows 41 and 51; two more keyboard cables',`${m3W} blue strobe links on board B (each starts at hole c of the Man II treble strip), ${m3AB} white BR wires A ↔ B to Teensy 28–35`,'Board A: only the 8 wire ends, into the free holes beside Teensy 28–35'],
   ['3 · Expression','Board A: five 2-way terminals at far rows 27–45 (E1–E3, spare), three 100 nF capacitors. Board D: three 4-pin headers, one 2-way and one 3-way terminal',`${exW} wires on board A: 3 purple wipers, 3 red and 3 black for 3.3V and GND; ${FD.W.filter(w=>w.g==='expr').length} on board D; one CAT5 cable D → A`,'Board B untouched'],
   ['4 · Pistons and toe studs','Board C, complete: six 74HC165 in sockets, 48 resistors, headers, capacitors. Board D: the toe-stud header and seven 2-way terminals',`${FD.W.filter(w=>w.g==='toe').length} links on board D and two more CAT5 cables D → C, ${FC.W.length} wires on board C, ${FC.AC.length} wires A → C (3.3V, GND, LOAD pin 13, CLK 37, DATA 38) into free holes A-15a, A-1a, A-14h, A-20h, A-19h`,'Boards A and B untouched apart from those 5 holes'],
 ];

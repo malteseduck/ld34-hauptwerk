@@ -277,9 +277,10 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
 
 <section id="map">
   <h2>Your keyboard's pin map</h2>
-  <p>This is the map found on the LD-34 manual on 6 December 2026 with <code>fatar_discovery.ino</code>: all 61 keys, both contacts, every wire used. Both plugs have the same layout. The even pins 2–16 are the T lines (T7 at pin 2 … T0 at pin 16). The odd pins are BR/MK pairs, four groups per plug: BR at pins 13, 9, 5, 1 and MK at 15, 11, 7, 3. The bass plug (J1) carries groups 0–3, keys 1–32; the treble plug (J2) carries groups 4–7, keys 33–61. All three manuals are the same Fatar model, so one map covers all three. The MK pins are not wired: the encoder plays on the first contact (BR).</p>
+  <p>This is the map found on the LD-34 manual on 6 December 2026 with <code>fatar_discovery.ino</code>: all 61 keys, both contacts, every wire used. Both plugs have the same layout. The odd pins 1–15 are the T lines (T7 at pin 1 … T0 at pin 15). The even pins are BR/MK pairs, four groups per plug: BR at pins 14, 10, 6, 2 and MK at 16, 12, 8, 4. The bass plug (J1) carries groups 0–3, keys 1–32; the treble plug (J2) carries groups 4–7, keys 33–61. All three manuals are the same Fatar model, so one map covers all three. The MK pins are not wired: the encoder plays on the first contact (BR).</p>
   <div class="flag"><strong>Scan direction.</strong> The T lines are the diode anodes, so the firmware drives the 24 BR wires LOW one at a time and reads T0–T7 on Teensy pins 0–7. The pedalboard diodes point the same way (anodes on its 8 row wires, confirmed), so its rows share pins 0–7 and its 4 columns are driven LOW.</div>
-  <div class="note"><p style="margin:0"><strong>Pin 1 confirmed (9 December 2026).</strong> Both new cables and both 2104 breakouts beep the same: pin 1 at row 1 on side e, pin 2 straight across the gap on side f. During discovery the two plugs seemed to read with odd and even pins swapped; that came from the tester's plug-B jumpers, which had each pair crossed, not from the keyboard or the breakouts. Both plugs really have the same layout, as above.</p></div>
+  <div class="note"><p style="margin:0"><strong>Pin 1 confirmed (9 December 2026).</strong> Both new cables and both 2104 breakouts beep the same: pin 1 at row 1 on side e, pin 2 straight across the gap on side f. Both plugs have the same layout, as above.</p></div>
+  <div class="flag"><strong>Corrected 28 December 2026.</strong> Until then this page had the T lines on the even pins, so every pair (1/2, 3/4 …) was swapped. The two plugs had read opposite ways during discovery, and the wrong one was believed. Keys played through the soldered board show the T lines on the odd pins: proven on a bass plug, and the other three plugs tried showed the same swap. A discovery printout from before this date still has the treble plug's pairs swapped, so do not paste it below.</div>
   <label for="mapText" class="hint">Discovery output (the part from <code>=== MAP</code> to <code>Unused</code>)</label>
   <textarea id="mapText" spellcheck="false" placeholder="=== MAP (61 keys, lowest note 36) ===&#10;...&#10;Strobe lines (T0..T7):&#10;  T0: A1(0) B1(23)&#10;...&#10;Group lines:&#10;  group 0: BR A9(8)   MK A10(9)&#10;..."></textarea>
   <div class="row">
@@ -306,7 +307,8 @@ td.pic{padding:4px 8px;vertical-align:middle} td.pic svg{display:block;backgroun
 <section id="boardB">
   <p class="eyebrow">Board B</p>
   <h2>Manual board</h2>
-  <p>Six Adafruit 2104 sockets straddle the centre gap like chips, at rows 1, 11, 21, 31, 41 and 51: two empty rows between neighbours give the keyboard cables' plugs room. Each new keyboard cable's IDC socket plugs into one. The eight strobe lines are daisy-chained: each blue wire runs from one socket's T pin to the same T pin on the next socket. Each BR pin gets one wire back to its own Teensy pin on board A.</p>
+  <p>Six Adafruit 2104 sockets straddle the centre gap like chips, at rows 1, 11, 21, 31, 41 and 51: two empty rows between neighbours give the keyboard cables' plugs room. Each new keyboard cable's IDC socket plugs into one. The eight strobe lines are daisy-chained: each blue wire runs from one socket's T pin to the same T pin on the next socket. Each BR pin gets one wire back to its own Teensy pin on board A. T lines are on the near side (a–d), BR lines on the far side (g–j).</p>
+  <div class="flag"><strong>Built board B before 28 December 2026?</strong> The guide had the two sides of every socket swapped. Move each blue and each BR wire end at the sockets straight across the gap and keep its row: g ↔ d, h ↔ c, i ↔ b, j ↔ a. A blue strip with two wires: move both. Nothing on board A changes. Do one socket, play its keys, then do the rest.</div>
   <div id="exBanner" class="status ex" hidden>Example pin map. Board B below is for illustration until you paste your discovery output above.</div>
   <div class="chips" data-board="B"></div>
   <div class="sheet" id="svgB"></div>
@@ -576,10 +578,10 @@ const BROWS=[1,11,21,31,41,51];  // two empty rows between sockets, for the cabl
 
 // ---------- pin map ----------
 // Discovered map (fatar_discovery, 6 Dec 2026): both plugs share one layout.
-// Even pins 2-16 = T7..T0; odd pins = BR/MK pairs (BR 13,9,5,1 / MK 15,11,7,3). J1 bass = groups 0-3, J2 treble = groups 4-7.
+// Odd pins 1-15 = T7..T0; even pins = BR/MK pairs (BR 14,10,6,2 / MK 16,12,8,4). Corrected 28 Dec 2026: the pairs were swapped before. J1 bass = groups 0-3, J2 treble = groups 4-7.
 function exampleMap(){const m={J1:{},J2:{}};for(const J of ['J1','J2']){const g=J==='J1'?0:4;
-  for(let k=0;k<8;k++)m[J][16-2*k]='T'+k;
-  for(let q=0;q<4;q++){m[J][13-4*q]='BR'+(g+q);m[J][15-4*q]='MK'+(g+q)}}return m}
+  for(let k=0;k<8;k++)m[J][15-2*k]='T'+k;
+  for(let q=0;q<4;q++){m[J][14-4*q]='BR'+(g+q);m[J][16-4*q]='MK'+(g+q)}}return m}
 function parseMap(txt){
   const roles={};const lab=/([AB])(\d{1,2})\(\d+\)/g;let found=0;
   for(const line of txt.split(/\r?\n/)){
@@ -913,7 +915,7 @@ function applyText(txt,save){try{const r=parseMap(txt);render(r.map,false);
   st.textContent=r.warn.length?`Map loaded with problems: ${r.warn.join(', ')}. Re-run the discovery for the keys involved before soldering.`:`Using your map. Plug ${r.bass} of the discovery run is the bass plug (J1). All 8 strobes and 8 BR groups found.`;
   if(save)try{localStorage.setItem('ld34-map',txt)}catch(e){}
   }catch(e){st.className='status err';st.textContent=e.message}}
-function useExample(){render(exampleMap(),false);st.className='status ok';st.textContent='Using the discovered LD-34 map (6 Dec 2026, all 61 keys). Board B and the wire lists below follow it.';try{localStorage.removeItem('ld34-map')}catch(e){}}
+function useExample(){render(exampleMap(),false);st.className='status ok';st.textContent='Using the discovered LD-34 map (6 Dec 2026, all 61 keys; pairs corrected 28 Dec). Board B and the wire lists below follow it.';try{localStorage.removeItem('ld34-map')}catch(e){}}
 document.getElementById('useMap').onclick=()=>applyText(ta.value,true);
 document.getElementById('useExample').onclick=()=>{ta.value='';useExample()};
 let saved=null;try{saved=localStorage.getItem('ld34-map')}catch(e){}

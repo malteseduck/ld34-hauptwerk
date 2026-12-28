@@ -183,8 +183,11 @@ void shortTest() {
   for (uint8_t a = 0; a < NP; a++) for (uint8_t b = a + 1; b < NP; b++) {
     if (!low[a][b] && !low[b][a]) continue;
     found++;
-    Serial.printf("  %s: %s to %s\n", low[a][b] && low[b][a] ? "SHORT" : "ONE-WAY (diode: key held or stuck contact?)",
+    Serial.printf("  %s: %s to %s", low[a][b] && low[b][a] ? "SHORT" : "ONE-WAY (diode: key held or stuck contact?)",
                   pinLabel(a).c_str(), pinLabel(b).c_str());
+    // Pulling a LOW drags b down = current runs b -> a. A good key runs from a T pin to a BR pin.
+    if (low[a][b] != low[b][a]) Serial.printf(", current %d->%d", low[a][b] ? b : a, low[a][b] ? a : b);
+    Serial.println();
   }
   if (found) Serial.printf("Short test: %d problem(s) found.\n", found);
   else Serial.println("Short test: no shorts found (pins 0-41 except 13, against each other, GND and 3V3).");

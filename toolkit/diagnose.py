@@ -36,7 +36,8 @@ def diagnose(text, division, drive, sense, keys):
     if not ps:
         return [("nothing", "unsure", f"No {division} key reached the Teensy.",
                  "One bad key cannot do this. Check, in order: the right sketch is running, the plug is on, "
-                 "the drive wires are connected, wire ends are bare in the terminals.")]
+                 "the drive wires are connected, wire ends are bare in the terminals. If all that is right, T and BR may be "
+                 "swapped: hold one key and run bench/hold_test.py.")]
     found, seen = [], {(d, s) for _, d, s, _ in ps}
     cells = list(itertools.product(drive, sense))[:keys]
     # One key read on two drive lines: pressed back to back, same sense line, same length.
