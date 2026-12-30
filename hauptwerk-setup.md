@@ -4,7 +4,7 @@ Written 2026-12-28. **Not run on a real Hauptwerk.** Menu names come from older 
 
 ## Before the computer
 
-- [ ] Decide the edition. The free edition was removed in version 5; the current ones are Lite (subscription) and Advanced. Version 9 is current and version 10 is announced for early 2027.
+- [ ] Decide the edition. Open: the console is being used with GrandOrgue for now (2026-12-30). The free edition was removed in version 5; the current ones are Lite (subscription) and Advanced. Version 9 is current and version 10 is announced for early 2027.
 - [ ] Check the computer's memory: Hauptwerk loads all samples into RAM. The bundled St. Anne's organ needs at least 2 GB; larger organs need much more.
 - [ ] Use an audio interface with its own ASIO driver if you can (lowest delay).
 - [ ] Have a mouse or touch screen: the stop tabs are not wired, so stops are drawn on screen or by pistons.
@@ -14,7 +14,7 @@ Written 2026-12-28. **Not run on a real Hauptwerk.** Menu names come from older 
 - [ ] Flash `console_midi` with USB type Serial + MIDI (`usb=serialmidi`).
 - [ ] Open the serial monitor. It should list `0 held.` Anything listed with nothing pressed is a wiring fault: send `b` to find shorts.
 - [ ] Send `i`. All six chips (U1–U6) should show `FF`.
-- [ ] Calibrate the shoes: all three at heel, send `c`, rock each fully to toe, send `c`. Until then they send nothing.
+- [ ] Calibrate the shoes: all three at heel, send `c`, rock each fully to toe, send `c`. Until then they send nothing (kept that way, decided 2026-12-30).
 - [ ] Send `v`, press one thing of each kind and check what prints. Send `v` again to stop.
 - [ ] If any pedal plays the wrong note: send `p`, then press all 32 from low C to top G.
 - [ ] Close the serial monitor.
@@ -54,9 +54,9 @@ Load St. Anne's first. Settings are saved per organ.
 
 **Pistons and toe studs** (right-click the on-screen piston, choose auto-detect, press the real one). Each sends a note on channel 5, on while held.
 
-The assignments below are **Proposed**, matching the labels already on the console:
+The assignments below were accepted on 2026-12-30. They match the labels already on the console:
 
-| Console | Proposed Hauptwerk function |
+| Console | Hauptwerk function |
 |---|---|
 | Set | Setter |
 | Cancel | General cancel |
