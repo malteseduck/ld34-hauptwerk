@@ -1,0 +1,71 @@
+# port open 20:01:24
+
+LD-34 breadboard firmware. MIDI: Great ch 1, Swell ch 2, Pedal ch 4. v = show keys.
+No keys down at start-up (good). Play.
+verbose on
+Great   G#4  ( 68) ON   group 4 T0  [drive 12, read 0]  held 1
+Great   G#4  ( 68) off  264 ms
+Great   D#4  ( 63) ON   group 3 T3  [drive 11, read 3]  held 1
+Great   D#4  ( 63) off  215 ms
+Great   E4   ( 64) ON   group 3 T4  [drive 11, read 4]  held 1
+Great   E4   ( 64) off  264 ms
+Great   G#4  ( 68) ON   group 4 T0  [drive 12, read 0]  held 1
+Great   G#4  ( 68) off  215 ms
+Great   A4   ( 69) ON   group 4 T1  [drive 12, read 1]  held 1
+Great   A4   ( 69) off  194 ms
+Great   A#4  ( 70) ON   group 4 T2  [drive 12, read 2]  held 1
+Great   A#4  ( 70) off  177 ms
+Great   B4   ( 71) ON   group 4 T3  [drive 12, read 3]  held 1
+Great   B4   ( 71) off  224 ms
+Great   C5   ( 72) ON   group 4 T4  [drive 12, read 4]  held 1
+Great   C5   ( 72) off  176 ms
+Great   C#5  ( 73) ON   group 4 T5  [drive 12, read 5]  held 1
+Great   C#5  ( 73) off  185 ms
+Great   D5   ( 74) ON   group 4 T6  [drive 12, read 6]  held 1
+Great   D5   ( 74) off  208 ms
+Great   D#5  ( 75) ON   group 4 T7  [drive 12, read 7]  held 1
+Great   D#5  ( 75) off  165 ms
+Great   E5   ( 76) ON   group 5 T0  [drive 17, read 0]  held 1
+Great   E5   ( 76) off  226 ms
+Great   F5   ( 77) ON   group 5 T1  [drive 17, read 1]  held 1
+Great   F5   ( 77) off  185 ms
+Great   F#5  ( 78) ON   group 5 T2  [drive 17, read 2]  held 1
+Great   F#5  ( 78) off  182 ms
+Great   G5   ( 79) ON   group 5 T3  [drive 17, read 3]  held 1
+Great   G5   ( 79) off  145 ms
+Great   G#5  ( 80) ON   group 5 T4  [drive 17, read 4]  held 1
+Great   G#5  ( 80) off  160 ms
+Great   A5   ( 81) ON   group 5 T5  [drive 17, read 5]  held 1
+Great   A5   ( 81) off  206 ms
+Great   A#5  ( 82) ON   group 5 T6  [drive 17, read 6]  held 1
+Great   A#5  ( 82) off  175 ms
+Great   B5   ( 83) ON   group 5 T7  [drive 17, read 7]  held 1
+Great   B5   ( 83) off  172 ms
+Great   C6   ( 84) ON   group 6 T0  [drive 18, read 0]  held 1
+Great   B5   ( 83) ON   group 5 T7  [drive 17, read 7]  held 2
+Great   B5   ( 83) off  50 ms
+Great   C6   ( 84) off  165 ms
+Great   C#6  ( 85) ON   group 6 T1  [drive 18, read 1]  held 1
+Great   C#6  ( 85) off  160 ms
+Great   D6   ( 86) ON   group 6 T2  [drive 18, read 2]  held 1
+Great   D6   ( 86) off  158 ms
+Great   D#6  ( 87) ON   group 6 T3  [drive 18, read 3]  held 1
+Great   D#6  ( 87) off  142 ms
+Great   E6   ( 88) ON   group 6 T4  [drive 18, read 4]  held 1
+Great   E6   ( 88) off  168 ms
+Great   F6   ( 89) ON   group 6 T5  [drive 18, read 5]  held 1
+Great   F6   ( 89) off  192 ms
+Great   F#6  ( 90) ON   group 6 T6  [drive 18, read 6]  held 1
+Great   F#6  ( 90) off  149 ms
+Great   G6   ( 91) ON   group 6 T7  [drive 18, read 7]  held 1
+Great   G6   ( 91) off  180 ms
+Great   G#6  ( 92) ON   group 7 T0  [drive 19, read 0]  held 1
+Great   G#6  ( 92) off  175 ms
+Great   A6   ( 93) ON   group 7 T1  [drive 19, read 1]  held 1
+Great   A6   ( 93) off  163 ms
+Great   A#6  ( 94) ON   group 7 T2  [drive 19, read 2]  held 1
+Great   A#6  ( 94) off  162 ms
+Great   B6   ( 95) ON   group 7 T3  [drive 19, read 3]  held 1
+Great   B6   ( 95) off  169 ms
+Great   C7   ( 96) ON   group 7 T4  [drive 19, read 4]  held 1
+Great   C7   ( 96) off  178 ms
