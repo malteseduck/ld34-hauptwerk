@@ -2,9 +2,11 @@
 
 Started 2026-12-30. Status: **nothing mapped or measured yet.** Don't solder or buy driver parts from this page.
 
-**Goal:** play Hauptwerk or GrandOrgue from the console through a Teensy 4.1 (USB MIDI). Ideally the drawknobs also move by themselves when a piston is pressed.
+**First goal (owner, 2026-12-31):** get the two keyboards working over MIDI, then add a third keyboard on top. MIDI only. Allen's electronics don't have to be kept: use them only where that is easier.
 
-**Not included:** the 17 rocker tabs (owner, 2026-12-30). Leave them plugged in until we know whether they share a data chain with the drawknobs.
+**Whole goal:** play Hauptwerk or GrandOrgue from the console through a Teensy 4.1 (USB MIDI). Ideally the drawknobs also move by themselves when a piston is pressed.
+
+**Not included:** the 17 rocker tabs (owner, 2026-12-30). They may have to come out to make room for the third keyboard; first check whether they share a data chain with the drawknobs.
 
 **Before soldering anything:** pass the gates in [`../toolkit/lessons.md`](../toolkit/lessons.md).
 
@@ -43,7 +45,8 @@ Started 2026-12-30. Status: **nothing mapped or measured yet.** Don't solder or 
 | The board with the blue capacitor and heat sinks looks like the power supply; cables with orange plugs run from it, at least one of them loose | **Likely, unproven.** `photos/ribbon-bundle.jpg` |
 | Knob boards are chained by plug-in connectors: a red one (yellow and black wires) and a white one (about 10 positions, thinner coloured wires) | Same photos |
 | Red connector = coil power, white = logic power and control | **Unproven.** Guess from the wire sizes |
-| A metal tab on each key moves at the edge of a green board under an aluminium rail; how it senses the key is not visible | `photos/inside-keyboard-end.jpg` |
+| Each key carries a metal plate, adjustable by a slotted screw, that reaches the edge of a long green strip. Behind the plates are dark rounded parts, and the strip shows one solder joint per key along its edge | `photos/tab-board-chip-side.jpg`, `photos/display-board.jpg` |
+| So there is probably one sensor per key on the strip. Contact, magnetic or something else is not known | **Unproven** |
 | Knob interface board: Allen 904-5870D, schematic or second number 081-8236, serial 7326, dated 1992. Between a grey ribbon and the knobs' white connector chain. Which board serves the knobs and which the tabs is not traced | `photos/knob-interface-904-5870D.jpg`, `photos/knob-interface-chips.jpg` |
 | There are two of these 904-5870D boards. The second has serial 7267 and is marked SD-1. It has two ribbon sockets, P731 and P732; the ribbon in P732 is labelled SD-OUT P-732 | `photos/second-interface-board.jpg` |
 | So P731 is probably the input, and the two boards are probably linked in a chain, computer to one board to the next | **Likely, unproven.** P731's ribbon label is not readable and neither ribbon has been followed to its end |
@@ -67,22 +70,22 @@ The factory MIDI went with the computer, so every key, pedal, piston and knob ha
 - Teensy 4.1 pins take 3.3 V at most. Never connect one to the Allen supply or to a 5 V signal.
 - Never drive a coil from a Teensy pin, or leave a coil switched on.
 
-## Pick up here (paused 2026-12-31)
+## Pick up here
 
-1. Photo: where the pedalboard meets the console near the floor, console unplugged from the wall.
-2. With a meter (continuity beep, DC volts, ohms), console unplugged: which white-plug wire reaches chip leg 14 on a drawknob board, then the other chip legs.
-3. Follow KEY-IN, KEY-OUT, STOP IN and STOP OUT to their far ends.
+1. Photo: how one key is sensed, looking between the keys' metal plates and the green strip, console unplugged from the wall.
+2. Measure the space above the upper keyboard: height, depth and width.
+3. With a meter, unplugged: does one key's sensor open and close like a switch?
 
 ## Order of work
 
-1. **Photos** (power off), into `photos/`: keyboard connectors, back of one drawknob and any board on it, the plug at the end of its wires, pedal connector, pistons, expression pedals, power supply label.
-2. **Keyboards,** two routes, not chosen yet:
-   - A: keep Allen's scan boards and learn what they send on the ribbon. No rewiring, but needs the right supply voltage, level converters and signal recording.
-   - B: read the key sensors directly and bypass the big chips. Depends on how the keys are sensed.
-   Either way, prove the map with every key.
+1. **The two keyboards.** Choose by how the keys are sensed:
+   - **Sensors act like switches:** wire them to our own boards (diode matrix or 74HC165 input chips) run at 3.3 V from the Teensy, and drop Allen's scan chips. Preferred: every part is known.
+   - **Sensors are something else:** either learn what Allen's boards do on KEY-IN and KEY-OUT, or fit our own sensor to each key.
+   - Allen's boards are not the first choice: large chips, no documents, and no computer left to show the signals.
+   Prove the map with every key.
+2. **Third keyboard on top.** Easiest: a 61-key keyboard that already has USB MIDI, as a separate MIDI input. Or a bare keyboard with a known contact matrix, read by the same Teensy. Don't buy before measuring. The rocker tabs and display sit where it would go.
 3. **Pedals, pistons, toe studs, expression.**
-4. **Drawknobs as switches,** read only. The console is playable at this point.
-5. **Drawknob movement:** measure one knob first (coil resistance, voltage, pulse length), then design the drivers. Move knobs in small groups to limit current, with a hardware cut-off so a frozen Teensy can't leave a coil on.
+4. **Drawknobs,** later: read them first, then movement. Measure one knob first, move them in small groups, and add a hardware cut-off so a frozen Teensy can't leave a coil on.
 
 ## Open questions
 
