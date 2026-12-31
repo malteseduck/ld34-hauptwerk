@@ -46,7 +46,7 @@ On 10 December one evening needed four uploads (order finder, MIDI, probe, MIDI 
 | No Teensy at all, not even the bootloader (PC, 5 December) | Never confirmed; cable or port suspected | No USB device with the Teensy's ID | Sure it's absent, not why. Checklist: data cable, other port, press the button |
 | Board B sockets one row apart (PC, 11 December) | Layout left one empty row; the cable plugs need two. A soldered socket had to come off | Clearance rule at drawing time, before any wire list | Sure, if the connector size is in the profile |
 | Plug type recorded wrong (PC, 11â€“12 November) | "About an inch wide" taken as 2.54 mm IDC; it is Micro-MaTch | A fact with no proof is shown as unproven and blocks a parts order | Sure that it's unproven |
-| Every wire beeps, no key plays; a held key joins two T pins to one BR pin, on all four sockets (PC, 27–28 December) | The pin map had every pair swapped, and board B was soldered from it | Current runs from a BR pin to a T pin (`bench/hold_test.py`) | Sure with firmware that prints the direction |
+| Every wire beeps, no key plays; a held key joins two T pins to one BR pin, on all four sockets (PC, 27–28 December) | The pin map had every pair swapped, and board B was soldered from it | Current runs from a BR pin to a T pin (`ld-34/bench/hold_test.py`) | Sure with firmware that prints the direction |
 | 3.3V and GND beep only with the Teensy in (PC, 27 December) | Never confirmed; gone after reseating and cleaning | Six-pair check in `lessons.md` | Sure it's there, not why |
 | Teensy drops off USB dozens of times (PC, 27–28 December) | Its own USB socket is loose | `usb_watch.py` | Sure it dropped, not why |
 

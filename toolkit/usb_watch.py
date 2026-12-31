@@ -5,7 +5,7 @@
   low beep        = disconnected
   buzz            = something is plugged in but cannot identify itself (Windows only)
 
-Usage:  uv run bench/usb_watch.py [--minutes N] [--demo]     Ctrl+C stops it.
+Usage:  uv run toolkit/usb_watch.py [--minutes N] [--demo]     Ctrl+C stops it.
 
 Standard library only. Windows and macOS. Any PJRC device (USB vendor 16C0) counts,
 whatever sketch it runs. It only looks at the device list and never opens the port.
