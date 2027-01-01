@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Allen MDS-36 MIDI plan</title>
+<meta name="claude:search" content="Project plan for converting an Allen MDS-36 organ console to MIDI with a Teensy 4.1. Shows the next bench steps, order of work, safety rules, known facts with their proof, open questions and photos of the inside. Walnut and white page with a labelled console photo at the top.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d120d);--ink:light-dark(#24150e,#f6efe9);--dim:light-dark(#6a564b,#c5b3a7);--rule:light-dark(#dccfc6,#4b352a);--wood:#432417;--red:light-dark(#b3122a,#ff8c94);--tint:light-dark(#f5eeea,#2b1b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+header,section{padding:clamp(28px,4vw,56px) max(16px,calc((100vw - 1160px)/2))}
+h1,h2,h3{font-family:Jost,"Century Gothic",sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(25px,3vw,34px);margin-bottom:18px}h3{font-size:20px;line-height:1.25}
+p{max-width:68ch;margin:10px 0}a{color:var(--red);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header,.wood{background:var(--wood);color:#fff}header p{font-size:19px;color:#f1e3da}
+.con{position:relative;margin-top:22px}.con img{display:block;width:100%;height:auto;border-radius:4px}
+.con b{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#24150e;border-radius:99px;padding:2px 10px;font-size:clamp(13px,1.7vw,18px);line-height:1.4;white-space:nowrap;box-shadow:0 1px 4px #0008}
+.con .now{background:#b3122a;color:#fff}
+nav{display:flex;gap:22px;overflow-x:auto;padding:0 max(16px,calc((100vw - 1160px)/2));border-bottom:1px solid var(--rule)}
+nav a{flex:none;padding:11px 0;color:var(--ink);text-decoration:none;font-weight:600}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px;margin:0;padding:0;list-style:none}
+.three li{border-top:3px solid var(--red);padding-top:12px}.three p{margin:6px 0 0}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px;align-items:center;margin-top:34px}
+.key img{width:100%;max-height:420px;object-fit:cover;border-radius:4px;display:block}
+.steps{list-style:none;margin:0;padding:0}
+.steps>li{display:grid;grid-template-columns:56px minmax(0,1fr);border-top:1px solid var(--rule);padding:20px 0}
+.steps>li>span{font:600 38px/1 Jost,sans-serif;color:var(--red)}
+.steps ul{margin:8px 0;padding-left:20px;max-width:68ch}.steps li li{margin:6px 0}
+.wood ul{columns:2 340px;column-gap:44px;margin:0;padding-left:20px}.wood li{break-inside:avoid;margin-bottom:12px}
+#facts h3{margin:34px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:16px;table-layout:fixed}th{text-align:left;font-weight:600;color:var(--dim)}
+th:nth-child(1){width:130px}th:nth-child(3){width:34%}
+td,th{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:break-word}td:nth-child(3){color:var(--dim)}
+.un,.ok{font-size:14px;font-weight:600;white-space:nowrap}.un{color:var(--red)}
+#questions{background:var(--tint)}#questions ul{columns:2 340px;column-gap:44px;margin:0;padding-left:20px}#questions li{break-inside:avoid;margin-bottom:12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px}
+figure{margin:0}.gal img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:4px;display:block}figcaption{font-size:15px;color:var(--dim);margin-top:5px}
+figure:target img{outline:4px solid var(--red)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0}.steps>li{grid-template-columns:40px minmax(0,1fr)}}
+.gal button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}button:focus-visible{outline:3px solid var(--red)}
+dialog{border:0;padding:0;margin:auto;max-width:96vw;max-height:94vh;background:#000}dialog img{display:block;max-width:96vw;max-height:calc(94vh - 48px);margin:auto}dialog button{display:block;width:100%;height:48px;border:0;background:#432417;color:#fff;font:600 17px "Source Sans 3",sans-serif;cursor:pointer}dialog::backdrop{background:#000b}
+</style></head><body>
+<header><h1>Allen MDS-36 MIDI plan</h1>
+<p>Get the two keyboards playing over MIDI first, then add a third on top. A Teensy 4.1 sends the notes over USB to Hauptwerk or GrandOrgue.</p>
+<div class="con"><img src="console-front.jpg" alt="The Allen console from the front, with two keyboards, drawknobs either side and rocker tabs above" width="1500" height="614">
+<b class="now" style="left:55%;top:58%">1 These two</b><b style="left:54%;top:27%">2 Third on top</b><b style="left:54%;top:90%">3 Pedals</b><b style="left:19%;top:84%">4 Knobs, later</b><b style="left:83%;top:76%">4 Knobs, later</b></div>
+<p>Nothing is mapped or measured yet. Don’t solder or buy driver parts from this page.</p></header>
+<nav aria-label="Sections"><a href="#next">Next</a><a href="#order">Order of work</a><a href="#safety">Safety</a><a href="#facts">What we know</a><a href="#questions">Open questions</a><a href="#photos">Photos</a></nav>
+<section id="next"><h2>Next: find out how a key is sensed</h2>
+<ol class="three"><li><h3>Photograph one key’s sensor</h3><p>Look between the keys’ metal plates and the green strip. Console unplugged from the wall.</p></li>
+<li><h3>Measure above the upper keyboard</h3><p>Height, depth and width of the space for the third keyboard.</p></li>
+<li><h3>Test one key with a meter</h3><p>Console unplugged. Does the sensor open and close like a switch?</p></li></ol>
+<div class="key"><img src="tab-board-chip-side.jpg" alt="Metal plates on the keys, each reaching the edge of a long green strip"><div><h3>Where to look</h3><p>Each key has a metal plate held by slotted screws. The plates run to the edge of the long green strip, with dark rounded parts behind them. Those parts are probably the sensors, one per key. Contact, magnetic or something else is not known.</p><p>The board with the yellow coils is a rocker tab, not part of the keyboard.</p></div></div></section>
+<section id="order"><h2>Order of work</h2><ol class="steps">
+<li><span>1</span><div><h3>The two keyboards</h3><p>How the keys are sensed decides the route.</p><ul><li><b>They act like switches (preferred):</b> wire them to our own boards, either a diode matrix or 74HC165 input chips, run at 3.3 V from the Teensy. Allen’s scan chips are dropped, so every part is known.</li><li><b>They are something else:</b> learn what Allen’s boards do on KEY-IN and KEY-OUT, or fit our own sensor to each key.</li></ul><p>Allen’s boards are not the first choice: large chips, no documents, and no computer left to show the signals. Use Allen’s electronics only where that is easier. Prove the map with every key.</p></div></li>
+<li><span>2</span><div><h3>Third keyboard on top</h3><p>Easiest is a 61-key keyboard that already has USB MIDI, as a separate MIDI input. The other way is a bare keyboard with a known contact matrix, read by the same Teensy.</p><p>Don’t buy before measuring. The rocker tabs and display sit where it would go.</p></div></li>
+<li><span>3</span><div><h3>Pedals, pistons, toe studs and expression</h3><p>The factory MIDI went with the computer, so each of these has to be read directly. The pedalboard is there.</p></div></li>
+<li><span>4</span><div><h3>Drawknobs, later</h3><p>Read them first, then make them move when a piston is pressed. Measure one knob first and move them in small groups. Add a hardware cut-off so a frozen Teensy can’t leave a coil on.</p></div></li></ol>
+<p><b>Not included:</b> the 17 rocker tabs. They may have to come out to make room for the third keyboard. First check whether they share a data chain with the drawknobs.</p>
+<p><b>Before soldering anything:</b> pass the gates in <a href="https://github.com/malteseduck/ld34-hauptwerk/blob/main/toolkit/lessons.md">the lessons from the first console</a>.</p></section>
+<section id="safety" class="wood"><h2>Safety</h2><ul>{{SAFE}}</ul></section>
+<section id="facts"><h2>What we know, and how</h2><p>“Unproven” means some or all of the row is a guess, or was read by eye and still needs a meter. Don’t wire from it.</p>{{FACTS}}</section>
+<section id="questions"><h2>Open questions</h2><ul>{{QS}}</ul></section>
+<section id="photos"><h2>Photos</h2><div class="gal">{{GAL}}</div><p>From <code>allen-mds-36/plan.md</code> as of 31 December 2026.</p></section>
+<dialog id="big"><img alt=""><button type="button">Close</button></dialog>
+<script>{const d=document.getElementById("big"),m=d.querySelector("img");document.querySelector(".gal").addEventListener("click",e=>{const i=e.target.closest("button")?.querySelector("img");if(i){m.src=i.src;m.alt=i.alt;d.showModal()}});d.addEventListener("click",()=>d.close())}</script>
+</body></html>

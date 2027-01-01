@@ -29,7 +29,7 @@ It got as far as solder because nobody had recorded a manual key playing on the 
 
 ### 2. The breadboard
 - [ ] Same sockets, cables, pins and firmware as the final build.
-- [ ] `uv run bench/hold_test.py`, hold the lowest key, then the next one up. Both must say **right**.
+- [ ] `uv run ld-34/bench/hold_test.py`, hold the lowest key, then the next one up. Both must say **right**.
 - [ ] Play every key of every plug, one at a time. Save the log.
 
 **Pass:** each key plays once, on the right note, for **every** division. Pedals passing says nothing about the manuals.
@@ -56,7 +56,7 @@ Without the Teensy the GND strips aren't joined to each other, and neither are t
 The guides still list only one of these pairs.
 
 ### 5. USB
-- [ ] Keep `uv run bench/usb_watch.py` running. No drops for a full minute, with the cable touched gently, before any other test.
+- [ ] Keep `uv run toolkit/usb_watch.py` running. No drops for a full minute, with the cable touched gently, before any other test.
 - [ ] Tie the USB cable to the base from the start. The Teensy's own socket worked loose on this build.
 - [ ] Close GrandOrgue if the watcher is silent: it can hold the speaker.
 
@@ -75,7 +75,7 @@ The guides still list only one of these pairs.
 
 1. **USB steady?** Watcher quiet for a minute.
 2. **Short test** with keys up: `b`.
-3. **Hold one key at a time**, lowest first: `uv run bench/hold_test.py`.
+3. **Hold one key at a time**, lowest first: `uv run ld-34/bench/hold_test.py`.
 
 | Hold the lowest key, then the next | Meaning | Next |
 |---|---|---|
