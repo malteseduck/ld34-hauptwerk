@@ -4,3 +4,5 @@ build/
 *.hex
 .DS_Store
 toolkit/digest/
+# Allen's manuals: copyrighted, kept local only (links in ld-34/manuals/README.md)
+ld-34/manuals/*.pdf
