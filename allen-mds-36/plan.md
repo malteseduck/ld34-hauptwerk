@@ -72,7 +72,7 @@ The factory MIDI went with the computer, so every key, pedal, piston and knob ha
 
 ## Pick up here
 
-1. Photo: how one key is sensed, looking between the keys' metal plates and the green strip, console unplugged from the wall.
+1. Photo: how one key is sensed, looking between the keys' metal plates and the green strip, console unplugged from the wall. Per an Allen technician on the forum (see "From another MDS-36 owner's thread"), MDS keys are either magnetic reed switches to ground (a magnet on each key end) or OptoKey (a blade on each key passing through a slotted light sensor). Look for which.
 2. Measure the space above the upper keyboard: height, depth and width.
 3. With a meter, unplugged: does one key's sensor open and close like a switch?
 
@@ -86,6 +86,53 @@ The factory MIDI went with the computer, so every key, pedal, piston and knob ha
 2. **Third keyboard on top.** Easiest: a 61-key keyboard that already has USB MIDI, as a separate MIDI input. Or a bare keyboard with a known contact matrix, read by the same Teensy. Don't buy before measuring. The rocker tabs and display sit where it would go.
 3. **Pedals, pistons, toe studs, expression.**
 4. **Drawknobs,** later: read them first, then movement. Measure one knob first, move them in small groups, and add a hardware cut-off so a frozen Teensy can't leave a coil on.
+
+## Driving the drawknob chain: approach and kit
+
+Added 2027-01-01. Moving the knobs means driving Allen's chain ourselves, since the computer that did it is gone. Nothing below is proven on this console.
+
+**Why it should be workable:** every chip identified on the knob side is a standard CMOS part (CD4013, CD40106, MM5486), with a public datasheet. Chains of such chips carry no packets or checksums: usually a clock, a data line (probably violet), a latch or load line, and maybe an enable. What we have to find is which wire is which, how many bits make one pass, the bit order, and the voltage. These chips hold their state with the clock stopped, so the chain can be stepped one pulse at a time and checked with a meter or an LED.
+
+**Where it could get hard:**
+- Coils: a wrong or stuck bit can leave a coil on and overheat it. Bench-test one knob board on a current-limited supply first, and keep the hardware cut-off from step 4 above.
+- Voltage: the power box has 12 V terminals and these chips run up to 18 V, so the logic may be 12 V, not 5 V. Measure before choosing level converters; parts rated only to 5.5 V won't do.
+- The keyboard scan boards (10415, 10416): if their large chips are Allen custom parts, skip decoding them and read the keys directly.
+
+**Order:**
+1. Ask Allen for the schematics printed on the boards (081-8236 knob interface, 081-9085 power box) and a service manual. See "Sources" below.
+2. Measure the logic voltage on the knob chain.
+3. Meter one knob board's six shared wires and violet (positions 7 and 8) to the CD4013 legs, using its datasheet.
+4. On the bench, power one knob board from a current-limited supply and step it by hand.
+5. Then a few knobs in the chain, then the whole chain, then the tabs if they share it.
+
+**Kit:**
+- Digital meter (continuity and DC volts).
+- Current-limited bench supply, 0–15 V or more.
+- 8-channel USB logic analyzer with PulseView (free, from the sigrok project): captures several lines at once and decodes clocked serial.
+- Level converters rated for the measured voltage (for 12 V: transistor or open-drain stages, or CD4504 / CD40109 translators).
+- A Teensy "chain poker" sketch, not yet written: serial commands to shift N bits, pulse the latch, step once and read back. It belongs in `../toolkit/`.
+- Off-the-shelf fallback: Classic Organ Works' MDKC-1 drawknob controller with OUTN-1 driver boards, made for dual-magnet drawknobs and Hauptwerk (its literature is from 2010; check current support before buying).
+
+**Sources (searched 2027-01-01):**
+- Organ Forum threads, not readable from here (the site refuses automated reading); open them in a browser: [Need help with my new (old) Allen MDS-36](https://organforum.com/forums/forum/organ-building-repair-restoration/electronic-organs/31857-need-help-with-my-new-old-allen-mds-36), [Adding Hauptwerk to an Allen MDS instrument](https://organforum.com/forums/forum/electronic-organs-midi/classic-church-electronic-organs/16344-adding-hauptwerk-to-an-allen-mds-instrument), [Allen Organ ADC MIDI conversion](https://organforum.com/forums/forum/electronic-organs-midi/classic-church-electronic-organs/45643-allen-organ-adc-midi-conversion). Search snippets of the last say an older Allen (ADC) bus was two streams clocked together, 512 bits every ~6.4 ms, sampled on the falling clock edge: a different model, a hint only.
+- [A Large Undertaking](https://forum.hauptwerk.com/viewtopic.php?t=20374) (Hauptwerk forum): a 300-drawknob Allen console converted with its knobs working.
+- [MDKC-1 manual](https://midiworks.ca/files/MDKC-1%20Manual%201_2.pdf).
+- Allen: service documents go to its own technicians ([customer support](https://www.allenorgan.com/customer-support.html): support@allen-organ.com, 610-966-2202, Macungie PA; read 2027-01-01). Ask with the console's model and serial number and the board and schematic numbers above. A forum report says Allen's US service department once sent a hobbyist a complete schematic. Used service manuals for some models turn up on eBay.
+
+### From another MDS-36 owner's thread
+
+[Need help with my new (old) Allen MDS-36](https://organforum.com/forums/forum/organ-building-repair-restoration/electronic-organs/31857-need-help-with-my-new-old-allen-mds-36), May 2014, text pasted by the owner 2027-01-01. Another console, whose computer was still there; the main replier says he has serviced organs since 1969. Claims from that thread, not checked on ours:
+- MDS keyboards came with one of two systems: magnetic reed switches to ground, with a magnet at the end of each key ("easy to midify"), or OptoKey, a photo-interrupter at each key with a knife-edge blade moving through its slot.
+- The big black power supply on the console floor is only for the drawknob magnets (the "capture" supply). Ours may be the perforated box that feeds the knobs' red connectors: unproven.
+- AC box 903-4042 (the number on ours) holds a delayed-12 V circuit that switches the "switched" outlets, to turn the amplifiers on after the computer is stable. So its 12 V terminals are probably that delay signal, not logic power. It is the first thing to fail after a surge.
+- The computer cage's boards carry +15 V, −15 V and +5 V, marked at their power connectors. The main board is MN-2; it also held the MIDI port.
+- The console controller (drawer on the left under the drawknobs) has a self test that exercises the drawknobs; its "console controller / MIDI owner's manual" has test procedures, resets and MIDI details. Worth finding a copy.
+- Another member's advice: strip the Allen electronics but keep the manuals and their wiring, pedalboard wiring, piston connections, drawknob power supply, and all drawknobs and wiring.
+- The photos are gone: the one full-length image link returns 404 (checked 2027-01-01), and the rest were shortened in the paste. The linked YouTube video could not be checked from here.
+
+### From an MDS-40S owner's thread
+
+[Adding Hauptwerk to an Allen MDS instrument](https://organforum.com/forums/forum/electronic-organs-midi/classic-church-electronic-organs/16344-adding-hauptwerk-to-an-allen-mds-instrument), 2011, page 1 of 8, text pasted by the owner 2027-01-01. On a complete MDS-40S, with its computer, the factory MIDI drove Hauptwerk fully: keys, every general and divisional piston, toe studs, couplers, stop tabs, tremulants, expression and crescendo (22 steps). Nothing in it about the internal wiring. What it means for us: a working MDS computer (the cage with its main board) would give this console factory MIDI, probably including moving drawknobs. **Decided by the owner 2027-01-01:** decode the chain ourselves rather than look for used MDS cage boards first.
 
 ## Open questions
 
