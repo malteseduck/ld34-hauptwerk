@@ -116,8 +116,21 @@ Added 2027-01-01. Moving the knobs means driving Allen's chain ourselves, since 
 **Sources (searched 2027-01-01):**
 - Organ Forum threads, not readable from here (the site refuses automated reading); open them in a browser: [Need help with my new (old) Allen MDS-36](https://organforum.com/forums/forum/organ-building-repair-restoration/electronic-organs/31857-need-help-with-my-new-old-allen-mds-36), [Adding Hauptwerk to an Allen MDS instrument](https://organforum.com/forums/forum/electronic-organs-midi/classic-church-electronic-organs/16344-adding-hauptwerk-to-an-allen-mds-instrument), [Allen Organ ADC MIDI conversion](https://organforum.com/forums/forum/electronic-organs-midi/classic-church-electronic-organs/45643-allen-organ-adc-midi-conversion). Search snippets of the last say an older Allen (ADC) bus was two streams clocked together, 512 bits every ~6.4 ms, sampled on the falling clock edge: a different model, a hint only.
 - [A Large Undertaking](https://forum.hauptwerk.com/viewtopic.php?t=20374) (Hauptwerk forum): a 300-drawknob Allen console converted with its knobs working.
-- [MDKC-1 manual](https://midiworks.ca/files/MDKC-1%20Manual%201_2.pdf).
+- [MDKC-1 manual](https://midiworks.ca/files/MDKC-1%20Manual%201_2.pdf): see "From the MDKC-1 manual" below.
 - Allen: service documents go to its own technicians ([customer support](https://www.allenorgan.com/customer-support.html): support@allen-organ.com, 610-966-2202, Macungie PA; read 2027-01-01). Ask with the console's model and serial number and the board and schematic numbers above. A forum report says Allen's US service department once sent a hobbyist a complete schematic. Used service manuals for some models turn up on eBay.
+
+### From the MDKC-1 manual
+
+[MDKC-1 manual](https://midiworks.ca/files/MDKC-1%20Manual%201_2.pdf), version 1.2, firmware 1.4, 2010 (Classic Organ Works). Read 2027-01-01. It describes the maker's own board, not the MDS-36.
+
+- **Not a drop-in for our chain.** Each stop goes to its own 4-pin plug: 1 switch, 2 common +12 V, 3 off coil, 4 on coil. The MDKC-1 reads the switches and drives the coils itself. Our knobs each carry an Allen CD4013 board in a serial chain, so using an MDKC-1 means bypassing those boards and wiring each knob's switch and two coils to it. That only works if our knobs are dual-coil with a separate switch: **not checked.** Its "Kimber-Allen" wiring row is a different drawknob maker, not Allen Organ.
+- **Pulse, never hold:** each coil gets a pulse, typically 250 ms. A knob whose switch already shows the wanted position is not pulsed.
+- **Calibrate per stop:** pulse all on, wait 5 s, pulse all off. A stop that doesn't follow gets a longer or repeated pulse, saved per stop; one that never responds is skipped. A good model for our own test mode.
+- **Power:** about 0.5 A peak per stop at 12 V, so roughly 22 A if all 45 knobs move at once (General Cancel). It splits the feed into two terminals, each fused 6 A continuous (12 A peak) and wired straight to the supply. An unregulated supply needs a large reservoir capacitor. Fits the forum claim of a separate magnet ("capture") supply in the MDS.
+- **Drive:** coil common to +12 V, each coil switched to ground (its OUTN-1 "negative driver" boards).
+- **Reversed-plug check:** a reversed stop plug makes the switch read on, through both coils in series. Test: power up with every knob off and plug them in; any knob that moves is miswired.
+- **MIDI:** one channel, the same control-change codes for switch in and coil out. Hauptwerk sends stop changes back, so a stop changed on screen moves the knob. The example values in the extracted text are garbled; don't copy them.
+- 48 stops per board, up to 3 boards. Written for Hauptwerk 3 and 4; check current support before buying.
 
 ### From another MDS-36 owner's thread
 
